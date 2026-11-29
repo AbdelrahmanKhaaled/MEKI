@@ -4,7 +4,6 @@ import type { PageKey } from "@/content/pages";
 import { DonateProvider } from "../DonateProvider";
 import { Header } from "../Header";
 import { MotionRoot } from "../MotionRoot";
-import { PreviewNote } from "../PreviewNote";
 import { Footer } from "../sections/FinalFooter";
 import { Pattern, PointsOfLight } from "../Decor";
 import Image from "next/image";
@@ -20,7 +19,6 @@ export async function PageShell({ locale, current, children }: { locale: Locale;
         <main id="main">{children}</main>
         <Footer t={t} />
       </MotionRoot>
-      <PreviewNote text={t.previewBar} extra={t.draftTranslation || undefined} closeLabel={t.dialog.close} />
     </DonateProvider>
   );
 }

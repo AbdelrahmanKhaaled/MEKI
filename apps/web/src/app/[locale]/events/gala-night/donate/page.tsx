@@ -9,7 +9,6 @@ import { Footer } from "@/components/sections/FinalFooter";
 import { getPageContent } from "@/lib/content";
 import { DonateProvider } from "@/components/DonateProvider";
 import { Header } from "@/components/Header";
-import { PreviewNote } from "@/components/PreviewNote";
 import { FlowBand } from "@/components/pages/FlowBand";
 import { GivingForm } from "@/components/giving/GivingForm";
 import { OfficialFormHandoff } from "@/components/booking/OfficialFormHandoff";
@@ -63,7 +62,6 @@ export default async function GalaDonatePage({ params }: { params: Promise<{ loc
         </div>
       </main>
       <Footer t={t} />
-      <PreviewNote text={t.previewBar} extra={t.draftTranslation || undefined} closeLabel={t.dialog.close} />
     </DonateProvider>
   );
 }

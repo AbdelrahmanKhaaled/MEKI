@@ -40,7 +40,7 @@ export type GalaDict = {
   hero: { eyebrow: string; title: string; line: string; date: string; time: string; venue: string; cta: string; ctaNote: string };
   purpose: { eyebrow: string; title: string; body: string[] };
   /** `code` links a card to its CMS item (EVENT_HIGHLIGHTS) for the card photo and any edited wording. */
-  experience: { eyebrow: string; title: string; intro: string; items: { code: string; title: string; text: string }[]; pendingNote: string };
+  experience: { eyebrow: string; title: string; intro: string; items: { code: string; title: string; text: string }[];};
   /** Host section (item 17). The photo comes only from the published EVENT_SPEAKERS section (code "host"). */
   host: { eyebrow: string; name: string; line: string };
   timeline: { eyebrow: string; title: string; hours: string; acts: TimelineAct[]; note: string };
@@ -77,19 +77,21 @@ export const galaEn: GalaDict = {
   hero: {
     eyebrow: "MEKI Gala Night",
     title: "Every Light Counts",
-    line: "One evening. Many lights. A shared illumination for lasting change.", // [P]
-    date: "Saturday, December 12, 2026",
-    time: "3:30 – 8:30 PM (New York time)",
-    venue: "583 Park Avenue, New York",
-    cta: "Book your place",
+    line: "One evening. One shared purpose. A brighter future.", // [P]
+    date: "Date: Saturday, December 12, 2026",
+    time: "Time: 3:30 – 8:30 PM (New York time)",
+    venue: "Venue: 583 Park Avenue, New York",
+    cta: "Reserve Your Seat",
     ctaNote: "Booking details are being confirmed.",
   },
   purpose: {
     eyebrow: "Why we gather",
-    title: "One light is small. Together, they illuminate.",
+    title: "Every Contribution Matters. Together, We Transform Lives.",
     body: [
-      "Each guest at the Gala lights a lamp. Joined together, those individual lights become a shared illumination for MEKI's programs.", // [P] per Gala PDF (copy drafted)
-      "It is the idea behind MEKI itself: partners across the world, building lasting change together.",
+      "Every act of generosity has the power to change a life. When we come together, that power multiplies, creating opportunities, empowering communities, and building a brighter, more sustainable future.", // [P] per Gala PDF (copy drafted)
+      "MEKI’s inaugural gala brings together individuals, philanthropists, and institutions united by a shared belief: meaningful and lasting change is achieved through collective action.",
+      "Each light represents a contribution, a commitment, and a promise of hope. Together, they symbolize the very essence of MEKI.",
+      "Lasting Change, Built Together.",
     ],
   },
   experience: {
@@ -104,7 +106,6 @@ export const galaEn: GalaDict = {
       // [C] item 19: "Craft display" removed — there is no sales or merchandise table.
       { code: "auction", title: "Live auction", text: "A live auction during the evening." }, // brands not named (confirmed 22 Nov)
     ],
-    pendingNote: "Evening details are being finalized with the events team.",
   },
   host: { eyebrow: "Your host", name: "Raya Abirached", line: "Your host for the evening." }, // [C] item 17
   timeline: {
@@ -167,7 +168,7 @@ export const galaEn: GalaDict = {
     price: "USD 500",
     bookNow: "Book Now",
     rules: ["One ticket per guest", "Each ticket carries the guest's own name", "No plus-one"], // [C] item 22
-    note: "Booking and payment arrangements will be handled by our fiscal sponsor and are being confirmed. Nothing can be purchased on this page yet.",
+    note: "Ticket reservations and payments are securely processed through our fiscal sponsor, Springs of Dignity International. By clicking “Book Now,” you will be redirected to the dedicated payment platform to complete your reservation",
     contact: "Questions? Email {email}",
   },
   sponsorship: {
@@ -215,14 +216,14 @@ export const galaEn: GalaDict = {
     book: {
       title: "Book your place",
       text: "Reserve an individual ticket in your own name.",
-      cta: "Book your place",
-      status: "Booking is not open yet. We will share the booking details as soon as they are confirmed.",
+      cta: "Reserve Your Seat",
+      status: "Booking is open.",
     },
     give: {
       title: "Donate without attending",
       text: "Support the Gala campaign even if you cannot join us.",
       cta: "Donate without attending",
-      status: "Online giving is not open yet. No payment is taken on this page.",
+      status: "Online giving is now available.",
       projectText: "Gala gifts support {project}, the single project approved with our fiscal sponsor, Spring of Dignity International (SDI).",
       openStatus: "Opens SDI's secure donation form on Zeffy. SDI receives the gift and issues your receipt.",
       closedStatus: "The Gala donation campaign has closed. Thank you to everyone who gave.",
@@ -241,19 +242,21 @@ export const galaAr: GalaDict = {
   hero: {
     eyebrow: "أمسية MEKI الخيرية",
     title: "كل نور له أثر",
-    line: "أمسية واحدة، وأنوار كثيرة، وإضاءة مشتركة من أجل تغيير دائم.",
-    date: "السبت، 12 ديسمبر 2026",
-    time: "3:30 – 8:30 مساءً (بتوقيت نيويورك)",
-    venue: "583 بارك أفينيو، نيويورك",
-    cta: "احجز مكانك",
+    line: "أمسية واحدة. هدف واحد يجمعنا. مستقبل أكثر إشراقًا.",
+    date: "التاريخ: السبت، 12 ديسمبر 2026",
+    time: "الوقت: 3:30 – 8:30 مساءً (بتوقيت نيويورك)",
+    venue: "المكان: 583 بارك أفينيو، نيويورك ",
+    cta: "احجز مقعدك",
     ctaNote: "تفاصيل الحجز قيد التأكيد.",
   },
   purpose: {
     eyebrow: "لماذا نجتمع",
-    title: "نور واحد صغير، لكنها معًا تضيء.",
+    title: "كل مساهمة تصنع فارقًا. معًا، نُغيّر حياة الناس.",
     body: [
-      "يُضيء كل ضيف في الأمسية مصباحه، وتتحد هذه الأنوار الفردية في إضاءة مشتركة لبرامج MEKI.",
-      "هذه هي فكرة MEKI نفسها: شركاء حول العالم يبنون تغييرًا دائمًا معًا.",
+      "كل عمل من أعمال العطاء يمتلك القدرة على تغيير حياة إنسان. وعندما نتحد معًا، تتضاعف هذه القدرة، لنصنع الفرص، ونمكّن المجتمعات، ونبني مستقبلًا أكثر إشراقًا واستدامة.",
+      "تجمع الأمسية الافتتاحية لـ MEKI نخبة من الأفراد والفاعلين في مجال العمل الخيري والمؤسسات، متحدين حول إيمان مشترك بأن التغيير الحقيقي والمستدام يتحقق من خلال العمل الجماعي.",
+      "يمثل كل نور مساهمةً والتزامًا ووعدًا بالأمل. وعندما تجتمع هذه الأنوار، فإنها تجسد جوهر رسالة MEKI.",
+      "تغييرٌ مستدام، نصنعه معًا.",
     ],
   },
   experience: {
@@ -267,7 +270,6 @@ export const galaAr: GalaDict = {
       { code: "lamps", title: "لحظة إضاءة المصابيح", text: "يلتقي نور كل ضيف في الإضاءة المشتركة." },
       { code: "auction", title: "مزاد حي", text: "مزاد حي خلال الأمسية." },
     ],
-    pendingNote: "تفاصيل الأمسية قيد الاستكمال مع فريق الفعاليات.",
   },
   host: { eyebrow: "مقدّمة الأمسية", name: "رايا أبي راشد", line: "مقدّمة أمسيتكم." },
   timeline: {
@@ -329,7 +331,7 @@ export const galaAr: GalaDict = {
     price: "500 دولار أمريكي",
     bookNow: "احجز الآن",
     rules: ["تذكرة واحدة لكل ضيف", "تحمل كل تذكرة اسم الضيف نفسه", "لا يُسمح بمرافق"],
-    note: "ستتولى الجهة الراعية مالياً ترتيبات الحجز والدفع وهي قيد التأكيد. لا يمكن شراء أي شيء من هذه الصفحة بعد.",
+    note: "تتم معالجة حجوزات التذاكر والمدفوعات بأمان من خلال راعينا المالي Springs of Dignity International. عند الضغط على «احجز الآن»، سيتم تحويلك إلى منصة الدفع المخصصة لإتمام عملية الحجز.",
     contact: "لديك سؤال؟ راسلنا على {email}",
   },
   sponsorship: {
@@ -369,12 +371,12 @@ export const galaAr: GalaDict = {
   booking: {
     eyebrow: "الحجز والعطاء",
     title: "طريقتان للمشاركة.",
-    book: { title: "احجز مكانك", text: "احجز تذكرة فردية باسمك.", cta: "احجز مكانك", status: "الحجز غير متاح بعد. سنشارك تفاصيله فور تأكيدها." },
+    book: { title: "احجز مقعدك", text: "احجز تذكرة فردية باسمك.", cta: "احجز مكانك", status: "باب الحجز مفتوح." },
     give: {
       title: "تبرّع دون حضور",
       text: "ادعم حملة الأمسية حتى لو تعذّر حضورك.",
       cta: "تبرّع دون حضور",
-      status: "التبرع الإلكتروني غير متاح بعد. لا تُحصَّل أي مدفوعات من هذه الصفحة.",
+      status: "خدمة التبرع عبر الإنترنت متاحة الآن.",
       projectText: "تدعم تبرعات الأمسية {project}، وهو المشروع الوحيد المعتمد مع الجهة الراعية مالياً Spring of Dignity International (SDI).",
       openStatus: "يفتح نموذج التبرع الآمن الخاص بـ SDI على Zeffy. تتلقى SDI التبرع وتُصدر إيصالك.",
       closedStatus: "اختُتمت حملة تبرعات الأمسية. شكراً لكل من تبرّع.",

@@ -186,9 +186,6 @@ export function GalaExperience({ g, cards }: { g: GalaDict; cards?: ExperienceCa
             );
           })}
         </ol>
-        <p data-reveal className="mt-8 text-sm text-gold-text">
-          {e.pendingNote}
-        </p>
       </div>
     </section>
   );
@@ -644,19 +641,6 @@ export function GalaBooking({ g, bookHref, bookStatus, give, disclosure }: { g: 
             {disclosure}
           </p>
         )}
-      </div>
-    </section>
-  );
-}
-
-/** Item 14: "Follow us" at the end of the Gala page (same accounts as the footer). */
-export function GalaFollow({ g, links, newTab }: { g: GalaDict; links: SocialLink[]; newTab: string }) {
-  if (!links.some((l) => /^https:\/\//.test(l.url))) return null;
-  return (
-    <section aria-label={g.follow.title} className="bg-deep-green-3 pb-12 pt-4 text-white">
-      <div className="container-x border-t border-white/15 pt-10">
-        <p className="mb-5 max-w-xl text-mint-line">{g.follow.text}</p>
-        <SocialLinks links={links} title={g.follow.title} newTab={newTab} />
       </div>
     </section>
   );

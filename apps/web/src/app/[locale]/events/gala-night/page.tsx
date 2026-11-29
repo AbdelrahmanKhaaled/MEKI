@@ -14,14 +14,12 @@ import { getGala, PROPOSED_SPONSORSHIP } from "@/content/gala";
 import { MotionRoot } from "@/components/MotionRoot";
 import { Header } from "@/components/Header";
 import { DonateProvider } from "@/components/DonateProvider";
-import { PreviewNote } from "@/components/PreviewNote";
 import { Footer } from "@/components/sections/FinalFooter";
 import {
   GalaHero,
   GalaPurpose,
   GalaExperience,
   GalaHost,
-  GalaFollow,
   GalaVenue,
   GalaAttendance,
   SponsorshipSection,
@@ -143,7 +141,6 @@ export default async function GalaNightPage({ params }: { params: Promise<{ loca
           <GalaCauses g={g} causes={[]} />
           <GalaFaq g={g} />
           <GalaBooking g={g} bookHref={`/${locale}/events/gala-night/book`} bookStatus={bookingOpen ? (hostedMode ? getBookingCopy(locale).hosted.intro : getBookingCopy(locale).tickets.rule) : base.booking.book.status} give={give} disclosure={fr?.disclosures?.website ?? null} />
-          <GalaFollow g={g} links={t.footer.social} newTab={t.footer.newTab} />
           <p className="bg-deep-green-3 pb-10 text-center">
             <a href={back} className="text-sm font-bold text-mint-line underline-offset-4 hover:text-white hover:underline">
               {g.back}
@@ -152,7 +149,6 @@ export default async function GalaNightPage({ params }: { params: Promise<{ loca
         </main>
         <Footer t={t} />
       </MotionRoot>
-      <PreviewNote text={t.previewBar} extra={g.draftNote || t.draftTranslation || undefined} closeLabel={t.dialog.close} />
     </DonateProvider>
   );
 }

@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import { PreviewNote } from "@/components/PreviewNote";
 import { isLocale } from "@/lib/i18n";
 import { getPageContent } from "@/lib/content";
 import { DonateProvider } from "@/components/DonateProvider";
@@ -61,9 +60,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </main>
         <Footer t={t} />
       </MotionRoot>
-
-      {/* Persistent, honest preview notice (payment availability). */}
-      <PreviewNote text={t.previewBar} extra={t.draftTranslation || undefined} closeLabel={t.dialog.close} />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </DonateProvider>

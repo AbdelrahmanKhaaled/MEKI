@@ -26,9 +26,9 @@ export const galaAgendaEn: GalaAgendaCopy = {
       name: "The Spark",
       time: "3:30 – 5:00 PM",
       items: [
-        { time: "3:30", title: "Where Connections Begin", note: "Pre-event" },
+        { time: "3:30", title: "Where Connections Begin", note: "Cocktail Hour" },
         { time: "4:30", title: "The First Spark", note: "Raya Abirached · Master of Ceremonies" },
-        { time: "4:45", title: "A Vision Beyond Borders", note: "Dr. Hassan el Khateeb" },
+        { time: "4:45", title: "A Vision Beyond Borders", note: "H.E Hassan El Khatib" },
       ],
     },
     {
@@ -76,9 +76,9 @@ export const galaAgendaAr: GalaAgendaCopy = {
       name: "الشرارة",
       time: "3:30 – 5:00 م",
       items: [
-        { time: "3:30", title: "حيث تبدأ الصلات", note: "ما قبل الحفل" },
+        { time: "3:30", title: "حيث تبدأ الصلات", note: "فقرة الاستقبال" },
         { time: "4:30", title: "الشرارة الأولى", note: "رايا أبي راشد · مقدّمة الحفل" },
-        { time: "4:45", title: "رؤية تتجاوز الحدود", note: "د. حسن الخطيب" },
+        { time: "4:45", title: "رؤية تتجاوز الحدود", note: "معالي السيد حسن الخطيب" },
       ],
     },
     {

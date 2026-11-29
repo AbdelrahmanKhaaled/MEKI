@@ -9,7 +9,6 @@ import { Footer } from "@/components/sections/FinalFooter";
 import { getPageContent } from "@/lib/content";
 import { DonateProvider } from "@/components/DonateProvider";
 import { Header } from "@/components/Header";
-import { PreviewNote } from "@/components/PreviewNote";
 import { BookingFlow } from "@/components/booking/BookingFlow";
 import { FlowBand } from "@/components/pages/FlowBand";
 import { ticketHandoffUrl } from "@/lib/official-forms";
@@ -48,7 +47,6 @@ export default async function GalaBookPage({ params }: { params: Promise<{ local
         </div>
       </main>
       <Footer t={t} />
-      <PreviewNote text={t.previewBar} extra={t.draftTranslation || undefined} closeLabel={t.dialog.close} />
     </DonateProvider>
   );
 }

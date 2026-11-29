@@ -56,7 +56,6 @@ export const en = {
     description:
       "MEKI unites partners across the world behind development that lasts. Nine evidence-based programs, inspired by the legacy of Misr El-Kheir, with every contribution accounted for.",
   },
-  previewBar: "Preview site · Online giving is not yet open. No payments are taken on this page.",
   draftTranslation: "",
   nav: {
     skip: "Skip to content",

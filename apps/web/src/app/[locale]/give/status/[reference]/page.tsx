@@ -8,7 +8,6 @@ import { Footer } from "@/components/sections/FinalFooter";
 import { getPageContent } from "@/lib/content";
 import { DonateProvider } from "@/components/DonateProvider";
 import { Header } from "@/components/Header";
-import { PreviewNote } from "@/components/PreviewNote";
 import { FlowBand } from "@/components/pages/FlowBand";
 import { IntentStatus } from "@/components/giving/IntentStatus";
 
@@ -42,7 +41,6 @@ export default async function GiftStatusPage({ params }: { params: Promise<{ loc
         </div>
       </main>
       <Footer t={t} />
-      <PreviewNote text={t.previewBar} extra={t.draftTranslation || undefined} closeLabel={t.dialog.close} />
     </DonateProvider>
   );
 }
