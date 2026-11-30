@@ -75,16 +75,16 @@ try {
           assert.equal(await page.locator("#experience li .p10-icon").count(), 4);
           assert.equal(await page.locator("#experience img[src*='venue-exterior-day']").count(), 1);
           assert.equal(await page.locator("#purpose img").count(), 0);
-          assert.equal(await page.locator("#program h3[id^='act-']").count(), 4);
+          assert.equal(await page.locator("#program h3[id^='agenda-act-']").count(), 4); // static agenda ids since eb39274
           assert.match(await page.getByTestId("gala-venue-address").innerText(), /10065/);
           const exterior = await page.getByTestId("gala-venue-photos").locator("img").boundingBox();
           assert.ok(exterior && exterior.width <= 547 && Math.abs(exterior.height - exterior.width * 365 / 547) < 1);
-          assert.ok(await page.locator(`#booking a[href='/${locale}/events/gala-night/book']`).count());
+          assert.ok(await page.locator(`#booking a[href='https://givebutter.com/SDI-Misr-El-Kheir']`).count()); // MEKI final routing, 30 Nov 2026
           await page.locator("#experience").screenshot({ path: path.join(shots, `${locale}-${width}-experience.png`) });
           const photo = page.getByTestId("gala-host-photo").locator("img");
           await photo.scrollIntoViewIfNeeded();
           await photo.evaluate((img) => img.decode());
-          assert.equal(await page.getByTestId("gala-sponsor-now").getAttribute("href"), "https://givebutter.com/c/misr-el-kheir-foundation-spring-of-dignity-gala-new-york-sponsors");
+          assert.equal(await page.getByTestId("gala-sponsor-now").getAttribute("href"), "https://givebutter.com/misr-el-kheir-foundation-spring-of-dignity-gala-new-york-sponsors");
           assert.equal(await page.getByTestId("gala-sponsor-packages").getAttribute("href"), "/gala/sponsorship-packages.pdf");
           assert.equal(await page.getByTestId("gala-partners").count(), 0);
         } else {
@@ -124,7 +124,8 @@ try {
   Object.assign(status, { stage: "VERIFIED", verifiedAt: "2026-11-25T12:00:00Z" });
   await page.reload();
   await page.locator('[data-testid="intent-status"][data-state="ok"]').waitFor();
-  assert.deepEqual(await conversions(), [{ send_to: "AW-11325728548/Hbz7CN6amN0YEKTOw5gq", value: 1, currency: "EGP", transaction_id: reference }]);
+  // real verified amount + currency since 5b688ef (lib/donation-tracking.ts conversionValue); transaction_id = reference for dedup
+  assert.deepEqual(await conversions(), [{ send_to: "AW-11325728548/Hbz7CN6amN0YEKTOw5gq", value: 20, currency: "USD", transaction_id: reference }]);
   await page.reload();
   await page.locator('[data-testid="intent-status"][data-state="ok"]').waitFor();
   assert.deepEqual(await conversions(), []);

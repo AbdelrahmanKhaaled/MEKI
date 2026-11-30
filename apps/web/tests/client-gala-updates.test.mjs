@@ -15,11 +15,12 @@ test("1. Ticket Section: Book Now appears directly below ticket price and links 
 
   // Book Now button exists in GalaAttendance directly below ticket price
   assert.match(galaSections, /data-testid="gala-book-now"/);
-  assert.match(galaSections, /href=\{bookHref\}/);
+  assert.match(galaSections, /href=\{book\.href\}/); // audit #1: one BookLink destination for every Reserve Your Seat button
   assert.match(galaSections, /btn btn-gold/);
 
   // GalaAttendance receives bookHref pointing to booking flow
-  assert.match(galaPage, /<GalaAttendance g=\{g\} price=\{apiPrice\} bookHref=\{`\/\$\{locale\}\/events\/gala-night\/book`\} \/>/);
+  assert.match(galaPage, /<GalaAttendance g=\{g\} price=\{apiPrice\} book=\{book\} \/>/);
+  assert.match(galaPage, /href: `\/\$\{locale\}\/events\/gala-night\/book`/);
 
   // Inquiries email is NOT inside the Ticket section (GalaAttendance)
   const attendanceSrc = galaSections.slice(galaSections.indexOf("function GalaAttendance"), galaSections.indexOf("function SponsorshipSection"));
@@ -108,14 +109,15 @@ test("4. Gala FAQ: Four confirmed points correctly displayed in English and Arab
     const booking = items.find((i) => i.q === (locale === "ar" ? "الحجز" : "Bookings"));
     assert.ok(booking, `Bookings item exists in ${locale}`);
     assert.ok(!booking.pending, `Bookings is confirmed in ${locale}`);
-    if (locale === "en") assert.match(booking.a, /^Bookings are confirmed\./);
-    else assert.match(booking.a, /^الحجوزات مؤكدة\./);
+    // audit #12 (30 Nov 2026): the empty "Bookings are confirmed." now states how a booking is confirmed (existing approved SDI wording)
+    if (locale === "en") assert.match(booking.a, /confirmed by the e-mail you receive from SDI\/Givebutter after payment/);
+    else assert.match(booking.a, /SDI\/Givebutter بعد الدفع/);
 
     // Receipt Confirmation
     const receipts = items.find((i) => i.q === (locale === "ar" ? "الإيصالات" : "Receipts"));
     assert.ok(receipts, `Receipts item exists in ${locale}`);
     assert.ok(!receipts.pending, `Receipts is confirmed in ${locale}`);
-    if (locale === "en") assert.equal(receipts.a, "Receipts are confirmed.");
-    else assert.equal(receipts.a, "الإيصالات مؤكدة.");
+    if (locale === "en") assert.equal(receipts.a, "Your receipt is issued by our fiscal sponsor, SDI, after payment.");
+    else assert.equal(receipts.a, "تصدر الجهة الراعية مالياً SDI إيصالك بعد الدفع.");
   }
 });

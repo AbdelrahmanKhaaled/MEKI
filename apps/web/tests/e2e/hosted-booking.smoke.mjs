@@ -13,7 +13,7 @@ const WEB = process.env.WEB_URL ?? "http://localhost:3000";
 const OUT = process.argv[2] ?? "./smoke-out-hosted";
 const ENGINE = process.env.BROWSER ?? "chromium";
 mkdirSync(OUT, { recursive: true });
-const FORM = "https://givebutter.com/c/SDI-Misr-El-Kheir";
+const FORM = "https://givebutter.com/SDI-Misr-El-Kheir";
 const TOKEN = "stub-hosted-token-0123456789abcdef";
 const REF = "EB-HSTD00000001";
 

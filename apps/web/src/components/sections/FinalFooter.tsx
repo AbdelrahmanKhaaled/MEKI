@@ -184,7 +184,8 @@ export function Footer({ t }: { t: Dict }) {
             {hasContact && f.note && <p className="mt-3 text-sm text-mint-line/80">{f.note}</p>}
           </div>
         </div>
-        <div className="flex flex-col items-start justify-between gap-4 pt-8 text-xs sm:flex-row sm:items-center">
+        {/* pb-24: at the very bottom of the page this row (incl. "Back to top") clears the site-wide floating Donate button */}
+        <div className="flex flex-col items-start justify-between gap-4 pb-24 pt-8 text-xs sm:flex-row sm:items-center">
           <p data-testid="footer-copyright">{copyright}</p>
           <p className="text-mint-line/70">{f.legalPending}</p>
           <a href="#top" className="inline-flex min-h-11 items-center gap-2 font-bold transition hover:text-white">

@@ -6,7 +6,7 @@ import { chromium, firefox, webkit } from "playwright-core";
 
 const WEB = process.env.WEB_URL ?? "http://localhost:3200";
 const ENGINE = process.env.BROWSER ?? "chromium";
-const TICKET = "https://givebutter.com/c/SDI-Misr-El-Kheir";
+const TICKET = "https://givebutter.com/SDI-Misr-El-Kheir";
 const DONATION = "https://www.zeffy.com/en-US/donation-form/misr-el-kheir-foundation-gala-new-york-donation";
 const browser = ENGINE === "chromium"
   ? await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true })

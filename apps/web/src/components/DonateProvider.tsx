@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { X, ShieldCheck, ArrowRight, Lock } from "lucide-react";
+import { X, ShieldCheck, ArrowRight, Lock, Heart } from "lucide-react";
 import type { CreatedDonation, CreateDonationRequest, DonationDesignation, DonationFrequency, PaymentSessionResponse, PublicDonationConfig, PublicGivingOptions } from "@meki/api-client";
 import type { Dict } from "@/content/en";
 import type { Locale } from "@/lib/i18n";
@@ -10,6 +10,7 @@ import type { LiveCampaign } from "@/lib/content";
 import { ApiRequestError, clientApi } from "@/lib/api";
 import { rememberDonation } from "@/lib/donation-session";
 import { giveHref, isRoutable } from "@/lib/giving";
+import { globalDonateUrl, programmeDonationUrl } from "@/lib/official-forms";
 
 /** A fully validated choice from the donation form; the backend re-validates everything. */
 export type CheckoutChoice = {
@@ -32,11 +33,13 @@ type DonationCtx = {
   /** Backend donation configuration; null until loaded or when the API is unreachable (= preview mode). */
   config: PublicDonationConfig | null;
   liveCampaigns: LiveCampaign[];
+  /** SDI-hosted giving availability (null = unknown / API unreachable). Used only to decide whether a Give button looks "active". */
+  giving: PublicGivingOptions | null;
   /** Destination the donation form should preselect (a new object per click, so repeated clicks re-apply). */
   preselect: { value: string } | null;
 };
 
-const Ctx = createContext<DonationCtx>({ open: () => {}, config: null, liveCampaigns: [], preselect: null });
+const Ctx = createContext<DonationCtx>({ open: () => {}, config: null, liveCampaigns: [], giving: null, preselect: null });
 export const useDonate = () => useContext(Ctx).open;
 export const useDonationContext = () => useContext(Ctx);
 
@@ -115,7 +118,7 @@ export function DonateProvider({ t, locale, liveCampaigns = [], children }: { t:
   const summary = [sel?.amount, sel?.frequency, sel?.destination].filter(Boolean).join(" · ");
 
   return (
-    <Ctx.Provider value={{ open, config, liveCampaigns, preselect }}>
+    <Ctx.Provider value={{ open, config, liveCampaigns, giving, preselect }}>
       {children}
       <dialog
         ref={ref}
@@ -149,8 +152,19 @@ export function DonateProvider({ t, locale, liveCampaigns = [], children }: { t:
                   <span className="mt-1 block text-body-grey">{t.dialog.noCharge}</span>
                 </div>
               )}
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a href={giveHref(locale ?? "en", { programmeSlug: sel?.programmeSlug, amount: sel?.amountValue })} onClick={close} className="btn btn-green" data-testid="donate-dialog-preview">
+              {/* 30 Nov 2026: the real, MEKI-approved destination — the chosen programme's own Givebutter form, otherwise the general
+                  Givebutter campaign (lib/official-forms.ts). External, new tab; opening it records nothing. */}
+              {(() => {
+                const url = (sel?.programmeSlug && programmeDonationUrl(sel.programmeSlug)) || globalDonateUrl();
+                return url ? (
+                  <a href={url} target="_blank" rel="noopener noreferrer external" referrerPolicy="no-referrer" onClick={close} className="btn btn-gold btn-glow mt-7 min-h-14 w-full text-base" data-testid="donate-dialog-donate">
+                    <Heart className="size-4" aria-hidden="true" /> {t.dialog.donate}
+                    <span className="sr-only">{` ${t.dialog.newTab}`}</span>
+                  </a>
+                ) : null;
+              })()}
+              <div className="mt-4 flex flex-wrap gap-3">
+                <a href={giveHref(locale ?? "en", { programmeSlug: sel?.programmeSlug, amount: sel?.amountValue })} onClick={close} className="btn btn-outline" data-testid="donate-dialog-preview">
                   {t.dialog.preview} <ArrowRight className="btn-arrow size-4" />
                 </a>
                 <button onClick={close} className="btn btn-outline">
@@ -313,9 +327,12 @@ export function GiveButton({
   selection,
   ...rest
 }: { className?: string; children: React.ReactNode; selection?: Selection } & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "onClick">) {
-  const open = useDonate();
+  const { open, giving, config } = useDonationContext();
+  // Glow only when this Give button genuinely leads to a payable journey (own SDI channel, an accepted Gala-only offer, or live payments).
+  const slug = selection?.programmeSlug;
+  const active = !!config?.paymentsEnabled || isRoutable(giving, slug);
   return (
-    <button type="button" className={className} onClick={() => open(selection)} {...rest}>
+    <button type="button" className={`${className ?? ""}${active ? " btn-glow" : ""}`} onClick={() => open(selection)} {...rest}>
       {children}
     </button>
   );

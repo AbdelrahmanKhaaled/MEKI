@@ -6,8 +6,9 @@ import { OFFICIAL_GALA_FORMS, isOfficialFormUrl, isOfficialZeffyUrl, officialFor
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 
 test('official Gala forms are exactly the client-supplied Givebutter / Zeffy URLs', () => {
-  assert.equal(OFFICIAL_GALA_FORMS.ticket, 'https://givebutter.com/c/SDI-Misr-El-Kheir');
-  assert.equal(OFFICIAL_GALA_FORMS.sponsor, 'https://givebutter.com/c/misr-el-kheir-foundation-spring-of-dignity-gala-new-york-sponsors');
+  // MEKI final payment routing (30 Nov 2026)
+  assert.equal(OFFICIAL_GALA_FORMS.ticket, 'https://givebutter.com/SDI-Misr-El-Kheir');
+  assert.equal(OFFICIAL_GALA_FORMS.sponsor, 'https://givebutter.com/misr-el-kheir-foundation-spring-of-dignity-gala-new-york-sponsors');
   assert.equal(OFFICIAL_GALA_FORMS.donation, 'https://www.zeffy.com/en-US/donation-form/misr-el-kheir-foundation-gala-new-york-donation');
   for (const u of Object.values(OFFICIAL_GALA_FORMS)) {
     assert.equal(isOfficialFormUrl(u), true);

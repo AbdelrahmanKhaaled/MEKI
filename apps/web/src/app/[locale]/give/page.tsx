@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import Image from "next/image";
-import { ArrowRight, BadgeCheck, ClipboardCheck, Layers, Landmark, Mail, X } from "lucide-react";
+import { ArrowRight, BadgeCheck, ClipboardCheck, Heart, Layers, Landmark, Mail, X } from "lucide-react";
 import { media } from "@/content/media";
 import { isLocale } from "@/lib/i18n";
 import { getPageContent } from "@/lib/content";
@@ -15,11 +15,18 @@ import type { PublicGivingOptions } from "@meki/api-client";
 import { fetchPublicContent } from "@/lib/api";
 import { getGivingCopy } from "@/content/giving";
 import { GivingForm } from "@/components/giving/GivingForm";
+import { donationHandoffUrl, programmeDonationUrl } from "@/lib/official-forms";
 
 /** Icons for the four approved trust commitments (order matches the dictionary). */
 const TRUST_ICONS = [ClipboardCheck, BadgeCheck, Layers, Landmark];
 
 export const revalidate = 300;
+
+/** Audit #11: shown only while the Gala donation path really exists (released official form). Gala gifts only — programme forms are listed below. */
+const GALA_NOW = {
+  en: { title: "You can give now through the Gala campaign", text: "Gala donations are received by our fiscal sponsor, Spring of Dignity International (SDI), on its official Zeffy form. To support one program, use that program's Donate button below.", cta: "Give to the Gala campaign", newTab: "(opens in a new tab)" },
+  ar: { title: "يمكنك التبرع الآن عبر حملة الأمسية", text: "تتلقى الجهة الراعية مالياً Spring of Dignity International (SDI) تبرعات الأمسية عبر نموذجها الرسمي على Zeffy. لدعم برنامج بعينه، استخدم زر التبرع الخاص به أدناه.", cta: "تبرّع لحملة الأمسية", newTab: "(يفتح في علامة تبويب جديدة)" },
+} as const;
 
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 
@@ -42,6 +49,46 @@ export default async function GivePage({ params }: { params: Promise<{ locale: s
     <PageShell locale={locale} current="give">
       {/* Campaign photography from MEKI's own programs: hospital incubators, water lines, workshops. */}
       <PageHero eyebrow={p.eyebrow} title={p.title} lead={p.intro} layout="mosaic" images={["incubator", "water-pipeline", "carpentry"]} />
+
+      {/* Gala-specific Give action: DIRECT to SDI's Zeffy Gala form (MEKI decision 30 Nov 2026). General giving below stays closed. */}
+      {donationHandoffUrl() && (
+        <section aria-labelledby="gala-now-title" className="bg-deep-green-3 py-8 text-white" data-testid="give-gala-now">
+          <div className="container-x flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
+            <div className="max-w-2xl">
+              <h2 id="gala-now-title" className="font-serif text-2xl">{GALA_NOW[locale].title}</h2>
+              <p className="mt-1 text-sm text-mint-line">{GALA_NOW[locale].text}</p>
+            </div>
+            <a href={donationHandoffUrl()!} target="_blank" rel="noopener noreferrer external" referrerPolicy="no-referrer" className="btn btn-gold btn-glow min-h-14 shrink-0 px-8 text-base" data-testid="give-gala-now-link">
+              {GALA_NOW[locale].cta}
+              <span className="sr-only">{` ${GALA_NOW[locale].newTab}`}</span>
+            </a>
+          </div>
+        </section>
+      )}
+
+      {/* 30 Nov 2026: one MEKI-approved Givebutter form per programme (lib/official-forms.ts, keyed by slug). Outbound links only —
+          nothing is recorded here. Plain links (no glow): each programme page carries the primary glowing "Donate Now". */}
+      <section aria-labelledby="give-programmes-title" className="section-y bg-limestone" data-testid="give-programmes">
+        <div className="container-x">
+          <h2 id="give-programmes-title" data-reveal className="headline mb-4 max-w-2xl">{p.programmesTitle}</h2>
+          <p data-reveal className="mb-10 max-w-2xl text-lg text-body-grey">{p.programmesText}</p>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {t.programmes.items.map((item) => {
+              const url = programmeDonationUrl(item.slug);
+              if (!url) return null;
+              return (
+                <li key={item.slug} className="flex items-center justify-between gap-4 rounded-[1.5rem] border border-stone-line bg-paper p-5">
+                  <a href={`/${locale}/programs/${item.slug}`} className="font-serif text-lg leading-snug text-ink hover:text-meki-green">{item.name}</a>
+                  <a href={url} target="_blank" rel="noopener noreferrer external" referrerPolicy="no-referrer" className="btn btn-outline min-h-11 shrink-0 px-5 text-sm" data-testid={`give-programme-${item.slug}`}>
+                    <Heart className="size-4" aria-hidden="true" /> {p.programmeCta}
+                    <span className="sr-only">{` — ${item.name} ${GALA_NOW[locale].newTab}`}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
 
       {/* How giving works: vertical numbered path, content from the shared dictionary / CMS. */}
       <section aria-labelledby="steps-title" className="section-y bg-paper">
@@ -153,7 +200,7 @@ export default async function GivePage({ params }: { params: Promise<{ locale: s
                 {p.notifyContact} <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
               </a>
             )}
-            {/* Phase 12B: the only fiscal-sponsor channel today is the Gala campaign (one approved project) — an information link, not a payment button. */}
+            {/* An information link to the Gala campaign page — not a payment button. */}
             <a href={`/${locale}/events/gala-night#booking`} className="btn btn-outline-light min-h-14 px-8">
               {p.galaLink}
             </a>

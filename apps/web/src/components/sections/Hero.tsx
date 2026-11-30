@@ -6,6 +6,7 @@ import { coverSizes, slotImage } from "@/content/media";
 import { Pattern, PointsOfLight, GoldArc } from "../Decor";
 import { QuickDonate } from "../QuickDonate";
 import { NoBreak } from "../NoBreak";
+import { galaBookingGlow } from "@/lib/official-forms";
 
 export function Hero({ t, locale }: { t: Dict; locale: Locale }) {
   const h = t.hero;
@@ -41,7 +42,7 @@ export function Hero({ t, locale }: { t: Dict; locale: Locale }) {
             <NoBreak text={h.lead} />
           </p>
           <div data-hero-item className="flex flex-wrap gap-3">
-            <a href={h.ctaPrimaryHref} className="btn btn-gold">
+            <a href={h.ctaPrimaryHref} className={`btn btn-gold${galaBookingGlow(h.ctaPrimaryHref) ? " btn-glow" : ""}`}>
               {h.ctaPrimary} <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
             </a>
             <a href="#programmes" className="btn btn-outline-light">

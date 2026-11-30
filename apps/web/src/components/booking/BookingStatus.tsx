@@ -184,7 +184,7 @@ export function BookingStatus({ locale, reference }: { locale: Locale; reference
             </ol>
             <p className="mb-4 text-sm text-body-grey">{c.hosted.noPrefill}</p>
             {hostedUrl ? (
-              <a href={hostedUrl} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="btn btn-gold min-h-12">
+              <a href={hostedUrl} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="btn btn-gold btn-glow min-h-12">
                 {c.hosted.openForm} <ExternalLink className="size-4" aria-hidden="true" /> <span className="sr-only">{c.hosted.newTab}</span>
               </a>
             ) : (
@@ -197,7 +197,7 @@ export function BookingStatus({ locale, reference }: { locale: Locale; reference
         {zeffy && view === "confirmed" && <p className="mt-2 border-t border-stone-line pt-6 text-sm">{s.sdi.noTickets}</p>}
 
         {!zeffy && (view === "awaiting" || view === "failed") && (
-          <button type="button" onClick={() => void pay()} disabled={busy === "pay"} className="btn btn-gold min-h-12 disabled:opacity-60">{s.payAgain}</button>
+          <button type="button" onClick={() => void pay()} disabled={busy === "pay"} className="btn btn-gold btn-glow min-h-12 disabled:opacity-60">{s.payAgain}</button>
         )}
         {view === "processing" && (
           <button type="button" onClick={() => { setState({ kind: "loading" }); setTick((n) => n + 1); }} className="btn btn-outline min-h-12">{s.refresh}</button>

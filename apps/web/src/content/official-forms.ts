@@ -10,6 +10,8 @@ type HandoffCopy = {
   text: string;
   points: string[];
   cta: string;
+  /** Short label that stays on one line on a phone (the ticket button adds the price). */
+  shortCta: string;
   newTab: string;
   confirmNote: string;
 };
@@ -25,6 +27,7 @@ const en: Record<OfficialFormKind, HandoffCopy> = {
       "MEKI never sees or stores your card details.",
     ],
     cta: "Continue to the official ticket form",
+    shortCta: "Continue to tickets",
     newTab: "(opens in a new tab)",
     confirmNote: "Opening the form does not book a place. Your booking is confirmed only by the e-mail you receive from SDI/Givebutter after payment.",
   },
@@ -38,6 +41,7 @@ const en: Record<OfficialFormKind, HandoffCopy> = {
       "MEKI never sees or stores your card details.",
     ],
     cta: "Continue to the official sponsorship page",
+    shortCta: "Continue to sponsorship",
     newTab: "(opens in a new tab)",
     confirmNote: "Opening the page does not complete a sponsorship. Confirmation comes only from SDI/Givebutter after payment.",
   },
@@ -51,6 +55,7 @@ const en: Record<OfficialFormKind, HandoffCopy> = {
       "MEKI never sees or stores your card details.",
     ],
     cta: "Continue to the official donation form",
+    shortCta: "Continue to donation",
     newTab: "(opens in a new tab)",
     confirmNote: "Opening the form does not complete a gift. Your gift is confirmed only by the receipt you receive from SDI/Zeffy.",
   },
@@ -67,6 +72,7 @@ const ar: Record<OfficialFormKind, HandoffCopy> = {
       "لا تطّلع MEKI على بيانات بطاقتك ولا تحفظها.",
     ],
     cta: "المتابعة إلى نموذج التذاكر الرسمي",
+    shortCta: "المتابعة إلى التذاكر",
     newTab: "(يُفتح في علامة تبويب جديدة)",
     confirmNote: "فتح النموذج لا يعني حجز مقعد. يتأكد حجزك فقط بالبريد الإلكتروني الذي يصلك من SDI/Givebutter بعد الدفع.",
   },
@@ -80,6 +86,7 @@ const ar: Record<OfficialFormKind, HandoffCopy> = {
       "لا تطّلع MEKI على بيانات بطاقتك ولا تحفظها.",
     ],
     cta: "المتابعة إلى صفحة الرعاية الرسمية",
+    shortCta: "المتابعة إلى الرعاية",
     newTab: "(يُفتح في علامة تبويب جديدة)",
     confirmNote: "فتح الصفحة لا يعني إتمام الرعاية. يتأكد ذلك فقط بالإشعار الذي يصلك من SDI/Givebutter بعد الدفع.",
   },
@@ -93,6 +100,7 @@ const ar: Record<OfficialFormKind, HandoffCopy> = {
       "لا تطّلع MEKI على بيانات بطاقتك ولا تحفظها.",
     ],
     cta: "المتابعة إلى نموذج التبرع الرسمي",
+    shortCta: "المتابعة إلى التبرع",
     newTab: "(يُفتح في علامة تبويب جديدة)",
     confirmNote: "فتح النموذج لا يعني إتمام التبرع. يتأكد تبرعك فقط بالإيصال الذي يصلك من SDI/Zeffy.",
   },

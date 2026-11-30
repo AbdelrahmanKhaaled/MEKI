@@ -304,7 +304,7 @@ export function BookingFlow({ locale, disclosure = null, officialFormUrl = null 
               )}
               <div className="flex flex-wrap gap-3">
                 <button type="button" disabled={submitState !== "idle"} onClick={() => setStep(1)} className="btn btn-outline min-h-12 disabled:opacity-50">{c.review.back}</button>
-                <button type="button" onClick={() => void submit()} disabled={submitState !== "idle"} aria-busy={submitState !== "idle"} className="btn btn-gold min-h-12 disabled:cursor-not-allowed disabled:opacity-60">
+                <button type="button" onClick={() => void submit()} disabled={submitState !== "idle"} aria-busy={submitState !== "idle"} className="btn btn-gold btn-glow min-h-12 disabled:cursor-not-allowed disabled:opacity-60">
                   {submitState === "creating" ? c.review.creating : submitState === "redirecting" ? c.review.redirecting : c.review.submit}
                 </button>
               </div>

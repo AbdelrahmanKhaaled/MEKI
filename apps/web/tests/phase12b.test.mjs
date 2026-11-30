@@ -12,13 +12,10 @@ const galaPage = src("app/[locale]/events/gala-night/page.tsx");
 const sections = src("components/gala/GalaSections.tsx");
 const give = src("app/[locale]/give/page.tsx");
 
-test("programme pages: informational state unless programme-restricted giving is authorized by the API", () => {
-  assert.match(donate, /const programmeAuthorized = !!hostedUrl \|\| \(!!config\?\.paymentsEnabled && config\.designations\.includes\("PROGRAMME"\)\);/);
-  assert.match(donate, /if \(!programmeAuthorized\) return <ProgrammeGivingClosed/);
-  const closed = donate.slice(donate.indexOf("function ProgrammeGivingClosed"), donate.indexOf("function ProgrammeDonateForm"));
-  // no amounts, no submit/payment button, no external payment link in the closed state
-  assert.doesNotMatch(closed, /type="submit"|<button|amounts|open\(|target="_blank"/);
-  assert.match(closed, /events\/gala-night/); // information link only
+test("programme pages (MEKI approval, 30 Nov 2026): Donate Now opens the programme's own form; never the Gala checkout; no amounts or submit", () => {
+  assert.match(donate, /const url = programmeDonationUrl\(slug\);/);
+  assert.match(donate, /href=\{url\}/);
+  assert.doesNotMatch(donate, /type="submit"|<button|amounts|open\(|events\/gala-night|OFFICIAL_GALA_FORMS/);
 });
 
 test("Gala page: project named, SDI donation form linked and refund wording shown only when the API approves each", () => {
@@ -43,12 +40,13 @@ test("copy: donation refund wording is SDI's (donations only — never tickets);
   assert.doesNotMatch(getPages("en").give.availabilityTitle, /opens soon/i);
   for (const l of ["en", "ar"]) {
     const d = getPages(l).programDetail.donate;
-    for (const k of ["scopeTitle", "scopeText", "galaLink"]) assert.ok(d[k].trim(), `${l}.${k}`);
+    for (const k of ["eyebrow", "title", "designatedTo", "cta", "note", "newTab"]) assert.ok(d[k].trim(), `${l}.${k}`);
     assert.ok(getPages(l).give.galaLink.trim());
   }
 });
 
-test("/give stays a no-payment page: the Gala link is information, not a checkout", () => {
+test("/give takes no payment itself: outbound hosted links only (Gala Zeffy hand-off + approved programme forms from official-forms)", () => {
   assert.match(give, /events\/gala-night#booking/);
+  assert.match(give, /href=\{donationHandoffUrl\(\)!\}/); // MEKI decision 30 Nov 2026: Gala Give goes directly to SDI's Zeffy Gala form
   assert.doesNotMatch(give, /\/checkout|zeffy\.com|<form[ >]|type="submit"/i);
 });

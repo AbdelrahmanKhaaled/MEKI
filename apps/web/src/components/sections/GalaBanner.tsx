@@ -1,6 +1,7 @@
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import type { Dict } from "@/content/en";
 import { PointsOfLight } from "../Decor";
+import { galaBookingGlow } from "@/lib/official-forms";
 
 /** Homepage Gala call-to-action band. Non-transactional: it only links to the Gala page. */
 export function GalaBanner({ t }: { t: Dict }) {
@@ -25,7 +26,7 @@ export function GalaBanner({ t }: { t: Dict }) {
           </p>
         </div>
         <div data-reveal className="lg:col-span-4 lg:justify-self-end">
-          <a href={g.href} className="btn btn-gold min-h-14 px-8 text-base">
+          <a href={g.href} className={`btn btn-gold min-h-14 px-8 text-base${galaBookingGlow(g.href) ? " btn-glow" : ""}`}>
             {g.cta} <ArrowRight className="btn-arrow size-4" aria-hidden="true" />
           </a>
         </div>

@@ -224,7 +224,7 @@ test("Gala page: sponsor button only with a published link; partner logos and co
   assert.match(gala, /\{!lead && \(/); // the drawn map stays until venue photos are published
   const page = src("app/[locale]/events/gala-night/page.tsx");
   assert.match(page, /const published = event \? galaCmsFrom\(/);
-  assert.match(page, /<SponsorshipSection g=\{g\} tiers=\{sponsorPreview \? PROPOSED_SPONSORSHIP : undefined\} sponsor=\{cms\.sponsorship\} partners=\{cms\.partners\} \/>/);
+  assert.match(page, /<SponsorshipSection g=\{g\} tiers=\{sponsorPreview \? PROPOSED_SPONSORSHIP : undefined\} sponsor=\{cms\.sponsorship\} partners=\{cms\.partners\} lang=\{locale\} \/>/);
 });
 
 test("Hero photos: the approved 24 Nov 2026 delivery (Home P) replaced the old lady / pier photos as the built-in default", () => {

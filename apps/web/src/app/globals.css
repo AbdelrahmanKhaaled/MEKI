@@ -134,6 +134,87 @@
   .btn-outline { border: 1px solid var(--color-deep-green); color: var(--color-deep-green); }
   .btn-outline:hover { background: var(--color-deep-green); color: #fff; }
 
+  /*
+   * .btn-glow — the ONE reusable "payment is genuinely available" glow. Add it next to .btn-gold / .btn-green ONLY on an active
+   * booking / sponsor / donate entry point that really leads to an approved hosted checkout. Never on a disabled, preview or
+   * closed action. Box-shadow only (no layout shift, no extra elements, nothing clipped by the button's own overflow); the
+   * strength is the registered custom property --glow so hover/focus transition smoothly. Colours stay on the brand tokens.
+   */
+  .btn.btn-glow {
+    --glow-rgb: 214 161 70; /* harvest-gold */
+    box-shadow:
+      0 10px 30px -10px rgb(var(--glow-rgb) / 0.7),
+      0 0 calc(10px + 18px * var(--glow)) calc(1px + 3px * var(--glow)) rgb(var(--glow-rgb) / var(--glow));
+    animation: btnGlow 3.4s ease-in-out infinite;
+  }
+  .btn.btn-green.btn-glow { --glow-rgb: 0 128 102; /* meki-green */ }
+  .btn.btn-glow:hover,
+  .btn.btn-glow:focus-visible {
+    animation: btnGlowStrong 1.8s ease-in-out infinite;
+    box-shadow:
+      0 14px 34px -10px rgb(var(--glow-rgb) / 0.8),
+      0 0 calc(10px + 18px * var(--glow)) calc(1px + 3px * var(--glow)) rgb(var(--glow-rgb) / var(--glow));
+  }
+  .btn.btn-glow:focus-visible { outline: 3px solid var(--color-glow); outline-offset: 4px; }
+  /* Pressed: the glow settles and the button sinks 1px — transform + shadow only, so no layout shift. */
+  .btn.btn-glow:active {
+    animation: none;
+    --glow: 0.3;
+    transform: translateY(1px) scale(0.985);
+    box-shadow:
+      0 4px 14px -8px rgb(var(--glow-rgb) / 0.8),
+      0 0 10px 1px rgb(var(--glow-rgb) / var(--glow));
+  }
+  .btn.btn-glow:disabled, .btn.btn-glow[aria-disabled="true"] { animation: none; --glow: 0; box-shadow: none; }
+
+  /*
+   * Premium finish (30 Nov 2026), still ONLY on .btn-glow: brand-gradient lighting (gold or green tokens) that shifts toward the light
+   * end on hover/focus, a slight brightness lift, and a slow light sweep across the face (the existing .btn::after sheen, run on a
+   * long cycle). Text contrast is kept: gold buttons carry deep-green text; the green gradient never goes lighter than meki-green.
+   */
+  .btn.btn-gold.btn-glow,
+  .btn.btn-green.btn-glow {
+    background-size: 200% 100%;
+    background-position: 0% 50%;
+    transition: transform 0.5s var(--ease-premium), box-shadow 0.5s var(--ease-premium), background-position 0.7s var(--ease-premium), filter 0.3s, color 0.3s;
+  }
+  .btn.btn-gold.btn-glow { background-image: linear-gradient(115deg, var(--color-harvest-gold-dark) 0%, var(--color-harvest-gold) 45%, var(--color-glow) 100%); }
+  .btn.btn-green.btn-glow { background-image: linear-gradient(115deg, var(--color-deep-green-2) 0%, var(--color-meki-green-dark) 45%, var(--color-meki-green) 100%); }
+  .btn.btn-glow:hover,
+  .btn.btn-glow:focus-visible { background-position: 100% 50%; filter: brightness(1.05); }
+  .btn.btn-glow::after { animation: btnSheen 7s var(--ease-premium) 1.5s infinite; }
+
+  /*
+   * Site-wide floating Donate (components/FloatingDonate.tsx). Logical end edge → bottom-right in LTR, bottom-left in RTL; safe-area
+   * aware; above page content (z 45) but below the header / mobile menu (z 50) and native dialogs (top layer). On the Gala page on
+   * phones it rises above the sticky ticket bar while that bar is showing, so the two never overlap.
+   */
+  .btn.btn-glow.floating-donate {
+    position: fixed;
+    z-index: 45;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    inset-inline-end: calc(1rem + env(safe-area-inset-right));
+    min-height: 3.5rem;
+    padding-inline: 1.35rem 1.6rem;
+    font-size: 1rem;
+    animation: floatIn 0.8s var(--ease-premium) 0.5s backwards, btnGlow 3.4s ease-in-out 1.3s infinite;
+    transition: transform 0.5s var(--ease-premium), box-shadow 0.5s var(--ease-premium), background-position 0.7s var(--ease-premium), filter 0.3s, bottom 0.35s var(--ease-premium);
+  }
+  :root[dir="rtl"] .btn.btn-glow.floating-donate { inset-inline-end: calc(1rem + env(safe-area-inset-left)); }
+  @media (min-width: 640px) {
+    .btn.btn-glow.floating-donate { bottom: calc(1.5rem + env(safe-area-inset-bottom)); inset-inline-end: calc(1.5rem + env(safe-area-inset-right)); }
+    :root[dir="rtl"] .btn.btn-glow.floating-donate { inset-inline-end: calc(1.5rem + env(safe-area-inset-left)); }
+  }
+  .btn.btn-glow.floating-donate:hover,
+  .btn.btn-glow.floating-donate:focus-visible { animation: btnGlowStrong 1.8s ease-in-out infinite; transform: translateY(-3px); }
+  .btn.btn-glow.floating-donate:active { animation: none; transform: translateY(1px) scale(0.985); }
+  body:has([data-testid="gala-sticky-cta"][data-hidden="false"]) .btn.btn-glow.floating-donate { bottom: calc(5.75rem + env(safe-area-inset-bottom)); }
+  @media (min-width: 768px) {
+    /* the Gala sticky bar is md:hidden — restore the normal position */
+    body:has([data-testid="gala-sticky-cta"][data-hidden="false"]) .btn.btn-glow.floating-donate { bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+  }
+  @media print { .floating-donate { display: none !important; } }
+
   .preview-badge {
     display: inline-flex;
     align-items: center;
@@ -165,6 +246,22 @@ html.js-motion [data-hero-card] { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   html.js-motion [data-reveal], html.js-motion [data-stagger-item] { opacity: 1 !important; transform: none !important; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@property --glow { syntax: "<number>"; inherits: false; initial-value: 0.35; }
+@keyframes btnGlow { 0%, 100% { --glow: 0.28; } 50% { --glow: 0.6; } }
+@keyframes btnGlowStrong { 0%, 100% { --glow: 0.75; } 50% { --glow: 1; } }
+/* Light sweep: crosses the button once, then rests off-face for most of the cycle (transform only). */
+@keyframes btnSheen { 0%, 78% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+@keyframes floatIn { from { opacity: 0; transform: translateY(1.25rem) scale(0.92); } to { opacity: 1; transform: none; } }
+/* Reduced motion: a calm, static glow (stronger on hover/focus) — nothing pulses, sweeps or slides in. Declared after the base rules so it wins. */
+@media (prefers-reduced-motion: reduce) {
+  .btn.btn-glow, .btn.btn-glow:hover, .btn.btn-glow:focus-visible,
+  .btn.btn-glow.floating-donate, .btn.btn-glow.floating-donate:hover, .btn.btn-glow.floating-donate:focus-visible { animation: none; }
+  .btn.btn-glow::after { animation: none; }
+  .btn.btn-glow { --glow: 0.45; }
+  .btn.btn-glow:hover, .btn.btn-glow:focus-visible { --glow: 0.85; }
+  .btn.btn-glow:active { --glow: 0.3; }
 }
 
 @keyframes twinkle {

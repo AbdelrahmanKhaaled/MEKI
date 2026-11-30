@@ -27,12 +27,9 @@ test("fundraising: progress only from the API's approved goal; no goal → desig
   assert.doesNotMatch(sections, /reduce\(\(a, ?b\) => a ?\+ ?b|parseFloat\(.*collected|\* 100\)/);
 });
 
-test("donation designation is fixed to this programme by slug; no fake success; monthly only when the live config allows it", () => {
-  assert.match(donate, /designation: "PROGRAMME",\s*slug,/);
-  assert.match(donate, /source: "programme-page"/);
-  assert.match(donate, /const monthlyAllowed = live && config\.frequencies\.includes\("MONTHLY"\);/);
-  assert.match(donate, /if \(!live \|\| !currency\) \{\s*open\(\{ amount: formatUSD\(value, locale\), frequency: freqLabel, destination: name \}\);/);
-  assert.doesNotMatch(donate, /checkoutUrl|window\.location|fetch\(/);
+test("donation designation is fixed to this programme by slug; no fake success (30 Nov 2026: the programme's own approved Givebutter form)", () => {
+  assert.match(donate, /const url = programmeDonationUrl\(slug\);/);
+  assert.doesNotMatch(donate, /checkoutUrl|window\.location|fetch\(|success/i);
   const provider = src("components/DonateProvider.tsx");
   assert.match(provider, /attribution: \{ source: choice\.source \?\? "landing-quick-donate" \}/); // homepage default unchanged
 });

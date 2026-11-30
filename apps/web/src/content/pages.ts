@@ -81,9 +81,15 @@ export type PagesDict = {
     notifyEmail: string;
     notifyContact: string;
     explore: string;
-    /** Phase 12B: the only open channel today is the Gala campaign (one approved project) */
+    /** Link to the Gala campaign (Gala giving is SDI-hosted; general giving needs separate SDI confirmation) */
     galaLink: string;
+    /** Nine programme Donate links (MEKI-approved Givebutter forms, 30 Nov 2026) */
+    programmesTitle: string;
+    programmesText: string;
+    programmeCta: string;
   };
+  /** Site-wide floating Donate button (components/FloatingDonate.tsx) */
+  floatingDonate: { label: string; aria: string };
   faq: { eyebrow: string; title: string; intro: string; general: string; programs: string; giving: string; gala: string; pending: string; ctaTitle: string; ctaText: string; cta: string };
   contact: {
     eyebrow: string;
@@ -129,7 +135,8 @@ export type PagesDict = {
     impact: { eyebrow: string; title: string; areas: string; statsTitle: string; statsSource: string };
     gallery: { eyebrow: string; title: string; open: string; close: string; next: string; previous: string; counter: string };
     helps: { eyebrow: string; title: string; designation: string };
-    donate: { eyebrow: string; title: string; designatedTo: string; summary: string; cta: string; monthlyUnavailable: string; code: string; hostedCta: string; hostedNote: string; newTab: string; scopeTitle: string; scopeText: string; galaLink: string; intentPreview: string };
+    /** Single Program Page "Donate Now" → the programme's MEKI-approved Givebutter form (lib/official-forms.ts). */
+    donate: { eyebrow: string; title: string; designatedTo: string; cta: string; note: string; newTab: string };
     closing: { title: string; text: string };
   };
 };
@@ -169,13 +176,17 @@ export const pagesEn: PagesDict = {
     transparencyEyebrow: "Transparency & accountability",
     transparencyTitle: "Every contribution accounted for.",
     transparencyNote: "Payment methods, receipts and tax treatment are being confirmed with our fiscal sponsor and will be published once approved.",
-    availabilityTitle: "General online giving is not open.",
-    availabilityText: "Under MEKI's current arrangement with its fiscal sponsor, gifts are accepted only through the MEKI Gala Night campaign, which supports one approved project. No payment is taken on this site. To hear about other ways to give, get in touch with us.",
-    notifyEmail: "Email us to be notified",
+    availabilityTitle: "Other ways to give.",
+    availabilityText: "Gifts are completed on secure hosted donation forms; no payment is taken on this site. For other ways to give, or questions about a gift, get in touch with us.",
+    notifyEmail: "Email us",
     notifyContact: "Contact us",
     explore: "Explore our programs",
     galaLink: "About the Gala campaign",
+    programmesTitle: "Give to a specific program.",
+    programmesText: "Each program has its own secure Givebutter donation form, so your gift goes to the program you choose.",
+    programmeCta: "Donate",
   },
+  floatingDonate: { label: "Donate", aria: "Donate to MEKI" },
   faq: {
     eyebrow: "Questions",
     title: "Frequently asked questions",
@@ -261,7 +272,7 @@ export const pagesEn: PagesDict = {
     impact: { eyebrow: "Activities & impact", title: "How the program works", areas: "Focus areas", statsTitle: "Verified results", statsSource: "Source" },
     gallery: { eyebrow: "Gallery", title: "From the field", open: "Open image {n} of {total}", close: "Close", next: "Next image", previous: "Previous image", counter: "{n} / {total}" },
     helps: { eyebrow: "How your donation helps", title: "Your gift stays with this program", designation: "When you choose this program, your donation is designated to it — recorded against this program, not a general pool — and reported back with its results." },
-    donate: { eyebrow: "Support", title: "Give to {program}", designatedTo: "Designated to", summary: "Your gift", cta: "Continue", monthlyUnavailable: "Monthly giving will be offered once it is approved.", code: "Programme code", hostedCta: "Give on SDI's secure form", hostedNote: "Gifts are received by our fiscal sponsor, Spring of Dignity International (SDI), on its Zeffy form, which issues your receipt.", newTab: "(opens in a new tab)", scopeTitle: "Giving to this program is not open", scopeText: "Donations restricted to an individual program are not available under MEKI's current arrangement with its fiscal sponsor, Spring of Dignity International (SDI). Today, gifts are accepted only through the MEKI Gala Night campaign, which supports one approved project — not this program specifically.", galaLink: "About the Gala campaign", intentPreview: "Preview a gift intention for this program (not open for payment)" },
+    donate: { eyebrow: "Support", title: "Give to {program}", designatedTo: "Designated to", cta: "Donate Now", note: "You'll complete your gift securely on Givebutter.", newTab: "(opens in a new tab)" },
     closing: { title: "Help {program} reach further", text: "Choose this program and your gift goes where you intended." },
   },
 };
@@ -296,13 +307,17 @@ export const pagesAr: PagesDict = {
     transparencyEyebrow: "الشفافية والمساءلة",
     transparencyTitle: "كل مساهمة محسوبة.",
     transparencyNote: "طرق الدفع والإيصالات والمعاملة الضريبية قيد التأكيد مع الجهة الراعية مالياً، وستُنشر بعد اعتمادها.",
-    availabilityTitle: "التبرع الإلكتروني العام غير متاح.",
-    availabilityText: "بموجب الترتيب الحالي بين MEKI والجهة الراعية مالياً، تُقبل التبرعات فقط عبر حملة أمسية MEKI الخيرية، وهي تدعم مشروعاً واحداً معتمداً. لا تُحصَّل أي مدفوعات عبر هذا الموقع. لمعرفة طرق العطاء الأخرى، تواصل معنا.",
-    notifyEmail: "راسلنا لنخطرك",
+    availabilityTitle: "طرق أخرى للعطاء.",
+    availabilityText: "تُستكمل التبرعات عبر نماذج تبرع آمنة مستضافة؛ ولا تُحصَّل أي مدفوعات على هذا الموقع. لمعرفة طرق العطاء الأخرى أو للاستفسار عن تبرع، تواصل معنا.",
+    notifyEmail: "راسلنا",
     notifyContact: "تواصل معنا",
     explore: "استكشف برامجنا",
     galaLink: "عن حملة الأمسية",
+    programmesTitle: "تبرّع لبرنامج بعينه.",
+    programmesText: "لكل برنامج نموذج تبرع آمن خاص به على Givebutter، ليذهب تبرعك إلى البرنامج الذي تختاره.",
+    programmeCta: "تبرّع",
   },
+  floatingDonate: { label: "تبرّع", aria: "تبرّع إلى MEKI" },
   faq: {
     eyebrow: "أسئلة",
     title: "الأسئلة الشائعة",
@@ -388,7 +403,7 @@ export const pagesAr: PagesDict = {
     impact: { eyebrow: "الأنشطة والأثر", title: "كيف يعمل البرنامج", areas: "مجالات التركيز", statsTitle: "نتائج موثّقة", statsSource: "المصدر" },
     gallery: { eyebrow: "الصور", title: "من الميدان", open: "افتح الصورة {n} من {total}", close: "إغلاق", next: "الصورة التالية", previous: "الصورة السابقة", counter: "{n} / {total}" },
     helps: { eyebrow: "كيف يساعد تبرعك", title: "تبرعك يبقى مع هذا البرنامج", designation: "عندما تختار هذا البرنامج، يُخصَّص تبرعك له — ويُسجَّل لصالح هذا البرنامج لا في صندوق عام — ويُبلَّغ عنه مع نتائجه." },
-    donate: { eyebrow: "ادعم", title: "تبرّع لبرنامج {program}", designatedTo: "مخصّص لـ", summary: "تبرعك", cta: "متابعة", monthlyUnavailable: "سيُتاح التبرع الشهري بعد اعتماده.", code: "رمز البرنامج", hostedCta: "تبرّع عبر نموذج SDI الآمن", hostedNote: "تتلقى التبرعاتِ الجهةُ الراعية مالياً Spring of Dignity International (SDI) عبر نموذجها على Zeffy، والذي يُصدر إيصالك.", newTab: "(يفتح في علامة تبويب جديدة)", scopeTitle: "التبرع لهذا البرنامج غير متاح", scopeText: "التبرعات المخصّصة لبرنامج بعينه غير متاحة بموجب الترتيب الحالي بين MEKI والجهة الراعية مالياً Spring of Dignity International (SDI). حالياً تُقبل التبرعات فقط عبر حملة أمسية MEKI الخيرية، وهي تدعم مشروعاً واحداً معتمداً — وليس هذا البرنامج تحديداً.", galaLink: "عن حملة الأمسية", intentPreview: "معاينة نيّة تبرع لهذا البرنامج (غير متاح للدفع)" },
+    donate: { eyebrow: "ادعم", title: "تبرّع لبرنامج {program}", designatedTo: "مخصّص لـ", cta: "تبرّع الآن", note: "ستُكمل تبرعك بأمان عبر منصة Givebutter.", newTab: "(يفتح في علامة تبويب جديدة)" },
     closing: { title: "ساعد {program} على الوصول أبعد", text: "اختر هذا البرنامج ليذهب تبرعك حيث أردت." },
   },
 };

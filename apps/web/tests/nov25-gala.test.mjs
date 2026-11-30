@@ -94,7 +94,7 @@ test("Client update 1 & 2: Book Now button is under ticket price; inquiries emai
   const gala = read("apps/web/src/components/gala/GalaSections.tsx");
   // Ticket section: Book Now button directly under price, no email inside ticket section
   assert.match(gala, /data-testid="gala-book-now"/);
-  assert.match(gala, /\{price \?\? a\.price\}<\/p>\s*<div className="mb-6">\s*\{bookHref \?/);
+  assert.match(gala, /\{price \?\? a\.price\}<\/p>\s*<div className="mb-6">\s*\{book \?/);
   const ticketSection = gala.slice(gala.indexOf("export function GalaAttendance"), gala.indexOf("export function SponsorshipSection"));
   assert.doesNotMatch(ticketSection, /mailto:/);
   assert.doesNotMatch(ticketSection, /contactEmail/);
@@ -119,12 +119,13 @@ test("Client update 4: Gala FAQ updates reflect confirmed information without pe
 
   const bookings = enFaq.find((i) => i.q === "Bookings");
   assert.ok(bookings, "Bookings FAQ item exists");
-  assert.match(bookings.a, /^Bookings are confirmed\./);
+  assert.match(bookings.a, /^An individual ticket is USD 500 per guest/); // audit #12: empty tautology replaced
+  assert.match(bookings.a, /confirmed by the e-mail you receive from SDI\/Givebutter after payment/);
   assert.equal(bookings.pending, undefined);
 
   const receipts = enFaq.find((i) => i.q === "Receipts");
   assert.ok(receipts, "Receipts FAQ item exists");
-  assert.equal(receipts.a, "Receipts are confirmed.");
+  assert.equal(receipts.a, "Your receipt is issued by our fiscal sponsor, SDI, after payment.");
   assert.equal(receipts.pending, undefined);
 });
 

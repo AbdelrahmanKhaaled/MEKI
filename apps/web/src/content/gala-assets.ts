@@ -9,7 +9,9 @@ export function approvedGalaAssets(cms: GalaCms, locale: Locale): GalaCms {
   const day = { src: "/gala/venue-exterior-day.jpeg", alt: ar ? "واجهة مبنى 583 بارك أفينيو" : "The façade of 583 Park Avenue", title: ar ? "واجهة المبنى" : "Building exterior", place, w: 547, h: 365 };
   const arrival = cms.experience["black-tie"];
   const packagesHref = cms.sponsorship?.document ? cms.sponsorship.href : (cms.sponsorship?.packagesHref ?? "/gala/sponsorship-packages.pdf");
-  const sponsorHref = cms.sponsorship && !cms.sponsorship.document ? cms.sponsorship.href : (cms.sponsorship?.sponsorHref ?? OFFICIAL_GALA_FORMS.sponsor);
+  // MEKI routing decision (30 Nov 2026): every "Sponsor now" uses the ONE approved Givebutter sponsors destination; a CMS link can no
+  // longer redirect sponsorship elsewhere (the CMS still supplies the packages PDF and an optional button label).
+  const sponsorHref = OFFICIAL_GALA_FORMS.sponsor;
   return {
     ...cms,
     heroImage: cms.heroImage ?? night,

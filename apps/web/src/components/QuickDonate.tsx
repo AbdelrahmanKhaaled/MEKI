@@ -6,6 +6,7 @@ import gsap from "gsap";
 import type { Dict } from "@/content/en";
 import { formatMoney, formatUSD, type Locale } from "@/lib/i18n";
 import { useDonationContext } from "./DonateProvider";
+import { isRoutable } from "@/lib/giving";
 
 // PREVIEW amounts (used until the backend reports live payments): suggested by the development team.
 const AMOUNTS = [25, 50, 100, 250];
@@ -14,7 +15,7 @@ const label = "mb-1.5 block text-[0.7rem] font-bold uppercase tracking-[0.16em] 
 
 export function QuickDonate({ t, locale }: { t: Dict; locale: Locale }) {
   const q = t.quick;
-  const { open, config, liveCampaigns, preselect } = useDonationContext();
+  const { open, config, liveCampaigns, preselect, giving } = useDonationContext();
   const id = useId();
   const [amountChoice, setAmount] = useState<number | "other">(100);
   const [custom, setCustom] = useState("");
@@ -194,7 +195,7 @@ export function QuickDonate({ t, locale }: { t: Dict; locale: Locale }) {
       <button
         type="submit"
         disabled={value <= 0 || !!limitError}
-        className="btn btn-gold min-h-[3.25rem] w-full rounded-xl text-base focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+        className={`btn btn-gold${config?.paymentsEnabled || isRoutable(giving) ? " btn-glow" : ""} min-h-[3.25rem] w-full rounded-xl text-base focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0`}
       >
         <Heart className="size-5" strokeWidth={1.8} aria-hidden="true" />
         <span ref={totalRef} aria-live="polite">

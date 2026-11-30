@@ -1,4 +1,5 @@
 import { PublicTracking } from "@/components/PublicTracking";
+import { FloatingDonate } from "@/components/FloatingDonate";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
@@ -46,7 +47,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           }}
         />
       </head>
-      <body>{children}<PublicTracking /></body>
+      {/* FloatingDonate: the ONE site-wide Donate button (every public page, rendered once here) */}
+      <body>{children}<FloatingDonate locale={locale} /><PublicTracking /></body>
     </html>
   );
 }

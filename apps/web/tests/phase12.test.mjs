@@ -52,10 +52,10 @@ test("hosted mode never reaches MEKI checkout; Zeffy-owned bookings show no MEKI
   assert.match(gala, /hostedMode \? !!ticketing\.hosted\?\.available : ticketing\.checkoutAvailable/);
 });
 
-test("programme giving: SDI form only when the API returns an approved URL; programme code shown; otherwise the existing no-payment preview", () => {
-  assert.match(programmePage, /fetchPublicContent<PublicHostedForms>\("\/public\/hosted-forms"\)/);
-  assert.match(donate, /hosted\?\.available && isTrustedHostedFormUrl\(hosted\.url\) \? hosted\.url : null/);
-  assert.match(donate, /p\.donate\.code/);
+test("programme giving (30 Nov 2026): the MEKI-approved per-programme Givebutter form from lib/official-forms.ts; no API-hosted / preview branch", () => {
+  assert.doesNotMatch(programmePage, /\/public\/hosted-forms/);
+  assert.match(donate, /import \{ programmeDonationUrl \} from "@\/lib\/official-forms";/);
+  assert.doesNotMatch(donate, /hosted\?\.|p\.donate\.code/);
 });
 
 test("EN/AR copy parity for the hosted flow and SDI status (no empty strings)", () => {

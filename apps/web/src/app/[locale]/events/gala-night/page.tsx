@@ -6,6 +6,7 @@ import { getPageContent } from "@/lib/content";
 import { fetchPublicContent } from "@/lib/api";
 import type { PublicEventFundraising, PublicGalaGivingOptions, PublicTicketing } from "@meki/api-client";
 import { isTrustedHostedFormUrl } from "@/lib/booking";
+import { donationHandoffUrl, ticketHandoffUrl } from "@/lib/official-forms";
 import type { PublicEventPage } from "@/lib/venue-photos";
 import { EMPTY_GALA_CMS, experienceCards, galaCmsFrom } from "@/lib/gala-cms";
 import { getBookingCopy } from "@/content/booking";
@@ -26,8 +27,10 @@ import {
   GalaCauses,
   GalaFaq,
   GalaBooking,
+  type BookLink,
 } from "@/components/gala/GalaSections";
 import { GalaAgenda } from "@/components/gala/GalaAgenda";
+import { GalaStickyCta } from "@/components/gala/GalaStickyCta";
 
 export const revalidate = 300;
 
@@ -86,7 +89,7 @@ export default async function GalaNightPage({ params }: { params: Promise<{ loca
     ? new Intl.NumberFormat(locale === "ar" ? "ar" : "en-US", { style: "currency", currency: ticketing.ticket.currency, currencyDisplay: "code", minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(Number(ticketing.ticket.price))
     : undefined;
 
-  // Phase 12B — SDI agreement: Gala gifts support ONE approved project. The project is named, SDI's donation form linked and the
+  // Phase 12B — the Gala project is named, SDI's donation form linked and the
   // refund wording published ONLY when the API says MEKI approved each of them (never inferred here).
   const fr = await fetchPublicContent<PublicEventFundraising>(`/public/events/gala-night/fundraising?locale=${locale}`);
   const giveUrl = fr?.giving.available && isTrustedHostedFormUrl(fr.giving.formUrl) ? fr.giving.formUrl : null;
@@ -94,7 +97,15 @@ export default async function GalaNightPage({ params }: { params: Promise<{ loca
   // Every donation starts with a MEKI reference. Closed gates lead to the explanatory preview.
   const galaGiving = giveUrl ? await fetchPublicContent<PublicGalaGivingOptions>(`/public/events/gala-night/giving-options?locale=${locale}`) : null;
   const intentHref = `/${locale}/events/gala-night/donate`;
-  const give = { href: intentHref, internal: true, status: galaGiving?.available ? base.booking.give.openStatus : fr?.giving.campaignClosed ? base.booking.give.closedStatus : base.booking.give.status, note: projectNote };
+  // Audit #1/#8/#25: ONE booking destination for every Reserve Your Seat button. SDI's official ticket form (released by the build-time
+  // switch) is linked directly; otherwise the MEKI booking page. It is "active" (glows, sticky bar, "Booking is open") only when it really
+  // sells tickets: an open API flow or the released official form.
+  const officialTicketUrl = ticketHandoffUrl();
+  const book: BookLink = !bookingOpen && officialTicketUrl ? { href: officialTicketUrl, external: true, active: true } : { href: `/${locale}/events/gala-night/book`, external: false, active: bookingOpen };
+  const priceText = apiPrice ?? base.attendance.price;
+  // MEKI decision (30 Nov 2026): Gala "Donate" goes DIRECTLY to SDI's Zeffy Gala donation form (no MEKI intermediary page).
+  const galaDonationUrl = donationHandoffUrl();
+  const give = { active: !!galaGiving?.available || !!galaDonationUrl, href: galaDonationUrl ?? intentHref, internal: !galaDonationUrl, status: galaGiving?.available || galaDonationUrl ? base.booking.give.openStatus : fr?.giving.campaignClosed ? base.booking.give.closedStatus : base.booking.give.status, note: projectNote };
   const g = {
     ...base,
     contactEmail,
@@ -128,19 +139,19 @@ export default async function GalaNightPage({ params }: { params: Promise<{ loca
       <Header t={t} locale={locale} current="gala" />
       <MotionRoot>
         <main id="main">
-          <GalaHero g={g} image={cms.heroImage} />
+          <GalaHero g={g} image={cms.heroImage} book={book} price={priceText} />
           <GalaPurpose g={g} photos={cms.purposePhotos} />
           <GalaExperience g={g} cards={experienceCards(g, cms)} />
           <GalaHost g={g} host={cms.host} />
           {/* Approved agenda (26 Nov 2026): frontend-owned static config — independent of the CMS / event API / approval */}
           <GalaAgenda locale={locale} />
           <GalaVenue g={g} mapUrl={mapUrl} photos={venuePhotos} address={address} logo={cms.venueLogo} />
-          <GalaAttendance g={g} price={apiPrice} bookHref={`/${locale}/events/gala-night/book`} />
-          <SponsorshipSection g={g} tiers={sponsorPreview ? PROPOSED_SPONSORSHIP : undefined} sponsor={cms.sponsorship} partners={cms.partners} />
+          <GalaAttendance g={g} price={apiPrice} book={book} />
+          <SponsorshipSection g={g} tiers={sponsorPreview ? PROPOSED_SPONSORSHIP : undefined} sponsor={cms.sponsorship} partners={cms.partners} lang={locale} />
           {/* Six approved causes not yet supplied: renders nothing until approved, event-linked data exists. */}
           <GalaCauses g={g} causes={[]} />
           <GalaFaq g={g} />
-          <GalaBooking g={g} bookHref={`/${locale}/events/gala-night/book`} bookStatus={bookingOpen ? (hostedMode ? getBookingCopy(locale).hosted.intro : getBookingCopy(locale).tickets.rule) : base.booking.book.status} give={give} disclosure={fr?.disclosures?.website ?? null} />
+          <GalaBooking g={g} book={book} bookStatus={bookingOpen ? (hostedMode ? getBookingCopy(locale).hosted.intro : getBookingCopy(locale).tickets.rule) : base.booking.book.status} give={give} disclosure={fr?.disclosures?.website ?? null} />
           <p className="bg-deep-green-3 pb-10 text-center">
             <a href={back} className="text-sm font-bold text-mint-line underline-offset-4 hover:text-white hover:underline">
               {g.back}
@@ -148,6 +159,8 @@ export default async function GalaNightPage({ params }: { params: Promise<{ loca
           </p>
         </main>
         <Footer t={t} />
+        {book.active && <GalaStickyCta label={g.attendance.bookNow ?? g.booking.book.cta} priceLine={g.attendance.perGuest.replace("{price}", priceText)} href={book.href} external={book.external} newTab={g.sponsorship.newTab} />}
+        {book.active && <div aria-hidden="true" className="h-20 bg-deep-green-3 md:hidden" />}
       </MotionRoot>
     </DonateProvider>
   );

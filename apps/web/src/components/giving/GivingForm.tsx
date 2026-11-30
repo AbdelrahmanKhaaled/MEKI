@@ -337,7 +337,7 @@ export function GivingForm(props: Props) {
               </ol>
               <p className="mb-5 text-sm text-body-grey">{c.reference.noPrefill}</p>
               {formUrl ? (
-                <a href={formUrl} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="btn btn-gold mb-4 min-h-14 w-full justify-center sm:w-auto">
+                <a href={formUrl} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="btn btn-gold btn-glow mb-4 min-h-14 w-full justify-center sm:w-auto">
                   <Lock className="size-4" aria-hidden="true" /> {c.reference.openForm} <ExternalLink className="size-4" aria-hidden="true" /> <span className="sr-only">{c.reference.newTab}</span>
                 </a>
               ) : (

@@ -6,6 +6,8 @@ import type { Dict } from "@/content/en";
 import type { Locale } from "@/lib/i18n";
 import { Logo } from "./Logo";
 import { GiveButton } from "./DonateProvider";
+import { getGala } from "@/content/gala";
+import { donationHandoffUrl, ticketHandoffUrl } from "@/lib/official-forms";
 import { NAV_ORDER, PAGE_PATH, getPages, pageHref, resolveMenu, type PageKey } from "@/content/pages";
 
 export function Header({ t, locale, current = "home" }: { t: Dict; locale: Locale; current?: PageKey }) {
@@ -13,6 +15,11 @@ export function Header({ t, locale, current = "home" }: { t: Dict; locale: Local
   // CMS-managed menu when a valid one is published (Phase 6D), otherwise the built-in page list
   const links = resolveMenu(t.nav.links, locale) ?? NAV_ORDER.map((k) => ({ key: k, href: pageHref(locale, k), label: pages.nav[k], external: false }));
   const galaActive = current === "gala";
+  // Audit #11: general giving is closed (SDI agreement), so on Gala pages the gold button is the working action: the ticket booking.
+  const reserve = galaActive ? { label: getGala(locale).hero.cta, href: ticketHandoffUrl() ?? `/${locale}/events/gala-night/book`, external: !!ticketHandoffUrl() } : null;
+  // MEKI decision (30 Nov 2026): the Gala header "Give" goes DIRECTLY to SDI's Zeffy Gala donation form — no MEKI popup or intermediary.
+  const galaGive = galaActive ? donationHandoffUrl() : null;
+  const ext = { target: "_blank", rel: "noopener noreferrer external", referrerPolicy: "no-referrer" as const };
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const other = locale === "en" ? "ar" : "en";
@@ -103,10 +110,23 @@ export function Header({ t, locale, current = "home" }: { t: Dict; locale: Local
               <Globe className="size-4" strokeWidth={1.6} aria-hidden="true" />
               <span>{t.nav.language}</span>
             </a>
-            <GiveButton className="btn btn-gold hidden min-h-11 sm:inline-flex">
-              <Heart className="size-4" strokeWidth={1.8} aria-hidden="true" />
-              {t.nav.donate}
-            </GiveButton>
+            {galaGive && (
+              <a href={galaGive} {...ext} className="btn btn-green btn-glow hidden min-h-11 sm:inline-flex" data-testid="header-gala-give">
+                <Heart className="size-4" strokeWidth={1.8} aria-hidden="true" />
+                {t.nav.donate}
+                <span className="sr-only">{` ${getGala(locale).sponsorship.newTab}`}</span>
+              </a>
+            )}
+            {reserve ? (
+              <a href={reserve.href} {...(reserve.external ? ext : {})} className="btn btn-gold btn-glow hidden min-h-11 sm:inline-flex" data-testid="header-reserve">
+                {reserve.label}
+              </a>
+            ) : (
+              <GiveButton className="btn btn-gold hidden min-h-11 sm:inline-flex">
+                <Heart className="size-4" strokeWidth={1.8} aria-hidden="true" />
+                {t.nav.donate}
+              </GiveButton>
+            )}
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
@@ -143,9 +163,21 @@ export function Header({ t, locale, current = "home" }: { t: Dict; locale: Local
                 </a>
               </li>
             </ul>
-            <GiveButton className="btn btn-gold mt-6 w-full">
-              <Heart className="size-4" aria-hidden="true" /> {t.nav.donate}
-            </GiveButton>
+            {galaGive && (
+              <a href={galaGive} {...ext} className="btn btn-green btn-glow mt-6 w-full" data-testid="header-gala-give-mobile">
+                <Heart className="size-4" aria-hidden="true" /> {t.nav.donate}
+                <span className="sr-only">{` ${getGala(locale).sponsorship.newTab}`}</span>
+              </a>
+            )}
+            {reserve ? (
+              <a href={reserve.href} {...(reserve.external ? ext : {})} className="btn btn-gold btn-glow mt-6 w-full" data-testid="header-reserve-mobile">
+                {reserve.label}
+              </a>
+            ) : (
+              <GiveButton className="btn btn-gold mt-6 w-full">
+                <Heart className="size-4" aria-hidden="true" /> {t.nav.donate}
+              </GiveButton>
+            )}
           </nav>
         </div>
       </header>

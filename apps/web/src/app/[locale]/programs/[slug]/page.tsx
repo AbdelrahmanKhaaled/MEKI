@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import type { PublicHostedForms, PublicProgrammeDetail } from "@meki/api-client";
+import type { PublicProgrammeDetail } from "@meki/api-client";
 import { isLocale, locales } from "@/lib/i18n";
 import { getPageContent } from "@/lib/content";
-import { fetchPublicContent, fetchPublicResource } from "@/lib/api";
+import { fetchPublicResource } from "@/lib/api";
 import { getPages, pageHref } from "@/content/pages";
 import { en } from "@/content/en";
 import { resolveMedia, toMediaRef } from "@/content/media";
@@ -63,9 +63,7 @@ export default async function ProgrammePage({ params }: { params: Promise<{ loca
   if (res.status === "not_found") notFound();
   const d = res.status === "ok" ? res.data : null;
   const p = getPages(locale).programDetail;
-  // Phase 12: SDI-hosted programme forms. A URL is returned only when programme giving is switched on AND designation confirmed.
-  const forms = await fetchPublicContent<PublicHostedForms>("/public/hosted-forms");
-  const hosted = forms?.programmes.find((f) => f.slug === slug) ?? null;
+  // 30 Nov 2026: "Donate Now" opens this programme's MEKI-approved Givebutter form (lib/official-forms.ts, keyed by slug).
 
   // API media URLs are absolute; map them like every other API image (curated photos → local files, uploads → API origin).
   const publishedGallery = (d?.programme.gallery ?? []).flatMap((m) => {
@@ -125,7 +123,7 @@ export default async function ProgrammePage({ params }: { params: Promise<{ loca
             </p>
           </div>
           <div data-reveal className="lg:col-span-6 lg:col-start-7">
-            <ProgrammeDonate t={t} p={p} locale={locale} slug={item.slug} name={item.name} hosted={hosted} />
+            <ProgrammeDonate p={p} slug={item.slug} name={item.name} />
           </div>
         </div>
       </section>

@@ -173,7 +173,7 @@ export function HostedBookingFlow({ locale, ticketing, disclosure = null }: { lo
               </ol>
               <p className="mb-6 text-sm text-body-grey">{h.noPrefill}</p>
               {formUrl ? (
-                <a href={formUrl} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="btn btn-gold min-h-12">
+                <a href={formUrl} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="btn btn-gold btn-glow min-h-12">
                   {h.openForm} <ExternalLink className="size-4" aria-hidden="true" /> <span className="sr-only">{h.newTab}</span>
                 </a>
               ) : (

@@ -99,18 +99,15 @@ describe("components", () => {
     assert.match(status, /s\.verifying/);
   });
 
-  test("programme page: hosted giving goes through the MEKI intent flow (reference first), never a direct Zeffy link", () => {
-    const hosted = donate.slice(donate.indexOf("{hostedUrl ? ("), donate.indexOf(") : (", donate.indexOf("{hostedUrl ? (")));
-    assert.match(hosted, /href=\{`\/\$\{locale\}\/give\?programme=\$\{encodeURIComponent\(slug\)\}#prepare`\}/);
-    assert.doesNotMatch(hosted, /href=\{hostedUrl\}|target="_blank"/);
-    const closed = donate.slice(donate.indexOf("function ProgrammeGivingClosed"), donate.indexOf("function ProgrammeDonateForm"));
-    assert.match(closed, /programme-intent-preview/);
-    assert.doesNotMatch(closed, /type="submit"|<button|target="_blank"/);
+  test("programme page (30 Nov 2026): MEKI-approved programme Givebutter form, opened securely in a new tab; never a Zeffy link", () => {
+    assert.match(donate, /href=\{url\}\s*target="_blank"\s*rel="noopener noreferrer external"\s*referrerPolicy="no-referrer"/);
+    assert.match(donate, /data-testid="programme-donate-now"/);
+    assert.doesNotMatch(donate, /zeffy|type="submit"|<button/i);
   });
 
-  test("Gala page: every donation passes through the MEKI reference journey, with a preview while disabled", () => {
+  test("Gala page: Donate goes DIRECTLY to SDI's Zeffy Gala form (MEKI decision 30 Nov 2026); the MEKI page is only the fallback", () => {
     assert.match(galaPage, /const intentHref = `\/\$\{locale\}\/events\/gala-night\/donate`;/);
-    assert.match(galaPage, /href: intentHref, internal: true/);
+    assert.match(galaPage, /href: galaDonationUrl \?\? intentHref, internal: !galaDonationUrl/);
     assert.doesNotMatch(galaPage, /href: giveUrl/);
     assert.match(givePage, /fetchPublicContent<PublicGivingOptions>\(`\/public\/giving\/options\?locale=\$\{locale\}`\)/);
   });

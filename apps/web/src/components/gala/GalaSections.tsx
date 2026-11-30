@@ -5,7 +5,7 @@ import { media } from "@/content/media";
 import { photoCaption, type VenuePhoto } from "@/lib/venue-photos";
 import type { GalaCms, GalaImage } from "@/lib/gala-cms";
 import type { SocialLink } from "@/content/en";
-import { PROPOSED_SPONSORSHIP, type GalaDict, type SponsorTier } from "@/content/gala";
+import { PROPOSED_SPONSORSHIP, SPONSOR_PACKAGES, type GalaDict, type SponsorTier } from "@/content/gala";
 import { SocialLinks } from "../SocialLinks";
 
 /** Icon per experience card (used until MEKI publishes the card's photo). */
@@ -20,14 +20,35 @@ const EXPERIENCE_ICONS: Record<string, LucideIcon> = { "black-tie": Sparkles, di
  * appear only once MEKI publishes them in the Gala CMS sections (lib/gala-cms.ts); until then the sections keep their text.
  */
 
+/**
+ * Where a primary "Reserve Your Seat" action goes. `active` is true only when that destination really sells tickets (SDI's official
+ * hosted ticket form is released, or the API reports sales open) — only then does the button glow. `external` = SDI/Givebutter in a new tab.
+ */
+export type BookLink = { href: string; external: boolean; active: boolean };
+
+function BookAnchor({ book, newTab, className, testId, children }: { book: BookLink; newTab: string; className: string; testId?: string; children: React.ReactNode }) {
+  const cls = `${className}${book.active ? " btn-glow" : ""}`;
+  return book.external ? (
+    <a href={book.href} target="_blank" rel="noopener noreferrer external" referrerPolicy="no-referrer" className={cls} data-testid={testId}>
+      {children}
+      <ArrowUpRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+      <span className="sr-only">{` ${newTab}`}</span>
+    </a>
+  ) : (
+    <Link href={book.href} className={cls} data-testid={testId}>
+      {children}
+    </Link>
+  );
+}
+
 /** Hero (item 15): with a published venue photo it fills the hero under a dark green overlay; otherwise the current background stays. */
-export function GalaHero({ g, image }: { g: GalaDict; image?: GalaImage | null }) {
+export function GalaHero({ g, image, book, price }: { g: GalaDict; image?: GalaImage | null; book?: BookLink; price?: string }) {
   const h = g.hero;
   return (
     <section id="top" className="relative isolate overflow-hidden bg-deep-green text-white">
       <div aria-hidden="true" className="absolute inset-0 -z-20 overflow-hidden">
         {image ? (
-          <Image src={image.src} alt="" fill priority sizes="100vw" quality={85} className="object-cover object-[50%_40%]" data-testid="gala-hero-photo" />
+          <Image src={image.src} alt="" fill priority sizes="100vw" quality={70} className="object-cover object-[50%_40%]" data-testid="gala-hero-photo" />
         ) : (
           <div data-parallax="0.1" className="absolute -inset-[10%]">
             <Image src={media["field-sky"].src} alt="" fill priority sizes="100vw" className="object-cover opacity-25" />
@@ -61,11 +82,18 @@ export function GalaHero({ g, image }: { g: GalaDict; image?: GalaImage | null }
           </span>
         </p>
         <div data-hero-item className="flex flex-col items-start gap-3">
-          {/* Jumps to the booking section; it never starts a checkout. */}
-          <a href="#booking" className="btn btn-gold min-h-14 px-8 text-base">
-            {h.cta} <ArrowDown className="size-4" aria-hidden="true" />
-          </a>
-          <p className="text-sm text-mint-line/80">{h.ctaNote}</p>
+          {/* Audit #1/#2: when a real ticket destination exists the button goes straight to it (no jump, no extra page); otherwise it
+              only jumps to the booking section and never starts a checkout. */}
+          {book?.active ? (
+            <BookAnchor book={book} newTab={g.sponsorship.newTab} className="btn btn-gold min-h-14 px-8 text-base" testId="gala-hero-reserve">
+              {h.cta}
+            </BookAnchor>
+          ) : (
+            <a href="#booking" className="btn btn-gold min-h-14 px-8 text-base">
+              {h.cta} <ArrowDown className="size-4" aria-hidden="true" />
+            </a>
+          )}
+          <p className="text-sm text-mint-line/80" data-testid="gala-hero-note">{book?.active ? h.ctaNoteOpen.replace("{price}", price ?? g.attendance.price) : h.ctaNote}</p>
         </div>
       </div>
       <a href="#purpose" aria-label={g.purpose.eyebrow} className="float-y absolute bottom-8 start-1/2 hidden -translate-x-1/2 rounded-full border border-white/25 p-3 text-glow transition-colors hover:bg-white/10 sm:block rtl:translate-x-1/2">
@@ -357,9 +385,9 @@ export function GalaVenue({ g, mapUrl, photos = [], address, logo }: { g: GalaDi
 
 /**
  * `price`: the published ticketing API value when available (single source with the booking flow); otherwise the brief text.
- * `bookHref`: booking page link (moves the Book Now button directly underneath the ticket price).
+ * `book`: the booking destination (the Reserve Your Seat button sits directly underneath the ticket price).
  */
-export function GalaAttendance({ g, price, bookHref }: { g: GalaDict; price?: string; bookHref?: string }) {
+export function GalaAttendance({ g, price, book }: { g: GalaDict; price?: string; book?: BookLink }) {
   const a = g.attendance;
   return (
     <section id="attendance" aria-labelledby="attendance-title" className="section-y overflow-hidden bg-limestone">
@@ -377,14 +405,10 @@ export function GalaAttendance({ g, price, bookHref }: { g: GalaDict; price?: st
           <p className="mb-2 text-xs font-bold uppercase tracking-[0.22em] text-gold-text">{a.ticket}</p>
           <p className="mb-3 inline-block font-serif text-[clamp(2.75rem,7vw,5rem)] leading-none text-deep-green">{price ?? a.price}</p>
           <div className="mb-6">
-            {bookHref ? (
-              <Link
-                href={bookHref}
-                className="btn btn-gold min-h-14 px-8 text-base inline-flex items-center justify-center"
-                data-testid="gala-book-now"
-              >
-                {a.bookNow ?? (g.booking.book.cta || "Book Now")}
-              </Link>
+            {book ? (
+              <BookAnchor book={book} newTab={g.sponsorship.newTab} className="btn btn-gold min-h-14 px-8 text-base inline-flex items-center justify-center" testId="gala-book-now">
+                {a.bookNow ?? g.booking.book.cta}
+              </BookAnchor>
             ) : (
               <button
                 type="button"
@@ -392,9 +416,10 @@ export function GalaAttendance({ g, price, bookHref }: { g: GalaDict; price?: st
                 className="btn btn-gold min-h-14 px-8 text-base inline-flex items-center justify-center disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                 data-testid="gala-book-now"
               >
-                {a.bookNow ?? (g.booking.book.cta || "Book Now")}
+                {a.bookNow ?? g.booking.book.cta}
               </button>
             )}
+            {book?.external && <p className="mt-3 max-w-md text-sm text-body-grey" data-testid="gala-secure-payment">{a.securePayment}</p>}
           </div>
           <ul className="mb-6 space-y-3 border-t border-stone-line pt-6 text-lg text-ink">
             {a.rules.map((r) => (
@@ -418,7 +443,7 @@ export function GalaAttendance({ g, price, bookHref }: { g: GalaDict; price?: st
  * Item 23: "Sponsor now" replaces the "being finalized" note ONLY when MEKI publishes the official packages file/page (EVENT_SPONSORSHIP
  * section link) — no button without a destination. Partner logos (Bokra, The Waterway…) are CMS items (EVENT_SPONSORSHIP) shown only when published, visible AND with a logo — never a placeholder.
  */
-export function SponsorshipSection({ g, tiers, sponsor, partners = [] }: { g: GalaDict; tiers?: SponsorTier[]; sponsor?: GalaCms["sponsorship"]; partners?: GalaCms["partners"] }) {
+export function SponsorshipSection({ g, tiers, sponsor, partners = [], lang = "en" }: { g: GalaDict; tiers?: SponsorTier[]; sponsor?: GalaCms["sponsorship"]; partners?: GalaCms["partners"]; lang?: "en" | "ar" }) {
   const s = g.sponsorship;
   const contactEmail = g.contactEmail;
   return (
@@ -444,7 +469,7 @@ export function SponsorshipSection({ g, tiers, sponsor, partners = [] }: { g: Ga
                     target="_blank"
                     rel="noopener noreferrer"
                     referrerPolicy="no-referrer"
-                    className="btn btn-gold min-h-14 px-8 text-base"
+                    className="btn btn-gold btn-glow min-h-14 px-8 text-base"
                     data-testid="gala-sponsor-now"
                   >
                     {sponsor.label ?? s.cta}
@@ -485,6 +510,23 @@ export function SponsorshipSection({ g, tiers, sponsor, partners = [] }: { g: Ga
             </p>
           )}
         </div>
+        {/* Audit #21: the six levels, price and seats straight from the approved Sponsorship Packages PDF (no invented benefits). */}
+        {sponsor && (
+          <div className="mt-12" data-testid="gala-sponsor-packages-list">
+            <h3 className="mb-5 font-sans text-xs font-bold uppercase tracking-[0.22em] text-gold-text">{s.packagesTitle}</h3>
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {SPONSOR_PACKAGES.map((p) => (
+                <li key={p.name} className="rounded-2xl border border-stone-line bg-limestone p-6">
+                  <h4 className="font-serif text-2xl text-deep-green">{p.name}</h4>
+                  <p className="mt-1 font-bold text-gold-text">
+                    <span dir="ltr">{p.price}</span> · {s.seats.replace("{n}", String(p.seats))}
+                  </p>
+                  <p className="mt-2 text-sm text-body-grey">{p.line[lang]}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         {partners.length > 0 && (
           <div className="mt-12" data-testid="gala-partners">
             <h3 className="mb-5 font-sans text-xs font-bold uppercase tracking-[0.22em] text-gold-text">{s.partners}</h3>
@@ -589,7 +631,8 @@ export function GalaFaq({ g }: { g: GalaDict }) {
   );
 }
 
-function BookingPanel({ title, text, cta, status, gold, href, external, newTab, note }: { title: string; text: string; cta: string; status: string; gold?: boolean; href?: string; external?: boolean; newTab?: string; note?: string }) {
+function BookingPanel({ title, text, cta, status, gold, href, external, newTab, note, glow }: { title: string; text: string; cta: string; status: string; gold?: boolean; href?: string; external?: boolean; newTab?: string; note?: string; glow?: boolean }) {
+  const gl = glow ? " btn-glow" : "";
   return (
   <div data-reveal className="flex flex-col border-t border-white/20 pt-6">
     <h3 className="mb-3 font-serif text-3xl text-white">{title}</h3>
@@ -597,15 +640,15 @@ function BookingPanel({ title, text, cta, status, gold, href, external, newTab, 
     {note && <p className="-mt-3 mb-6 text-sm text-mint-line/90" data-testid="gala-project-note">{note}</p>}
     {href && external ? (
       // Phase 12B: SDI's hosted Gala donation form (Zeffy). Only a URL returned by the API and checked by the page is linked.
-      <a href={href} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" aria-describedby={`status-${title.replace(/\s/g, "")}`} className={`btn mb-4 min-h-14 w-full justify-center sm:w-auto ${gold ? "btn-gold" : "btn-outline-light"}`}>
+      <a href={href} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" aria-describedby={`status-${title.replace(/\s/g, "")}`} className={`btn mb-4 min-h-14 w-full justify-center sm:w-auto ${gold ? "btn-gold" : "btn-outline-light"}${gl}`}>
         {cta} {newTab && <span className="sr-only">{newTab}</span>}
       </a>
     ) : href ? (
-      <Link href={href} aria-describedby={`status-${title.replace(/\s/g, "")}`} className={`btn mb-4 min-h-14 w-full justify-center sm:w-auto ${gold ? "btn-gold" : "btn-outline-light"}`}>
+      <Link href={href} aria-describedby={`status-${title.replace(/\s/g, "")}`} className={`btn mb-4 min-h-14 w-full justify-center sm:w-auto ${gold ? "btn-gold" : "btn-outline-light"}${gl}`}>
         {cta}
       </Link>
     ) : (
-      <button type="button" disabled aria-describedby={`status-${title.replace(/\s/g, "")}`} className={`btn mb-4 min-h-14 w-full justify-center disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 sm:w-auto ${gold ? "btn-gold" : "btn-outline-light"}`}>
+      <button type="button" disabled aria-describedby={`status-${title.replace(/\s/g, "")}`} className={`btn mb-4 min-h-14 w-full justify-center disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 sm:w-auto ${gold ? "btn-gold" : "btn-outline-light"}${gl}`}>
         {cta}
       </button>
     )}
@@ -619,7 +662,7 @@ function BookingPanel({ title, text, cta, status, gold, href, external, newTab, 
 /** Booking & giving. Both actions are disabled until the fiscal sponsor flow and payment arrangements are approved. */
 /** `bookHref` is set only when the API reports ticket sales open AND checkout available; otherwise the action stays disabled. */
 /** Phase 12B: `give` is set only when the API reports SDI's Gala donation form available (approved project + open campaign). */
-export function GalaBooking({ g, bookHref, bookStatus, give, disclosure }: { g: GalaDict; bookHref?: string; bookStatus?: string; give?: { href?: string; internal?: boolean; status: string; note?: string }; disclosure?: string | null }) {
+export function GalaBooking({ g, book, bookStatus, give, disclosure }: { g: GalaDict; book?: BookLink; bookStatus?: string; give?: { href?: string; internal?: boolean; status: string; note?: string; active?: boolean }; disclosure?: string | null }) {
   const b = g.booking;
   return (
     <section id="booking" aria-labelledby="booking-title" className="section-y relative isolate overflow-hidden bg-deep-green-3 text-white">
@@ -630,10 +673,10 @@ export function GalaBooking({ g, bookHref, bookStatus, give, disclosure }: { g: 
         <h2 id="booking-title" data-reveal className="headline mb-12 text-white">
           {b.title}
         </h2>
-        <div className="grid gap-12 md:grid-cols-2 md:gap-16">
-          <BookingPanel {...b.book} {...(bookHref ? { href: bookHref, status: bookStatus ?? b.book.status } : {})} gold />
+        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr] md:gap-16">
+          <BookingPanel {...b.book} {...(book ? { href: book.href, external: book.external, newTab: g.sponsorship.newTab, status: bookStatus ?? b.book.status, glow: book.active } : {})} gold />
           {/* Phase 14: `internal` = MEKI's Gala donation page (reference first); otherwise SDI's form directly (Phase 12B) */}
-          <BookingPanel {...b.give} {...(give ? { status: give.status, note: give.note } : {})} {...(give?.href ? (give.internal ? { href: give.href } : { href: give.href, external: true, newTab: b.give.newTab }) : {})} />
+          <BookingPanel {...b.give} {...(give ? { status: give.status, note: give.note, glow: !!give.active } : {})} {...(give?.href ? (give.internal ? { href: give.href } : { href: give.href, external: true, newTab: b.give.newTab }) : {})} />
         </div>
         {/* Nov 19 2026: SDI-approved website disclosure (exact wording, published by MEKI only after SDI approval). */}
         {disclosure && (

@@ -37,7 +37,7 @@ export type GalaDict = {
   contactEmail?: string | null;
   meta: { title: string; description: string };
   draftNote: string;
-  hero: { eyebrow: string; title: string; line: string; date: string; time: string; venue: string; cta: string; ctaNote: string };
+  hero: { eyebrow: string; title: string; line: string; date: string; time: string; venue: string; cta: string; ctaNote: string; ctaNoteOpen: string };
   purpose: { eyebrow: string; title: string; body: string[] };
   /** `code` links a card to its CMS item (EVENT_HIGHLIGHTS) for the card photo and any edited wording. */
   experience: { eyebrow: string; title: string; intro: string; items: { code: string; title: string; text: string }[];};
@@ -47,9 +47,9 @@ export type GalaDict = {
   /** Phase 13B: arrival/transport removed at MEKI's request. `photos` labels the venue-photo gallery (photos come from the CMS). */
   venue: { eyebrow: string; title: string; name: string; address: string; mapLabel: string; photos: string };
   /** `contact` is shown only with a contact email published by MEKI (EVENT_CONTACT section or Site settings). */
-  attendance: { eyebrow: string; title: string; ticket: string; price: string; rules: string[]; note: string; contact: string; bookNow?: string };
+  attendance: { eyebrow: string; title: string; ticket: string; price: string; rules: string[]; note: string; contact: string; bookNow?: string; perGuest: string; securePayment: string };
   /** `cta` opens the sponsorship page; `packagesCta` opens the sponsorship packages PDF alongside it. */
-  sponsorship: { eyebrow: string; title: string; body: string; pending: string; previewLabel: string; cta: string; packagesCta: string; partners: string; newTab: string; pdf: string; docNote: string; contact?: string };
+  sponsorship: { eyebrow: string; title: string; body: string; packagesTitle: string; seats: string; pending: string; previewLabel: string; cta: string; packagesCta: string; partners: string; newTab: string; pdf: string; docNote: string; contact?: string };
   /** Alt text of the venue logo (venue area only). */
   venueLogoAlt: string;
   /** "Why we gather" photo gallery label (photos only from the published EVENT_ABOUT section). */
@@ -77,12 +77,13 @@ export const galaEn: GalaDict = {
   hero: {
     eyebrow: "MEKI Gala Night",
     title: "Every Light Counts",
-    line: "One evening. One shared purpose. A brighter future.", // [P]
+    line: "A black-tie evening in New York, hosted by Raya Abirached.", // [P] audit #16: host + dress code are confirmed; the approved cause is still to be supplied
     date: "Date: Saturday, December 12, 2026",
     time: "Time: 3:30 – 8:30 PM (New York time)",
     venue: "Venue: 583 Park Avenue, New York",
     cta: "Reserve Your Seat",
     ctaNote: "Booking details are being confirmed.",
+    ctaNoteOpen: "Booking is open. {price} per guest.", // audit #2 — shown only when a booking destination is really available
   },
   purpose: {
     eyebrow: "Why we gather",
@@ -166,15 +167,19 @@ export const galaEn: GalaDict = {
     title: "Join us for the evening.",
     ticket: "Individual ticket",
     price: "USD 500",
-    bookNow: "Book Now",
+    bookNow: "Reserve Your Seat", // audit #25: one name for every booking button
+    perGuest: "{price} per guest",
+    securePayment: "Secure payment by our fiscal sponsor, Spring of Dignity International (SDI), on Givebutter.",
     rules: ["One ticket per guest", "Each ticket carries the guest's own name", "No plus-one"], // [C] item 22
-    note: "Ticket reservations and payments are securely processed through our fiscal sponsor, Springs of Dignity International. By clicking “Book Now,” you will be redirected to the dedicated payment platform to complete your reservation",
+    note: "Ticket reservations and payments are securely processed through our fiscal sponsor, Spring of Dignity International. By clicking “Reserve Your Seat,” you will be redirected to the dedicated payment platform to complete your reservation",
     contact: "Questions? Email {email}",
   },
   sponsorship: {
     eyebrow: "Sponsorship",
     title: "Light the evening with us.",
     body: "MEKI welcomes partners who share its commitment to lasting change.",
+    packagesTitle: "Six partnership levels",
+    seats: "{n} seats",
     pending: "Sponsorship opportunities are being finalized. Details will be shared once they are confirmed.",
     previewLabel: "Development preview · proposed, not validated · not public",
     cta: "Sponsor now", // [C] item 23 — official Givebutter sponsorship page
@@ -203,19 +208,21 @@ export const galaEn: GalaDict = {
       { q: "Dining and dietary requirements", a: "Dinner is a plated, halal meal. Other dietary requirements: gluten-free, vegan, vegetarian, nut allergy and dairy-free." },
       { q: "Accessibility", a: "The venue is accessible." },
       { q: "Venue", a: "583 Park Avenue, New York." },
-      { q: "Bookings", a: "Bookings are confirmed. An individual ticket is USD 500 per guest, in the guest's own name." },
+      { q: "Bookings", a: "An individual ticket is USD 500 per guest, in the guest's own name. Your booking is confirmed by the e-mail you receive from SDI/Givebutter after payment." },
       { q: "Cancellations", a: "No cancellations are allowed." },
-      { q: "Receipts", a: "Receipts are confirmed." },
+      { q: "Receipts", a: "Your receipt is issued by our fiscal sponsor, SDI, after payment." },
+      // SDI-confirmed Gala wording (30 Nov 2026), verbatim. Gala only — never extended to programme or general giving. No policy URL supplied.
+      { q: "Zakat", a: "Donations made to gala are Zakat-eligible, subject to the criteria and guidelines outlined in our Zakat Policy." },
     ],
     donationRefund: { q: "Donation refunds", a: "Donations to the Gala campaign are not refundable, as stated by our fiscal sponsor, Spring of Dignity International (SDI)." },
     cancellationsQ: "Cancellations",
   },
   booking: {
     eyebrow: "Booking & giving",
-    title: "Two ways to take part.",
+    title: "Book your place at the gala",
     book: {
       title: "Book your place",
-      text: "Reserve an individual ticket in your own name.",
+      text: "Saturday, December 12, 2026, 3:30 PM. 583 Park Avenue, New York. USD 500 per guest, black tie, with a plated halal dinner and host Raya Abirached. Reserve an individual ticket in your own name.",
       cta: "Reserve Your Seat",
       status: "Booking is open.",
     },
@@ -224,7 +231,7 @@ export const galaEn: GalaDict = {
       text: "Support the Gala campaign even if you cannot join us.",
       cta: "Donate without attending",
       status: "Online giving is now available.",
-      projectText: "Gala gifts support {project}, the single project approved with our fiscal sponsor, Spring of Dignity International (SDI).",
+      projectText: "Gala gifts support {project} through our fiscal sponsor, Spring of Dignity International (SDI).",
       openStatus: "Opens SDI's secure donation form on Zeffy. SDI receives the gift and issues your receipt.",
       closedStatus: "The Gala donation campaign has closed. Thank you to everyone who gave.",
       newTab: "(opens in a new tab)",
@@ -242,12 +249,13 @@ export const galaAr: GalaDict = {
   hero: {
     eyebrow: "أمسية MEKI الخيرية",
     title: "كل نور له أثر",
-    line: "أمسية واحدة. هدف واحد يجمعنا. مستقبل أكثر إشراقًا.",
+    line: "أمسية بزيّ رسمي (بلاك تاي) في نيويورك، تقدّمها رايا أبي راشد.",
     date: "التاريخ: السبت، 12 ديسمبر 2026",
     time: "الوقت: 3:30 – 8:30 مساءً (بتوقيت نيويورك)",
     venue: "المكان: 583 بارك أفينيو، نيويورك ",
     cta: "احجز مقعدك",
     ctaNote: "تفاصيل الحجز قيد التأكيد.",
+    ctaNoteOpen: "باب الحجز مفتوح. {price} للضيف الواحد.",
   },
   purpose: {
     eyebrow: "لماذا نجتمع",
@@ -329,15 +337,19 @@ export const galaAr: GalaDict = {
     title: "انضموا إلينا في الأمسية.",
     ticket: "تذكرة فردية",
     price: "500 دولار أمريكي",
-    bookNow: "احجز الآن",
+    bookNow: "احجز مقعدك",
+    perGuest: "{price} للضيف الواحد",
+    securePayment: "الدفع آمن عبر الجهة الراعية مالياً Spring of Dignity International (SDI) على Givebutter.",
     rules: ["تذكرة واحدة لكل ضيف", "تحمل كل تذكرة اسم الضيف نفسه", "لا يُسمح بمرافق"],
-    note: "تتم معالجة حجوزات التذاكر والمدفوعات بأمان من خلال راعينا المالي Springs of Dignity International. عند الضغط على «احجز الآن»، سيتم تحويلك إلى منصة الدفع المخصصة لإتمام عملية الحجز.",
+    note: "تتم معالجة حجوزات التذاكر والمدفوعات بأمان من خلال راعينا المالي Spring of Dignity International. عند الضغط على «احجز مقعدك»، سيتم تحويلك إلى منصة الدفع المخصصة لإتمام عملية الحجز.",
     contact: "لديك سؤال؟ راسلنا على {email}",
   },
   sponsorship: {
     eyebrow: "الرعاية",
     title: "أضيئوا الأمسية معنا.",
     body: "ترحب MEKI بالشركاء الذين يشاركونها التزامها بتغيير دائم.",
+    packagesTitle: "ست مستويات للشراكة",
+    seats: "{n} مقاعد",
     pending: "فرص الرعاية قيد الاستكمال، وستُعلن تفاصيلها بعد تأكيدها.",
     previewLabel: "معاينة للتطوير · مقترح وغير معتمد · غير منشور",
     cta: "كن راعيًا الآن",
@@ -361,23 +373,24 @@ export const galaAr: GalaDict = {
       { q: "الطعام والاحتياجات الغذائية", a: "العشاء حلال ومُقدَّم على المائدة. الاحتياجات الغذائية الأخرى: خالٍ من الغلوتين، نباتي صرف، نباتي، حساسية المكسرات، وخالٍ من الألبان." },
       { q: "إمكانية الوصول", a: "المكان مجهز بالكامل لإمكانية الوصول." },
       { q: "المكان", a: "583 بارك أفينيو، نيويورك." },
-      { q: "الحجز", a: "الحجوزات مؤكدة. سعر التذكرة الفردية 500 دولار أمريكي للضيف، باسمه." },
+      { q: "الحجز", a: "سعر التذكرة الفردية 500 دولار أمريكي للضيف، باسمه. يتأكد حجزك بالبريد الإلكتروني الذي يصلك من SDI/Givebutter بعد الدفع." },
       { q: "الإلغاء", a: "لا يُسمح بإلغاء الحجوزات." },
-      { q: "الإيصالات", a: "الإيصالات مؤكدة." },
+      { q: "الإيصالات", a: "تصدر الجهة الراعية مالياً SDI إيصالك بعد الدفع." },
+      { q: "الزكاة", a: "التبرعات المقدَّمة للأمسية مؤهلة للزكاة، وفقاً للمعايير والإرشادات الواردة في سياسة الزكاة الخاصة بنا." },
     ],
     donationRefund: { q: "استرداد التبرعات", a: "التبرعات لحملة الأمسية غير قابلة للاسترداد، وفق ما أكدته الجهة الراعية مالياً Spring of Dignity International (SDI)." },
     cancellationsQ: "الإلغاء",
   },
   booking: {
     eyebrow: "الحجز والعطاء",
-    title: "طريقتان للمشاركة.",
-    book: { title: "احجز مقعدك", text: "احجز تذكرة فردية باسمك.", cta: "احجز مكانك", status: "باب الحجز مفتوح." },
+    title: "احجز مكانك في الأمسية",
+    book: { title: "احجز مقعدك", text: "السبت 12 ديسمبر 2026، 3:30 مساءً. 583 بارك أفينيو، نيويورك. 500 دولار أمريكي للضيف، بزيّ رسمي (بلاك تاي)، مع عشاء حلال مُقدَّم على المائدة وتقديم رايا أبي راشد. احجز تذكرة فردية باسمك.", cta: "احجز مقعدك", status: "باب الحجز مفتوح." },
     give: {
       title: "تبرّع دون حضور",
       text: "ادعم حملة الأمسية حتى لو تعذّر حضورك.",
       cta: "تبرّع دون حضور",
       status: "خدمة التبرع عبر الإنترنت متاحة الآن.",
-      projectText: "تدعم تبرعات الأمسية {project}، وهو المشروع الوحيد المعتمد مع الجهة الراعية مالياً Spring of Dignity International (SDI).",
+      projectText: "تدعم تبرعات الأمسية {project} عبر الجهة الراعية مالياً Spring of Dignity International (SDI).",
       openStatus: "يفتح نموذج التبرع الآمن الخاص بـ SDI على Zeffy. تتلقى SDI التبرع وتُصدر إيصالك.",
       closedStatus: "اختُتمت حملة تبرعات الأمسية. شكراً لكل من تبرّع.",
       newTab: "(يفتح في علامة تبويب جديدة)",
@@ -412,4 +425,19 @@ export const PROPOSED_SPONSORSHIP: SponsorTier[] = [
     tagline: "A light that guides the way.",
     benefits: ["Five seats at the Gala", "Logo on the photo wall and the partners page", "Shared partners slide on the screens", "Thanked collectively from the stage and on social media"],
   },
+];
+
+/**
+ * Audit #21 — the six partnership levels, taken ONLY from the approved Sponsorship Packages PDF (public/gala/sponsorship-packages.pdf,
+ * pages 2–3: level, contribution, seats, one-line description). Benefits beyond that line stay in the PDF. The Arabic lines are a
+ * development-team draft for MEKI review (the PDF is English only). Not a checkout: each card links to SDI's official sponsorship page.
+ */
+export type SponsorPackage = { name: string; price: string; seats: number; line: { en: string; ar: string } };
+export const SPONSOR_PACKAGES: SponsorPackage[] = [
+  { name: "Luminary", price: "USD 100,000", seats: 30, line: { en: "Exclusive presenting partner, with event naming and premier host-led recognition", ar: "الشريك الرئيسي الحصري، مع تسمية الفعالية وتكريم مميز من مقدّمة الحفل" } },
+  { name: "Beacon", price: "USD 70,000", seats: 20, line: { en: "Premier leadership partner, recognized directly after Luminary", ar: "شريك قيادي متميز، يُكرَّم مباشرةً بعد Luminary" } },
+  { name: "Nova", price: "USD 40,000", seats: 10, line: { en: "Lead partner with a premium table and dedicated spotlight", ar: "شريك رائد مع طاولة مميزة وفقرة تسليط ضوء خاصة" } },
+  { name: "Aurora", price: "USD 20,000", seats: 10, line: { en: "A full hosted table with recognition at the gala", ar: "طاولة كاملة مع تكريم خلال الأمسية" } },
+  { name: "Star", price: "USD 10,000", seats: 5, line: { en: "Gala seats with collective logo recognition", ar: "مقاعد في الأمسية مع إبراز الشعار ضمن الشركاء" } },
+  { name: "Spark", price: "USD 3,000", seats: 2, line: { en: "Patron name recognition for individuals and families", ar: "ذكر اسم الراعي للأفراد والعائلات" } },
 ];
