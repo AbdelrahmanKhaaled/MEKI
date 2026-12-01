@@ -1,6 +1,7 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import { getHandoffCopy } from "@/content/official-forms";
 import type { OfficialFormKind } from "@/lib/official-forms";
+import { TicketTaxNote } from "@/components/gala/TicketTaxNote";
 
 /**
  * Clearly labelled hand-off to SDI's official Zeffy form. Rendered only when the form's release switch is on and the
@@ -27,6 +28,7 @@ export function OfficialFormHandoff({ kind, url, locale, price }: { kind: Offici
         <ArrowUpRight aria-hidden className="size-4 rtl:-scale-x-100" />
         <span className="sr-only">{c.newTab}</span>
       </a>
+      {kind === "ticket" && <TicketTaxNote className="mt-4" />}
       <p className="mt-5 text-sm text-body-grey">{c.confirmNote}</p>
     </section>
   );

@@ -77,7 +77,7 @@ test("glow: one central .btn-glow, brand colours, reduced-motion safe, never on 
   const css = web("app/globals.css");
   assert.match(css, /\.btn\.btn-glow \{/);
   assert.match(css, /--glow-rgb: 214 161 70/); // harvest-gold
-  assert.match(css, /\.btn\.btn-green\.btn-glow \{ --glow-rgb: 0 128 102/); // meki-green
+  assert.match(css, /\.btn\.btn-green\.btn-glow \{ --glow-rgb: 0 107 85; --glow-rgb-2: 38 150 122;/); // tints of the button gradient (1 Dec 2026)
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\.btn\.btn-glow, \.btn\.btn-glow:hover, \.btn\.btn-glow:focus-visible,\s*\.btn\.btn-glow\.floating-donate, \.btn\.btn-glow\.floating-donate:hover, \.btn\.btn-glow\.floating-donate:focus-visible \{ animation: none; \}\s*\.btn\.btn-glow::after \{ animation: none; \}/);
   assert.match(css, /\.btn\.btn-glow:focus-visible \{ outline: 3px solid/);
   assert.match(css, /\.btn\.btn-glow:disabled/);

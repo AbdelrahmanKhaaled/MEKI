@@ -43,6 +43,8 @@ export type GalaDict = {
   experience: { eyebrow: string; title: string; intro: string; items: { code: string; title: string; text: string }[];};
   /** Host section (item 17). The photo comes only from the published EVENT_SPEAKERS section (code "host"). */
   host: { eyebrow: string; name: string; line: string };
+  /** Featured performer / speaker cards shown under the host (names and captions come from FEATURED_GUESTS). */
+  guests: { eyebrow: string };
   timeline: { eyebrow: string; title: string; hours: string; acts: TimelineAct[]; note: string };
   /** Phase 13B: arrival/transport removed at MEKI's request. `photos` labels the venue-photo gallery (photos come from the CMS). */
   venue: { eyebrow: string; title: string; name: string; address: string; mapLabel: string; photos: string };
@@ -109,6 +111,7 @@ export const galaEn: GalaDict = {
     ],
   },
   host: { eyebrow: "Your host", name: "Raya Abirached", line: "Your host for the evening." }, // [C] item 17
+  guests: { eyebrow: "Featured guests" },
   timeline: {
     eyebrow: "The program",
     title: "The evening at a glance", // [C] item 20
@@ -242,13 +245,13 @@ export const galaEn: GalaDict = {
 
 export const galaAr: GalaDict = {
   meta: {
-    title: "كل نور له أثر — أمسية MEKI الخيرية",
+    title: "لكل نور أثر — أمسية MEKI الخيرية",
     description: "انضموا إلى MEKI في أمسية بنيويورك يوم السبت 12 ديسمبر 2026، يلتقي فيها نور كل ضيف في إضاءة مشتركة.",
   },
   draftNote: "",
   hero: {
     eyebrow: "أمسية MEKI الخيرية",
-    title: "كل نور له أثر",
+    title: "لكل نور أثر",
     line: "أمسية بزيّ رسمي (بلاك تاي) في نيويورك، تقدّمها رايا أبي راشد.",
     date: "التاريخ: السبت، 12 ديسمبر 2026",
     time: "الوقت: 3:30 – 8:30 مساءً (بتوقيت نيويورك)",
@@ -280,6 +283,7 @@ export const galaAr: GalaDict = {
     ],
   },
   host: { eyebrow: "مقدّمة الأمسية", name: "رايا أبي راشد", line: "مقدّمة أمسيتكم." },
+  guests: { eyebrow: "ضيوف الأمسية" },
   timeline: {
     eyebrow: "البرنامج",
     title: "الأمسية في لمحة",
@@ -441,3 +445,16 @@ export const SPONSOR_PACKAGES: SponsorPackage[] = [
   { name: "Star", price: "USD 10,000", seats: 5, line: { en: "Gala seats with collective logo recognition", ar: "مقاعد في الأمسية مع إبراز الشعار ضمن الشركاء" } },
   { name: "Spark", price: "USD 3,000", seats: 2, line: { en: "Patron name recognition for individuals and families", ar: "ذكر اسم الراعي للأفراد والعائلات" } },
 ];
+
+/**
+ * MEKI final content (1 Dec 2026): Hamza Namira (live performance) and Beshir Shousha (narrative content creator) — names and captions
+ * exactly as supplied by MEKI. No Arabic name/caption was supplied for Hamza Namira, so none is invented.
+ */
+export type FeaturedGuest = { id: string; name: string; nameAr?: string; roleEn: string; roleAr?: string; src: string; w: number; h: number };
+export const FEATURED_GUESTS: FeaturedGuest[] = [
+  { id: "hamza-namira", name: "Hamza Namira", roleEn: "Live Performance", src: "/gala/hamza-namira.jpeg", w: 650, h: 634 },
+  { id: "beshir-shousha", name: "Beshir Shousha", nameAr: "بشير شوشة", roleEn: "Narrative content creator", roleAr: "صانع محتوى سردي", src: "/gala/beshir-shousha.jpeg", w: 650, h: 634 },
+];
+
+/** MEKI final content (1 Dec 2026): exact supporting disclosure shown beneath every ticket-booking button. Legal wording, kept verbatim in both languages. */
+export const TICKET_TAX_NOTE = "USD 250 is tax deductible to the extent permitted by law.";

@@ -163,7 +163,7 @@ export const bookingEn = {
 export type BookingCopy = typeof bookingEn;
 
 export const bookingAr: BookingCopy = {
-  metaTitle: "احجز مكانك · كل نور يُحتسب",
+  metaTitle: "احجز مكانك · لكل نور أثر",
   backToGala: "العودة إلى صفحة الحفل",
   eyebrow: "حفل MEKI",
   title: "احجز مكانك",

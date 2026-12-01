@@ -5,8 +5,9 @@ import { media } from "@/content/media";
 import { photoCaption, type VenuePhoto } from "@/lib/venue-photos";
 import type { GalaCms, GalaImage } from "@/lib/gala-cms";
 import type { SocialLink } from "@/content/en";
-import { PROPOSED_SPONSORSHIP, SPONSOR_PACKAGES, type GalaDict, type SponsorTier } from "@/content/gala";
+import { FEATURED_GUESTS, PROPOSED_SPONSORSHIP, SPONSOR_PACKAGES, type GalaDict, type SponsorTier } from "@/content/gala";
 import { SocialLinks } from "../SocialLinks";
+import { TicketTaxNote } from "./TicketTaxNote";
 
 /** Icon per experience card (used until MEKI publishes the card's photo). */
 const EXPERIENCE_ICONS: Record<string, LucideIcon> = { "black-tie": Sparkles, dinner: UtensilsCrossed, bar: GlassWater, lamps: Flame, auction: Gavel };
@@ -94,6 +95,7 @@ export function GalaHero({ g, image, book, price }: { g: GalaDict; image?: GalaI
             </a>
           )}
           <p className="text-sm text-mint-line/80" data-testid="gala-hero-note">{book?.active ? h.ctaNoteOpen.replace("{price}", price ?? g.attendance.price) : h.ctaNote}</p>
+          <TicketTaxNote tone="dark" />
         </div>
       </div>
       <a href="#purpose" aria-label={g.purpose.eyebrow} className="float-y absolute bottom-8 start-1/2 hidden -translate-x-1/2 rounded-full border border-white/25 p-3 text-glow transition-colors hover:bg-white/10 sm:block rtl:translate-x-1/2">
@@ -249,6 +251,31 @@ export function GalaHost({ g, host }: { g: GalaDict; host?: GalaCms["host"] }) {
               {line}
             </p>
           </div>
+        </div>
+        {/* Featured performer / speaker (MEKI, 1 Dec 2026): same circular-portrait language as the host, two premium cards beneath. */}
+        <div className="mx-auto mt-14 max-w-3xl border-t border-stone-line pt-12" data-testid="gala-featured-guests">
+          <p data-reveal className="eyebrow mb-8 justify-center">
+            {g.guests.eyebrow}
+          </p>
+          <ul data-stagger className="mx-auto grid max-w-2xl grid-cols-1 gap-8 min-[480px]:grid-cols-2">
+            {FEATURED_GUESTS.map((p) => (
+              <li key={p.id} data-stagger-item className="text-center" data-testid={`gala-guest-${p.id}`}>
+                <figure>
+                  <div className="relative mx-auto aspect-[4/5] w-full max-w-[17rem] overflow-hidden rounded-[1.75rem] bg-black shadow-[var(--shadow-card)] ring-1 ring-harvest-gold/40">
+                    {/* source is 650×634 on black; rendered at most ~272 px wide so it is never upscaled; face-weighted crop */}
+                    <Image src={p.src} alt={p.name} fill quality={85} sizes="(min-width:480px) 272px, 272px" className="object-cover object-[50%_18%]" />
+                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
+                  </div>
+                  <figcaption className="mt-4">
+                    <span className="block font-serif text-2xl text-ink">{p.name}</span>
+                    {p.nameAr && <span lang="ar" dir="rtl" className="block font-serif text-xl text-ink">{p.nameAr}</span>}
+                    <span className="mt-1 block text-xs font-bold uppercase tracking-[0.18em] text-gold-text">{p.roleEn}</span>
+                    {p.roleAr && <span lang="ar" dir="rtl" className="mt-0.5 block text-base font-bold text-gold-text">{p.roleAr}</span>}
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -419,6 +446,7 @@ export function GalaAttendance({ g, price, book }: { g: GalaDict; price?: string
                 {a.bookNow ?? g.booking.book.cta}
               </button>
             )}
+            <TicketTaxNote className="mt-4 max-w-md" />
             {book?.external && <p className="mt-3 max-w-md text-sm text-body-grey" data-testid="gala-secure-payment">{a.securePayment}</p>}
           </div>
           <ul className="mb-6 space-y-3 border-t border-stone-line pt-6 text-lg text-ink">
@@ -631,7 +659,7 @@ export function GalaFaq({ g }: { g: GalaDict }) {
   );
 }
 
-function BookingPanel({ title, text, cta, status, gold, href, external, newTab, note, glow }: { title: string; text: string; cta: string; status: string; gold?: boolean; href?: string; external?: boolean; newTab?: string; note?: string; glow?: boolean }) {
+function BookingPanel({ title, text, cta, status, gold, href, external, newTab, note, glow, taxNote }: { title: string; text: string; cta: string; status: string; gold?: boolean; href?: string; external?: boolean; newTab?: string; note?: string; glow?: boolean; taxNote?: boolean }) {
   const gl = glow ? " btn-glow" : "";
   return (
   <div data-reveal className="flex flex-col border-t border-white/20 pt-6">
@@ -652,6 +680,7 @@ function BookingPanel({ title, text, cta, status, gold, href, external, newTab, 
         {cta}
       </button>
     )}
+    {taxNote && <TicketTaxNote tone="dark" className="mb-4 max-w-md" />}
     <p id={`status-${title.replace(/\s/g, "")}`} className="text-sm text-mint-line/90">
       {status}
     </p>
@@ -674,7 +703,7 @@ export function GalaBooking({ g, book, bookStatus, give, disclosure }: { g: Gala
           {b.title}
         </h2>
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr] md:gap-16">
-          <BookingPanel {...b.book} {...(book ? { href: book.href, external: book.external, newTab: g.sponsorship.newTab, status: bookStatus ?? b.book.status, glow: book.active } : {})} gold />
+          <BookingPanel {...b.book} {...(book ? { href: book.href, external: book.external, newTab: g.sponsorship.newTab, status: bookStatus ?? b.book.status, glow: book.active } : {})} taxNote gold />
           {/* Phase 14: `internal` = MEKI's Gala donation page (reference first); otherwise SDI's form directly (Phase 12B) */}
           <BookingPanel {...b.give} {...(give ? { status: give.status, note: give.note, glow: !!give.active } : {})} {...(give?.href ? (give.internal ? { href: give.href } : { href: give.href, external: true, newTab: b.give.newTab }) : {})} />
         </div>
