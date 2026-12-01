@@ -95,7 +95,7 @@ export function GalaHero({ g, image, book, price }: { g: GalaDict; image?: GalaI
             </a>
           )}
           <p className="text-sm text-mint-line/80" data-testid="gala-hero-note">{book?.active ? h.ctaNoteOpen.replace("{price}", price ?? g.attendance.price) : h.ctaNote}</p>
-          <TicketTaxNote tone="dark" />
+          <TicketTaxNote text={g.taxNote} tone="dark" />
         </div>
       </div>
       <a href="#purpose" aria-label={g.purpose.eyebrow} className="float-y absolute bottom-8 start-1/2 hidden -translate-x-1/2 rounded-full border border-white/25 p-3 text-glow transition-colors hover:bg-white/10 sm:block rtl:translate-x-1/2">
@@ -446,7 +446,7 @@ export function GalaAttendance({ g, price, book }: { g: GalaDict; price?: string
                 {a.bookNow ?? g.booking.book.cta}
               </button>
             )}
-            <TicketTaxNote className="mt-4 max-w-md" />
+            <TicketTaxNote text={g.taxNote} className="mt-4 max-w-md" />
             {book?.external && <p className="mt-3 max-w-md text-sm text-body-grey" data-testid="gala-secure-payment">{a.securePayment}</p>}
           </div>
           <ul className="mb-6 space-y-3 border-t border-stone-line pt-6 text-lg text-ink">
@@ -545,7 +545,7 @@ export function SponsorshipSection({ g, tiers, sponsor, partners = [], lang = "e
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {SPONSOR_PACKAGES.map((p) => (
                 <li key={p.name} className="rounded-2xl border border-stone-line bg-limestone p-6">
-                  <h4 className="font-serif text-2xl text-deep-green">{p.name}</h4>
+                  <h4 className="font-serif text-2xl text-deep-green">{lang === "ar" ? p.nameAr : p.name}</h4>
                   <p className="mt-1 font-bold text-gold-text">
                     <span dir="ltr">{p.price}</span> · {s.seats.replace("{n}", String(p.seats))}
                   </p>
@@ -659,7 +659,7 @@ export function GalaFaq({ g }: { g: GalaDict }) {
   );
 }
 
-function BookingPanel({ title, text, cta, status, gold, href, external, newTab, note, glow, taxNote }: { title: string; text: string; cta: string; status: string; gold?: boolean; href?: string; external?: boolean; newTab?: string; note?: string; glow?: boolean; taxNote?: boolean }) {
+function BookingPanel({ title, text, cta, status, gold, href, external, newTab, note, glow, taxNote }: { title: string; text: string; cta: string; status: string; gold?: boolean; href?: string; external?: boolean; newTab?: string; note?: string; glow?: boolean; taxNote?: string }) {
   const gl = glow ? " btn-glow" : "";
   return (
   <div data-reveal className="flex flex-col border-t border-white/20 pt-6">
@@ -680,7 +680,7 @@ function BookingPanel({ title, text, cta, status, gold, href, external, newTab, 
         {cta}
       </button>
     )}
-    {taxNote && <TicketTaxNote tone="dark" className="mb-4 max-w-md" />}
+    {taxNote && <TicketTaxNote text={taxNote} tone="dark" className="mb-4 max-w-md" />}
     <p id={`status-${title.replace(/\s/g, "")}`} className="text-sm text-mint-line/90">
       {status}
     </p>
@@ -703,7 +703,7 @@ export function GalaBooking({ g, book, bookStatus, give, disclosure }: { g: Gala
           {b.title}
         </h2>
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr] md:gap-16">
-          <BookingPanel {...b.book} {...(book ? { href: book.href, external: book.external, newTab: g.sponsorship.newTab, status: bookStatus ?? b.book.status, glow: book.active } : {})} taxNote gold />
+          <BookingPanel {...b.book} {...(book ? { href: book.href, external: book.external, newTab: g.sponsorship.newTab, status: bookStatus ?? b.book.status, glow: book.active } : {})} taxNote={g.taxNote} gold />
           {/* Phase 14: `internal` = MEKI's Gala donation page (reference first); otherwise SDI's form directly (Phase 12B) */}
           <BookingPanel {...b.give} {...(give ? { status: give.status, note: give.note, glow: !!give.active } : {})} {...(give?.href ? (give.internal ? { href: give.href } : { href: give.href, external: true, newTab: b.give.newTab }) : {})} />
         </div>

@@ -149,8 +149,8 @@
   }
   /* Green button: halo and rim are tints of the button's own gradient (meki-green-dark → a lighter meki-green tint), softened, instead of full-strength teal. */
   .btn.btn-green.btn-glow { --glow-rgb: 0 107 85; --glow-rgb-2: 38 150 122; --glow-k: 0.6; }
-  /* Outline-on-dark button (Gala "Donate without attending"): a soft mint-white halo matching its white outline, not the gold default. */
-  .btn.btn-outline-light.btn-glow { --glow-rgb: 207 224 214; --glow-rgb-2: 207 224 214; --glow-k: 0.4; }
+  /* Dark-green outline button (Gala "Donate without attending"): soft green halo from the brand greens (meki-green-dark → a muted lighter green), never white/mint or full teal. */
+  .btn.btn-outline-light.btn-glow { --glow-rgb: 0 107 85; --glow-rgb-2: 48 160 120; --glow-k: 0.9; }
   .btn.btn-glow:hover,
   .btn.btn-glow:focus-visible {
     animation: btnGlowStrong 1.8s ease-in-out infinite;

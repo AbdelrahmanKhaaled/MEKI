@@ -45,6 +45,8 @@ export type GalaDict = {
   host: { eyebrow: string; name: string; line: string };
   /** Featured performer / speaker cards shown under the host (names and captions come from FEATURED_GUESTS). */
   guests: { eyebrow: string };
+  /** Supporting disclosure under every ticket-booking button. */
+  taxNote: string;
   timeline: { eyebrow: string; title: string; hours: string; acts: TimelineAct[]; note: string };
   /** Phase 13B: arrival/transport removed at MEKI's request. `photos` labels the venue-photo gallery (photos come from the CMS). */
   venue: { eyebrow: string; title: string; name: string; address: string; mapLabel: string; photos: string };
@@ -69,6 +71,12 @@ export type GalaDict = {
   };
   back: string;
 };
+
+/** MEKI final content (1 Dec 2026): exact supporting disclosure shown beneath every ticket-booking button. Legal wording, kept verbatim in both languages. */
+export const TICKET_TAX_NOTE = "USD 250 is tax deductible to the extent permitted by law.";
+/** Arabic wording supplied by MEKI (Dec 2026) for the Arabic pages. */
+export const TICKET_TAX_NOTE_AR = "250 دولارًا أمريكيًا قابلة للخصم الضريبي بالقدر الذي يسمح به القانون.";
+export const getTaxNote = (locale: string) => (locale === "ar" ? TICKET_TAX_NOTE_AR : TICKET_TAX_NOTE);
 
 export const galaEn: GalaDict = {
   meta: {
@@ -112,6 +120,7 @@ export const galaEn: GalaDict = {
   },
   host: { eyebrow: "Your host", name: "Raya Abirached", line: "Your host for the evening." }, // [C] item 17
   guests: { eyebrow: "Featured guests" },
+  taxNote: TICKET_TAX_NOTE,
   timeline: {
     eyebrow: "The program",
     title: "The evening at a glance", // [C] item 20
@@ -284,6 +293,7 @@ export const galaAr: GalaDict = {
   },
   host: { eyebrow: "مقدّمة الأمسية", name: "رايا أبي راشد", line: "مقدّمة أمسيتكم." },
   guests: { eyebrow: "ضيوف الأمسية" },
+  taxNote: TICKET_TAX_NOTE_AR,
   timeline: {
     eyebrow: "البرنامج",
     title: "الأمسية في لمحة",
@@ -436,14 +446,14 @@ export const PROPOSED_SPONSORSHIP: SponsorTier[] = [
  * pages 2–3: level, contribution, seats, one-line description). Benefits beyond that line stay in the PDF. The Arabic lines are a
  * development-team draft for MEKI review (the PDF is English only). Not a checkout: each card links to SDI's official sponsorship page.
  */
-export type SponsorPackage = { name: string; price: string; seats: number; line: { en: string; ar: string } };
+export type SponsorPackage = { name: string; nameAr: string; price: string; seats: number; line: { en: string; ar: string } };
 export const SPONSOR_PACKAGES: SponsorPackage[] = [
-  { name: "Luminary", price: "USD 100,000", seats: 30, line: { en: "Exclusive presenting partner, with event naming and premier host-led recognition", ar: "الشريك الرئيسي الحصري، مع تسمية الفعالية وتكريم مميز من مقدّمة الحفل" } },
-  { name: "Beacon", price: "USD 70,000", seats: 20, line: { en: "Premier leadership partner, recognized directly after Luminary", ar: "شريك قيادي متميز، يُكرَّم مباشرةً بعد Luminary" } },
-  { name: "Nova", price: "USD 40,000", seats: 10, line: { en: "Lead partner with a premium table and dedicated spotlight", ar: "شريك رائد مع طاولة مميزة وفقرة تسليط ضوء خاصة" } },
-  { name: "Aurora", price: "USD 20,000", seats: 10, line: { en: "A full hosted table with recognition at the gala", ar: "طاولة كاملة مع تكريم خلال الأمسية" } },
-  { name: "Star", price: "USD 10,000", seats: 5, line: { en: "Gala seats with collective logo recognition", ar: "مقاعد في الأمسية مع إبراز الشعار ضمن الشركاء" } },
-  { name: "Spark", price: "USD 3,000", seats: 2, line: { en: "Patron name recognition for individuals and families", ar: "ذكر اسم الراعي للأفراد والعائلات" } },
+  { name: "Luminary", nameAr: "لوميناري", price: "USD 100,000", seats: 30, line: { en: "Exclusive presenting partner, with event naming and premier host-led recognition", ar: "الشريك الرئيسي الحصري، مع تسمية الفعالية وتكريم مميز من مقدّمة الحفل" } },
+  { name: "Beacon", nameAr: "بيكون", price: "USD 70,000", seats: 20, line: { en: "Premier leadership partner, recognized directly after Luminary", ar: "شريك قيادي متميز، يُكرَّم مباشرةً بعد لوميناري" } },
+  { name: "Nova", nameAr: "نوڤا", price: "USD 40,000", seats: 10, line: { en: "Lead partner with a premium table and dedicated spotlight", ar: "شريك رائد مع طاولة مميزة وفقرة تسليط ضوء خاصة" } },
+  { name: "Aurora", nameAr: "أورورا", price: "USD 20,000", seats: 10, line: { en: "A full hosted table with recognition at the gala", ar: "طاولة كاملة مع تكريم خلال الأمسية" } },
+  { name: "Star", nameAr: "ستار", price: "USD 10,000", seats: 5, line: { en: "Gala seats with collective logo recognition", ar: "مقاعد في الأمسية مع إبراز الشعار ضمن الشركاء" } },
+  { name: "Spark", nameAr: "سبارك", price: "USD 3,000", seats: 2, line: { en: "Patron name recognition for individuals and families", ar: "ذكر اسم الراعي للأفراد والعائلات" } },
 ];
 
 /**
@@ -456,5 +466,3 @@ export const FEATURED_GUESTS: FeaturedGuest[] = [
   { id: "beshir-shousha", name: "Beshir Shousha", nameAr: "بشير شوشة", roleEn: "Narrative content creator", roleAr: "صانع محتوى سردي", src: "/gala/beshir-shousha.jpeg", w: 650, h: 634 },
 ];
 
-/** MEKI final content (1 Dec 2026): exact supporting disclosure shown beneath every ticket-booking button. Legal wording, kept verbatim in both languages. */
-export const TICKET_TAX_NOTE = "USD 250 is tax deductible to the extent permitted by law.";

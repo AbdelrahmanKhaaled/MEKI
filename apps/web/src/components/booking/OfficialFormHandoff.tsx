@@ -1,6 +1,7 @@
 import { ArrowUpRight, Check } from "lucide-react";
 import { getHandoffCopy } from "@/content/official-forms";
 import type { OfficialFormKind } from "@/lib/official-forms";
+import { getTaxNote } from "@/content/gala";
 import { TicketTaxNote } from "@/components/gala/TicketTaxNote";
 
 /**
@@ -28,7 +29,7 @@ export function OfficialFormHandoff({ kind, url, locale, price }: { kind: Offici
         <ArrowUpRight aria-hidden className="size-4 rtl:-scale-x-100" />
         <span className="sr-only">{c.newTab}</span>
       </a>
-      {kind === "ticket" && <TicketTaxNote className="mt-4" />}
+      {kind === "ticket" && <TicketTaxNote text={getTaxNote(locale)} className="mt-4" />}
       <p className="mt-5 text-sm text-body-grey">{c.confirmNote}</p>
     </section>
   );

@@ -20,3 +20,13 @@ test("MEKI final refinement (1 Dec 2026): tax sentence, Arabic name, featured gu
   assert.match(css, /prefers-reduced-motion: reduce\) \{\s*\/\* Static polished version[^}]*display: none/);
   assert.match(r("src/components/FloatingDonate.tsx"), /className="floating-donate btn btn-gold btn-glow"/);
 });
+
+test("Arabic Gala: translated tax note, sponsor level names, green donate glow", () => {
+  const g = r("src/content/gala.ts");
+  assert.match(g, /TICKET_TAX_NOTE_AR = "250 دولارًا أمريكيًا قابلة للخصم الضريبي بالقدر الذي يسمح به القانون\."/);
+  assert.match(g, /taxNote: TICKET_TAX_NOTE_AR/);
+  for (const [en, ar] of [["Luminary", "لوميناري"], ["Beacon", "بيكون"], ["Nova", "نوڤا"], ["Aurora", "أورورا"], ["Star", "ستار"], ["Spark", "سبارك"]])
+    assert.ok(g.includes(`name: "${en}", nameAr: "${ar}"`), en);
+  assert.doesNotMatch(g, /بعد Luminary/);
+  assert.match(r("src/app/globals.css"), /\.btn\.btn-outline-light\.btn-glow \{ --glow-rgb: 0 107 85; --glow-rgb-2: 48 160 120;/);
+});
