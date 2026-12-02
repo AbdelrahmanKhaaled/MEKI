@@ -327,7 +327,7 @@ export const en = {
     ] as SocialLink[],
     legalPending: "Privacy · Terms · Cookies (coming soon)",
     // rights: "MEKI. All rights reserved.",
-    rights: "All Rights Reserved Qeema Tech",
+    rights: "All rights reserved © 2026 Qeema Tech",
     backToTop: "Back to top",
   },
   dialog: {

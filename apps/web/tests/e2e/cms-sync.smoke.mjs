@@ -87,9 +87,9 @@ test("changes published in the CMS: not visible until the API revalidates, then 
     assert.ok(t.includes(loc === "en" ? "Our story" : "قصتنا"), `${loc} nav label`);
     assert.match(page, new RegExp(`href="/${loc}/about"`));
     assert.ok(!t.includes(loc === "en" ? "About MEKI" : "عن MEKI"), `${loc} old nav label gone`);
-    // copyright (shown as written; no frozen year, no built-in text)
-    assert.ok(t.includes(loc === "en" ? "© MEKI 2027 — Test Copyright" : "© ميكي 2027 — حقوق الاختبار"), `${loc} copyright`);
-    assert.ok(!t.includes("Qeema Tech") && !t.includes("جميع الحقوق محفوظة Qeema Tech"), `${loc} built-in copyright gone`);
+    // copyright: fixed approved text (CMS value ignored), with only the company name linked
+    assert.ok(t.includes(loc === "en" ? "All rights reserved © 2026 " : "جميع الحقوق محفوظة © 2026 "), `${loc} fixed copyright`);
+    assert.ok(!t.includes("© MEKI 2027 — Test Copyright") && !t.includes("© ميكي 2027 — حقوق الاختبار"), `${loc} CMS copyright not shown`);
     // footer text, contact e-mail, social links
     assert.ok(t.includes(loc === "en" ? "TEST footer text." : "نص التذييل التجريبي."), `${loc} footer text`);
     assert.match(page, /href="mailto:Inquiries@meki-us\.org"/);

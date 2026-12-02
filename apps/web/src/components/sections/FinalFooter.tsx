@@ -4,6 +4,7 @@ import { getPages, pageHref, NAV_ORDER, resolveMenu } from "@/content/pages";
 import { ArrowRight, ArrowUp, Heart, ShieldCheck } from "lucide-react";
 import type { Dict } from "@/content/en";
 import { media } from "@/content/media";
+import { FOOTER_COPYRIGHT, QEEMA_URL } from "@/content/footer-copyright";
 import { Curve, Pattern, PointsOfLight } from "../Decor";
 import { Logo } from "../Logo";
 import { GiveButton } from "../DonateProvider";
@@ -98,13 +99,24 @@ function FinalVisual({ t }: { t: Dict }) {
   );
 }
 
+/** Fixed copyright (content/footer-copyright.ts); only the company name is a link. CMS copyright values are ignored. */
+function Copyright({ locale }: { locale: string }) {
+  const c = FOOTER_COPYRIGHT[locale === "ar" ? "ar" : "en"];
+  return (
+    <>
+      {c.before}
+      <a href={QEEMA_URL} target="_blank" rel="noopener noreferrer" className="underline-offset-4 transition hover:text-white hover:underline">
+        {c.name}
+      </a>
+      {c.after}
+    </>
+  );
+}
+
 export function Footer({ t }: { t: Dict }) {
   const f = t.footer;
   const loc = t.locale === "ar" ? "ar" : "en";
   const pages = getPages(loc);
-  // Copyright text comes from Site settings (applySiteSettings). A text that already carries © or "copyright" is shown as written;
-  // otherwise "© <current year>" is prefixed (the year never goes stale).
-  const copyright = /©|copyright/i.test(f.rights) ? f.rights : `© ${new Date().getFullYear()} ${f.rights}`;
   const hasContact = !!(f.email || f.phone || f.address);
   return (
     <footer className="relative isolate overflow-hidden bg-deep-green-3 text-mint-line">
@@ -186,7 +198,7 @@ export function Footer({ t }: { t: Dict }) {
         </div>
         {/* pb-24: at the very bottom of the page this row (incl. "Back to top") clears the site-wide floating Donate button */}
         <div className="flex flex-col items-start justify-between gap-4 pb-24 pt-8 text-xs sm:flex-row sm:items-center">
-          <p data-testid="footer-copyright">{copyright}</p>
+          <p data-testid="footer-copyright"><Copyright locale={loc} /></p>
           <p className="text-mint-line/70">{f.legalPending}</p>
           <a href="#top" className="inline-flex min-h-11 items-center gap-2 font-bold transition hover:text-white">
             {f.backToTop} <ArrowUp className="size-4" aria-hidden="true" />

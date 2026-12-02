@@ -102,22 +102,22 @@ test("4. Gala FAQ: Four confirmed points correctly displayed in English and Arab
     const cancel = items.find((i) => i.q === (locale === "ar" ? "الإلغاء" : "Cancellations"));
     assert.ok(cancel, `Cancellations item exists in ${locale}`);
     assert.ok(!cancel.pending, `Cancellations is confirmed in ${locale}`);
-    if (locale === "en") assert.equal(cancel.a, "No cancellations are allowed.");
-    else assert.match(cancel.a, /لا يُسمح بإلغاء الحجوزات/);
+    if (locale === "en") assert.equal(cancel.a, "Tickets are not refundable. Tickets are non-transferable.");
+    else assert.match(cancel.a, /غير قابلة للتحويل/);
 
     // Booking Confirmation
     const booking = items.find((i) => i.q === (locale === "ar" ? "الحجز" : "Bookings"));
     assert.ok(booking, `Bookings item exists in ${locale}`);
     assert.ok(!booking.pending, `Bookings is confirmed in ${locale}`);
     // audit #12 (30 Nov 2026): the empty "Bookings are confirmed." now states how a booking is confirmed (existing approved SDI wording)
-    if (locale === "en") assert.match(booking.a, /confirmed by the e-mail you receive from SDI\/Givebutter after payment/);
+    if (locale === "en") assert.equal(booking.a, "Your booking is confirmed by email from SDI/Givebutter after payment.");
     else assert.match(booking.a, /SDI\/Givebutter بعد الدفع/);
 
     // Receipt Confirmation
     const receipts = items.find((i) => i.q === (locale === "ar" ? "الإيصالات" : "Receipts"));
     assert.ok(receipts, `Receipts item exists in ${locale}`);
     assert.ok(!receipts.pending, `Receipts is confirmed in ${locale}`);
-    if (locale === "en") assert.equal(receipts.a, "Your receipt is issued by our fiscal sponsor, SDI, after payment.");
-    else assert.equal(receipts.a, "تصدر الجهة الراعية مالياً SDI إيصالك بعد الدفع.");
+    if (locale === "en") assert.equal(receipts.a, "SDI emails your receipt after payment.");
+    else assert.equal(receipts.a, "ترسل SDI إيصالك بالبريد الإلكتروني بعد الدفع.");
   }
 });

@@ -167,7 +167,8 @@ test("Gala items 17, 21, 22: host line, cross street + ZIP, one ticket per guest
   assert.equal(galaEn.host.line, "Your host for the evening.");
   assert.equal(galaEn.venue.address, "583 Park Avenue (at East 63rd Street), New York, NY 10065"); // format confirmed 24 Nov 2026
   assert.match(galaAr.venue.address, /10065/);
-  assert.deepEqual(galaEn.attendance.rules, ["One ticket per guest", "Each ticket carries the guest's own name", "No plus-one"]);
+  assert.deepEqual(galaEn.attendance.rules, ["Cocktail hour", "Plated halal dinner", "Live performance by Hamza Namira", "Live auction", "Black-tie evening at 583 Park Avenue"]);
+  assert.equal(galaEn.attendance.guestNote, "Tickets are in each guest's name. Coming with someone? Buy one ticket for each guest.");
   assert.equal(galaEn.attendance.price, "USD 500");
 });
 

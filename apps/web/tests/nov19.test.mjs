@@ -11,15 +11,13 @@ test("price: USD 500 everywhere on the Gala page (supersedes USD 750)", () => {
   assert.equal(galaEn.attendance.price, "USD 500");
   assert.match(galaAr.attendance.price, /^500 /);
   for (const g of [galaEn, galaAr]) assert.doesNotMatch(JSON.stringify(g), /750|٧٥٠/);
-  const bookingFaqEn = galaEn.faq.items.find((i) => i.q === "Bookings");
-  assert.match(bookingFaqEn.a, /USD 500 per guest/);
 });
 
-test("hours: 3:30 – 8:30 PM New York time in hero and agenda header (EN/AR)", () => {
-  assert.equal(galaEn.hero.time, "3:30 – 8:30 PM (New York time)");
-  assert.match(galaAr.hero.time, /3:30 – 8:30/);
+test("hours: 3:30 – 8:15 PM New York time in hero and agenda header (EN/AR)", () => {
+  assert.equal(galaEn.hero.time, "Time: 3:30 – 8:15 PM (New York time)");
+  assert.match(galaAr.hero.time, /3:30 – 8:15/);
   // MEKI client edits (22 Nov 2026, Gala item 20): "(America/New_York)" removed from the agenda header.
-  assert.match(galaEn.timeline.hours, /3:30 – 8:30 PM, New York time$/);
+  assert.match(galaEn.timeline.hours, /3:30 – 8:15 PM, New York time$/);
   for (const g of [galaEn, galaAr]) assert.doesNotMatch(g.timeline.hours, /America\/New_York/);
 });
 

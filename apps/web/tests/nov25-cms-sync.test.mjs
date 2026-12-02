@@ -40,10 +40,9 @@ test("bug 2: Copyright saved in Site settings reaches the public footer (EN and 
   // the seeded value equals the built-in default → unchanged; absent → built-in
   assert.equal(mergeContent(en, home({ site: site({ copyright: en.footer.rights }) })).footer.rights, en.footer.rights);
   assert.equal(mergeContent(en, home()).footer.rights, en.footer.rights);
-  // the footer shows the stored text as written when it carries ©, otherwise prefixes the CURRENT year (never a frozen 2026)
+  // 2 Dec 2026: the footer copyright is fixed (see footer-copyright.test.mjs); the CMS value is still merged but never displayed
   const footer = src("components/sections/FinalFooter.tsx");
-  assert.match(footer, /new Date\(\)\.getFullYear\(\)/);
-  assert.doesNotMatch(footer, /const year = 2026/);
+  assert.doesNotMatch(footer, /f.rights/);
   assert.match(footer, /data-testid="footer-copyright"/);
 });
 

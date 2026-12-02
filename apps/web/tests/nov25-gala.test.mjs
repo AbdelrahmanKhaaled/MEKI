@@ -114,18 +114,17 @@ test("Client update 4: Gala FAQ updates reflect confirmed information without pe
 
   const cancel = enFaq.find((i) => i.q === "Cancellations");
   assert.ok(cancel, "Cancellations FAQ item exists");
-  assert.equal(cancel.a, "No cancellations are allowed.");
+  assert.equal(cancel.a, "Tickets are not refundable. Tickets are non-transferable.");
   assert.equal(cancel.pending, undefined);
 
   const bookings = enFaq.find((i) => i.q === "Bookings");
   assert.ok(bookings, "Bookings FAQ item exists");
-  assert.match(bookings.a, /^An individual ticket is USD 500 per guest/); // audit #12: empty tautology replaced
-  assert.match(bookings.a, /confirmed by the e-mail you receive from SDI\/Givebutter after payment/);
+    assert.equal(bookings.a, "Your booking is confirmed by email from SDI/Givebutter after payment.");
   assert.equal(bookings.pending, undefined);
 
   const receipts = enFaq.find((i) => i.q === "Receipts");
   assert.ok(receipts, "Receipts FAQ item exists");
-  assert.equal(receipts.a, "Your receipt is issued by our fiscal sponsor, SDI, after payment.");
+  assert.equal(receipts.a, "SDI emails your receipt after payment.");
   assert.equal(receipts.pending, undefined);
 });
 

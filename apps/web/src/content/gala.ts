@@ -4,7 +4,7 @@
  * Provenance:
  *  [C] confirmed by the client (latest brief): title, date, venue, individual ticket (guest's own name),
  *      experience elements, "Program subject to change."
- *  [C] MEKI update, 19 November 2026: USD 500 per guest (supersedes USD 750), capacity 350, event hours 3:30–8:30 PM
+ *  [C] MEKI update, 19 November 2026: USD 500 per guest (supersedes USD 750), capacity 350, event hours 3:30–8:30 PM, superseded to 3:30–8:15 PM (final)
  *      America/New_York, and the agenda "The Evening in a Glimpse" (four acts, 3:30–8:15 PM). Speakers: TO BE CONFIRMED —
  *      the agenda shows roles only; no speaker name is published until MEKI confirms it. Zeffy's form price/capacity are
  *      SDI-side and still to be verified (docs/55).
@@ -51,7 +51,7 @@ export type GalaDict = {
   /** Phase 13B: arrival/transport removed at MEKI's request. `photos` labels the venue-photo gallery (photos come from the CMS). */
   venue: { eyebrow: string; title: string; name: string; address: string; mapLabel: string; photos: string };
   /** `contact` is shown only with a contact email published by MEKI (EVENT_CONTACT section or Site settings). */
-  attendance: { eyebrow: string; title: string; ticket: string; price: string; rules: string[]; note: string; contact: string; bookNow?: string; perGuest: string; securePayment: string };
+  attendance: { eyebrow: string; title: string; ticket: string; price: string; rules: string[]; guestNote: string; note: string; contact: string; bookNow?: string; perGuest: string; securePayment: string };
   /** `cta` opens the sponsorship page; `packagesCta` opens the sponsorship packages PDF alongside it. */
   sponsorship: { eyebrow: string; title: string; body: string; packagesTitle: string; seats: string; pending: string; previewLabel: string; cta: string; packagesCta: string; partners: string; newTab: string; pdf: string; docNote: string; contact?: string };
   /** Alt text of the venue logo (venue area only). */
@@ -87,9 +87,9 @@ export const galaEn: GalaDict = {
   hero: {
     eyebrow: "MEKI Gala Night",
     title: "Every Light Counts",
-    line: "A black-tie evening in New York, hosted by Raya Abirached.", // [P] audit #16: host + dress code are confirmed; the approved cause is still to be supplied
+    line: "A black-tie charity dinner in New York, hosted by Raya Abirached with Hamza Namira live.", // audit #16: MEKI confirmed the Gala has no single exclusive cause, so no "Your seat supports…" sentence
     date: "Date: Saturday, December 12, 2026",
-    time: "Time: 3:30 – 8:30 PM (New York time)",
+    time: "Time: 3:30 – 8:15 PM (New York time)",
     venue: "Venue: 583 Park Avenue, New York",
     cta: "Reserve Your Seat",
     ctaNote: "Booking details are being confirmed.",
@@ -124,7 +124,7 @@ export const galaEn: GalaDict = {
   timeline: {
     eyebrow: "The program",
     title: "The evening at a glance", // [C] item 20
-    hours: "Saturday, December 12, 2026 · 3:30 – 8:30 PM, New York time",
+    hours: "Saturday, December 12, 2026 · 3:30 – 8:15 PM, New York time",
     acts: [
       {
         label: "Act I",
@@ -182,7 +182,8 @@ export const galaEn: GalaDict = {
     bookNow: "Reserve Your Seat", // audit #25: one name for every booking button
     perGuest: "{price} per guest",
     securePayment: "Secure payment by our fiscal sponsor, Spring of Dignity International (SDI), on Givebutter.",
-    rules: ["One ticket per guest", "Each ticket carries the guest's own name", "No plus-one"], // [C] item 22
+    rules: ["Cocktail hour", "Plated halal dinner", "Live performance by Hamza Namira", "Live auction", "Black-tie evening at 583 Park Avenue"], // audit #13
+    guestNote: "Tickets are in each guest's name. Coming with someone? Buy one ticket for each guest.",
     note: "Ticket reservations and payments are securely processed through our fiscal sponsor, Spring of Dignity International. By clicking “Reserve Your Seat,” you will be redirected to the dedicated payment platform to complete your reservation",
     contact: "Questions? Email {email}",
   },
@@ -220,9 +221,9 @@ export const galaEn: GalaDict = {
       { q: "Dining and dietary requirements", a: "Dinner is a plated, halal meal. Other dietary requirements: gluten-free, vegan, vegetarian, nut allergy and dairy-free." },
       { q: "Accessibility", a: "The venue is accessible." },
       { q: "Venue", a: "583 Park Avenue, New York." },
-      { q: "Bookings", a: "An individual ticket is USD 500 per guest, in the guest's own name. Your booking is confirmed by the e-mail you receive from SDI/Givebutter after payment." },
-      { q: "Cancellations", a: "No cancellations are allowed." },
-      { q: "Receipts", a: "Your receipt is issued by our fiscal sponsor, SDI, after payment." },
+      { q: "Bookings", a: "Your booking is confirmed by email from SDI/Givebutter after payment." },
+      { q: "Cancellations", a: "Tickets are not refundable. Tickets are non-transferable." },
+      { q: "Receipts", a: "SDI emails your receipt after payment." },
       // SDI-confirmed Gala wording (30 Nov 2026), verbatim. Gala only — never extended to programme or general giving. No policy URL supplied.
       { q: "Zakat", a: "Donations made to gala are Zakat-eligible, subject to the criteria and guidelines outlined in our Zakat Policy." },
     ],
@@ -261,9 +262,9 @@ export const galaAr: GalaDict = {
   hero: {
     eyebrow: "أمسية MEKI الخيرية",
     title: "لكل نور أثر",
-    line: "أمسية بزيّ رسمي (بلاك تاي) في نيويورك، تقدّمها رايا أبي راشد.",
+    line: "عشاء خيري بزيّ رسمي (بلاك تاي) في نيويورك، تقدّمه رايا أبي راشد، مع حفل حيّ للفنان حمزة نمرة.",
     date: "التاريخ: السبت، 12 ديسمبر 2026",
-    time: "الوقت: 3:30 – 8:30 مساءً (بتوقيت نيويورك)",
+    time: "الوقت: 3:30 – 8:15 مساءً (بتوقيت نيويورك)",
     venue: "المكان: 583 بارك أفينيو، نيويورك ",
     cta: "احجز مقعدك",
     ctaNote: "تفاصيل الحجز قيد التأكيد.",
@@ -297,7 +298,7 @@ export const galaAr: GalaDict = {
   timeline: {
     eyebrow: "البرنامج",
     title: "الأمسية في لمحة",
-    hours: "السبت 12 ديسمبر 2026 · ‏3:30 – 8:30 مساءً بتوقيت نيويورك",
+    hours: "السبت 12 ديسمبر 2026 · ‏3:30 – 8:15 مساءً بتوقيت نيويورك",
     acts: [
       {
         label: "الفصل الأول",
@@ -354,7 +355,8 @@ export const galaAr: GalaDict = {
     bookNow: "احجز مقعدك",
     perGuest: "{price} للضيف الواحد",
     securePayment: "الدفع آمن عبر الجهة الراعية مالياً Spring of Dignity International (SDI) على Givebutter.",
-    rules: ["تذكرة واحدة لكل ضيف", "تحمل كل تذكرة اسم الضيف نفسه", "لا يُسمح بمرافق"],
+    rules: ["ساعة الكوكتيل", "عشاء حلال يُقدَّم على المائدة", "حفل حيّ للفنان حمزة نمرة", "مزاد حيّ", "أمسية بزيّ رسمي (بلاك تاي) في 583 بارك أفينيو"],
+    guestNote: "التذاكر مسجّلة باسم كل ضيف. هل ستحضر برفقة أحد؟ يرجى شراء تذكرة لكل ضيف.",
     note: "تتم معالجة حجوزات التذاكر والمدفوعات بأمان من خلال راعينا المالي Spring of Dignity International. عند الضغط على «احجز مقعدك»، سيتم تحويلك إلى منصة الدفع المخصصة لإتمام عملية الحجز.",
     contact: "لديك سؤال؟ راسلنا على {email}",
   },
@@ -387,9 +389,9 @@ export const galaAr: GalaDict = {
       { q: "الطعام والاحتياجات الغذائية", a: "العشاء حلال ومُقدَّم على المائدة. الاحتياجات الغذائية الأخرى: خالٍ من الغلوتين، نباتي صرف، نباتي، حساسية المكسرات، وخالٍ من الألبان." },
       { q: "إمكانية الوصول", a: "المكان مجهز بالكامل لإمكانية الوصول." },
       { q: "المكان", a: "583 بارك أفينيو، نيويورك." },
-      { q: "الحجز", a: "سعر التذكرة الفردية 500 دولار أمريكي للضيف، باسمه. يتأكد حجزك بالبريد الإلكتروني الذي يصلك من SDI/Givebutter بعد الدفع." },
-      { q: "الإلغاء", a: "لا يُسمح بإلغاء الحجوزات." },
-      { q: "الإيصالات", a: "تصدر الجهة الراعية مالياً SDI إيصالك بعد الدفع." },
+      { q: "الحجز", a: "يتم تأكيد حجزك عبر بريد إلكتروني من SDI/Givebutter بعد الدفع." },
+      { q: "الإلغاء", a: "التذاكر غير قابلة للاسترداد. التذاكر غير قابلة للتحويل." },
+      { q: "الإيصالات", a: "ترسل SDI إيصالك بالبريد الإلكتروني بعد الدفع." },
       { q: "الزكاة", a: "التبرعات المقدَّمة للأمسية مؤهلة للزكاة، وفقاً للمعايير والإرشادات الواردة في سياسة الزكاة الخاصة بنا." },
     ],
     donationRefund: { q: "استرداد التبرعات", a: "التبرعات لحملة الأمسية غير قابلة للاسترداد، وفق ما أكدته الجهة الراعية مالياً Spring of Dignity International (SDI)." },

@@ -459,6 +459,7 @@ export function GalaAttendance({ g, price, book }: { g: GalaDict; price?: string
               </li>
             ))}
           </ul>
+          <p className="mb-4 text-sm text-body-grey" data-testid="gala-guest-note">{a.guestNote}</p>
           <p className="text-sm text-body-grey">{a.note}</p>
         </div>
       </div>

@@ -61,9 +61,9 @@ try {
     await page.goto(`${WEB}/${locale}/events/gala-night`, { waitUntil: "networkidle" });
     check(`${locale}: Gala page: no SDI donation link while giving is not authorized`, (await page.locator("a[href*='zeffy.com']").count()) === 0);
     check(`${locale}: Gala page: no approved-project note while not authorized`, (await page.locator("[data-testid=gala-project-note]").count()) === 0);
-    // Nov 19 2026 MEKI update: USD 500, 3:30–8:30 PM New York time, four-act agenda, roles only (no speaker names)
+    // Nov 19 2026 MEKI update: USD 500, 3:30–8:15 PM New York time, four-act agenda, roles only (no speaker names)
     const galaText = await page.locator("main").innerText();
-    check(`${locale}: Gala page shows the 3:30 – 8:30 hours`, galaText.includes("3:30 – 8:30"));
+    check(`${locale}: Gala page shows the 3:30 – 8:15 hours`, galaText.includes("3:30 – 8:15"));
     check(`${locale}: Gala page shows four agenda acts with times (ends 8:15)`, (await page.locator("#program section h3").count()) === 4 && (await page.locator("#program time").count()) === 10 && galaText.includes("8:15"));
     check(`${locale}: Gala page shows USD 500 and never 750`, /500/.test(galaText) && !/\b750\b|٧٥٠/.test(galaText));
     check(`${locale}: no unconfirmed speaker names`, !/Raya|Abirached|Shousha|Ahmed Amin|رايا|شوشة|أحمد أمين/.test(galaText));

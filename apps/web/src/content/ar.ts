@@ -273,7 +273,7 @@ export const ar: Dict = {
     ] as SocialLink[],
     legalPending: "الخصوصية · الشروط · ملفات الارتباط (قريبًا)",
     // rights: "MEKI. جميع الحقوق محفوظة.",
-    rights: "جميع الحقوق محفوظة Qeema Tech",
+    rights: "جميع الحقوق محفوظة © 2026 Qeema tech",
     backToTop: "العودة إلى الأعلى",
   },
   dialog: {
