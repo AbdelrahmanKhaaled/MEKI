@@ -100,7 +100,7 @@ export const galaEn: GalaDict = {
     venue: "Venue: 583 Park Avenue, New York",
     cta: "Reserve Your Seat",
     ctaNote: "Booking details are being confirmed.",
-    ctaNoteOpen: "Booking is open. {price} per guest.", // audit #2 — shown only when a booking destination is really available
+    ctaNoteOpen: "Booking is open. Standard Ticket: USD 500. Junior Ticket: USD 250.", // audit #2 — shown only when a booking destination is really available
   },
   purpose: {
     eyebrow: "Why we gather",
@@ -286,7 +286,7 @@ export const galaAr: GalaDict = {
     venue: "المكان: 583 بارك أفينيو، نيويورك ",
     cta: "احجز مقعدك",
     ctaNote: "تفاصيل الحجز قيد التأكيد.",
-    ctaNoteOpen: "باب الحجز مفتوح. {price} للضيف الواحد.",
+    ctaNoteOpen: "باب الحجز مفتوح. التذكرة العادية: 500 دولار أمريكي. تذكرة جونيور: 250 دولارًا أمريكيًا.",
   },
   purpose: {
     eyebrow: "لماذا نجتمع",
