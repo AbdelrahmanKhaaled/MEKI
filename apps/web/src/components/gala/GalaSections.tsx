@@ -95,7 +95,7 @@ export function GalaHero({ g, image, book, price }: { g: GalaDict; image?: GalaI
             </a>
           )}
           <p className="text-sm text-mint-line/80" data-testid="gala-hero-note">{book?.active ? h.ctaNoteOpen.replace("{price}", price ?? g.attendance.price) : h.ctaNote}</p>
-          <TicketTaxNote text={g.taxNote} tone="dark" />
+          <TicketTaxNote text={g.taxNotes.standard} label={g.taxNotes.standardLabel} tone="dark" />
         </div>
       </div>
       <a href="#purpose" aria-label={g.purpose.eyebrow} className="float-y absolute bottom-8 start-1/2 hidden -translate-x-1/2 rounded-full border border-white/25 p-3 text-glow transition-colors hover:bg-white/10 sm:block rtl:translate-x-1/2">
@@ -416,52 +416,70 @@ export function GalaVenue({ g, mapUrl, photos = [], address, logo }: { g: GalaDi
  */
 export function GalaAttendance({ g, price, book }: { g: GalaDict; price?: string; book?: BookLink }) {
   const a = g.attendance;
+  const juniorUrl = "https://givebutter.com/SDI-Misr-El-Kheir";
   return (
     <section id="attendance" aria-labelledby="attendance-title" className="section-y overflow-hidden bg-limestone">
-      <div className="container-x grid items-center gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <p data-reveal className="eyebrow mb-6">
-            {a.eyebrow}
-          </p>
-          <h2 id="attendance-title" data-reveal className="headline">
-            {a.title}
-          </h2>
+      <div className="container-x">
+        <div className="mb-10 max-w-2xl">
+          <p data-reveal className="eyebrow mb-6">{a.eyebrow}</p>
+          <h2 id="attendance-title" data-reveal className="headline">{a.title}</h2>
         </div>
-        {/* Informational panel — deliberately not a ticket card / purchase UI. */}
-        <div data-reveal className="lg:col-span-6 lg:col-start-7">
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.22em] text-gold-text">{a.ticket}</p>
-          <p className="mb-3 inline-block font-serif text-[clamp(2.75rem,7vw,5rem)] leading-none text-deep-green">{price ?? a.price}</p>
-          <div className="mb-6">
-            {book ? (
-              <BookAnchor book={book} newTab={g.sponsorship.newTab} className="btn btn-gold min-h-14 px-8 text-base inline-flex items-center justify-center" testId="gala-book-now">
-                {a.bookNow ?? g.booking.book.cta}
-              </BookAnchor>
-            ) : (
-              <button
-                type="button"
-                disabled
-                className="btn btn-gold min-h-14 px-8 text-base inline-flex items-center justify-center disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
-                data-testid="gala-book-now"
-              >
-                {a.bookNow ?? g.booking.book.cta}
-              </button>
-            )}
-            <TicketTaxNote text={g.taxNote} className="mt-4 max-w-md" />
-            {book?.external && <p className="mt-3 max-w-md text-sm text-body-grey" data-testid="gala-secure-payment">{a.securePayment}</p>}
-          </div>
-          <ul className="mb-6 space-y-3 border-t border-stone-line pt-6 text-lg text-ink">
-            {a.rules.map((r) => (
-              <li key={r} className="flex items-center gap-3">
-                <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full bg-meki-green/10 text-meki-green">
-                  <Check className="size-4" />
-                </span>
-                {r}
-              </li>
-            ))}
-          </ul>
-          <p className="mb-4 text-sm text-body-grey" data-testid="gala-guest-note">{a.guestNote}</p>
-          <p className="text-sm text-body-grey">{a.note}</p>
+        <div className="grid items-stretch gap-6 lg:grid-cols-2" data-testid="gala-ticket-tiers">
+          {/* The existing Standard Ticket keeps its original booking destination and benefits. */}
+          <article data-reveal className="flex min-w-0 flex-col rounded-[1.75rem] border border-stone-line bg-paper p-6 shadow-[var(--shadow-card)] sm:p-8" data-testid="gala-standard-ticket">
+            <h3 className="mb-2 font-serif text-2xl text-ink">{a.standardName}</h3>
+            <p className="mb-2 font-serif text-[clamp(2.75rem,6vw,4rem)] leading-none text-deep-green">{price ?? a.price}</p>
+            <p className="mb-6 text-sm text-body-grey">{a.junior.standardTagline}</p>
+            <div className="mb-5">
+              {book ? (
+                <BookAnchor book={book} newTab={g.sponsorship.newTab} className="btn btn-gold inline-flex min-h-14 items-center justify-center px-8 text-base" testId="gala-book-now">
+                  {a.bookNow ?? g.booking.book.cta}
+                </BookAnchor>
+              ) : (
+                <button type="button" disabled className="btn btn-gold inline-flex min-h-14 items-center justify-center px-8 text-base disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0" data-testid="gala-book-now">
+                  {a.bookNow ?? g.booking.book.cta}
+                </button>
+              )}
+              <TicketTaxNote text={g.taxNotes.standard} className="mt-4" />
+              {book?.external && <p className="mt-3 text-sm text-body-grey" data-testid="gala-secure-payment">{a.securePayment}</p>}
+            </div>
+            <ul className="mb-6 space-y-3 border-t border-stone-line pt-6 text-base text-ink">
+              {a.rules.map((rule) => (
+                <li key={rule} className="flex items-start gap-3">
+                  <span aria-hidden="true" className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-meki-green/10 text-meki-green"><Check className="size-4" /></span>
+                  <span>{rule}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-auto text-sm text-body-grey" data-testid="gala-guest-note">{a.guestNote}</p>
+          </article>
+
+          {/* Junior Ticket: shared official checkout URL; it does not preselect a tier. */}
+          <article data-reveal className="flex min-w-0 flex-col rounded-[1.75rem] border border-stone-line bg-paper p-6 shadow-[var(--shadow-card)] sm:p-8" data-testid="gala-junior-ticket">
+            <h3 className="mb-2 font-serif text-2xl text-ink">{a.junior.name}</h3>
+            <p className="mb-2 font-serif text-[clamp(2.75rem,6vw,4rem)] leading-none text-deep-green">{a.junior.price}</p>
+            <p className="mb-6 text-sm text-body-grey">{a.junior.tagline}</p>
+            <div className="mb-5">
+              <a href={juniorUrl} target="_blank" rel="noopener noreferrer external" referrerPolicy="no-referrer" className="btn btn-gold btn-glow inline-flex min-h-14 items-center justify-center px-8 text-base" data-testid="gala-junior-book-now">
+                {a.junior.bookNow}
+                <ArrowUpRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+                <span className="sr-only">{g.sponsorship.newTab}</span>
+              </a>
+              <TicketTaxNote text={a.junior.taxNote} className="mt-4" />
+              <p className="mt-3 text-sm text-body-grey">{a.securePayment}</p>
+            </div>
+            <ul className="mb-6 space-y-3 border-t border-stone-line pt-6 text-base text-ink">
+              {a.junior.benefits.map((benefit) => (
+                <li key={benefit} className="flex items-start gap-3">
+                  <span aria-hidden="true" className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-meki-green/10 text-meki-green"><Check className="size-4" /></span>
+                  <span>{benefit}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-auto text-sm text-body-grey">{a.guestNote}</p>
+          </article>
         </div>
+        <p className="mt-7 max-w-3xl text-sm text-body-grey">{a.note}</p>
       </div>
     </section>
   );
@@ -704,7 +722,7 @@ export function GalaBooking({ g, book, bookStatus, give, disclosure }: { g: Gala
           {b.title}
         </h2>
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr] md:gap-16">
-          <BookingPanel {...b.book} {...(book ? { href: book.href, external: book.external, newTab: g.sponsorship.newTab, status: bookStatus ?? b.book.status, glow: book.active } : {})} taxNote={g.taxNote} gold />
+          <BookingPanel {...b.book} {...(book ? { href: book.href, external: book.external, newTab: g.sponsorship.newTab, status: bookStatus ?? b.book.status, glow: book.active } : {})} taxNote={`${g.taxNotes.standardLabel}: ${g.taxNotes.standard}`} gold />
           {/* Phase 14: `internal` = MEKI's Gala donation page (reference first); otherwise SDI's form directly (Phase 12B) */}
           <BookingPanel {...b.give} {...(give ? { status: give.status, note: give.note, glow: !!give.active } : {})} {...(give?.href ? (give.internal ? { href: give.href } : { href: give.href, external: true, newTab: b.give.newTab }) : {})} />
         </div>

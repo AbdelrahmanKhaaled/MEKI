@@ -47,11 +47,15 @@ export type GalaDict = {
   guests: { eyebrow: string };
   /** Supporting disclosure under every ticket-booking button. */
   taxNote: string;
+  /** Generic (tier-agnostic) booking disclosure: labels each tier so the $500 deductible amount is never applied to the Junior Ticket. */
+  taxNotes: { standardLabel: string; standard: string; juniorLabel: string; junior: string };
   timeline: { eyebrow: string; title: string; hours: string; acts: TimelineAct[]; note: string };
   /** Phase 13B: arrival/transport removed at MEKI's request. `photos` labels the venue-photo gallery (photos come from the CMS). */
   venue: { eyebrow: string; title: string; name: string; address: string; mapLabel: string; photos: string };
   /** `contact` is shown only with a contact email published by MEKI (EVENT_CONTACT section or Site settings). */
-  attendance: { eyebrow: string; title: string; ticket: string; price: string; rules: string[]; guestNote: string; note: string; contact: string; bookNow?: string; perGuest: string; securePayment: string };
+  attendance: { eyebrow: string; title: string; ticket: string; price: string; rules: string[]; guestNote: string; note: string; contact: string; bookNow?: string; perGuest: string; securePayment: string;
+    /** Tier labels + the approved $250 Junior Ticket (MEKI, Dec 2026). */
+    standardName: string; junior: { name: string; price: string; tagline: string; standardTagline: string; benefits: string[]; bookNow: string; taxNote: string } };
   /** `cta` opens the sponsorship page; `packagesCta` opens the sponsorship packages PDF alongside it. */
   sponsorship: { eyebrow: string; title: string; body: string; packagesTitle: string; seats: string; pending: string; previewLabel: string; cta: string; packagesCta: string; partners: string; newTab: string; pdf: string; docNote: string; contact?: string };
   /** Alt text of the venue logo (venue area only). */
@@ -76,6 +80,9 @@ export type GalaDict = {
 export const TICKET_TAX_NOTE = "USD 250 is tax deductible to the extent permitted by law.";
 /** Arabic wording supplied by MEKI (Dec 2026) for the Arabic pages. */
 export const TICKET_TAX_NOTE_AR = "250 دولارًا أمريكيًا قابلة للخصم الضريبي بالقدر الذي يسمح به القانون.";
+/** MEKI-approved (Dec 2026): the $250 Junior Ticket is deductible, but NO deductible amount is approved — never state one. */
+export const JUNIOR_TAX_NOTE = "This ticket is tax deductible to the extent permitted by law.";
+export const JUNIOR_TAX_NOTE_AR = "هذه التذكرة قابلة للخصم الضريبي بالقدر الذي يسمح به القانون.";
 export const getTaxNote = (locale: string) => (locale === "ar" ? TICKET_TAX_NOTE_AR : TICKET_TAX_NOTE);
 
 export const galaEn: GalaDict = {
@@ -121,6 +128,7 @@ export const galaEn: GalaDict = {
   host: { eyebrow: "Your host", name: "Raya Abirached", line: "Your host for the evening." }, // [C] item 17
   guests: { eyebrow: "Featured guests" },
   taxNote: TICKET_TAX_NOTE,
+  taxNotes: { standardLabel: "Standard Ticket (USD 500)", standard: TICKET_TAX_NOTE, juniorLabel: "Junior Ticket (USD 250)", junior: JUNIOR_TAX_NOTE },
   timeline: {
     eyebrow: "The program",
     title: "The evening at a glance", // [C] item 20
@@ -178,7 +186,17 @@ export const galaEn: GalaDict = {
     eyebrow: "Attendance",
     title: "Join us for the evening.",
     ticket: "Individual ticket",
+    standardName: "Standard Ticket",
     price: "USD 500",
+    junior: {
+      name: "Junior Ticket",
+      price: "USD 250",
+      tagline: "Standing reception with a buffet selection.",
+      standardTagline: "Plated halal dinner.",
+      benefits: ["Access to the gala's upper-level wings", "Standing reception", "Selection of buffet food", "Access to the evening's entertainment", "Access to fundraising activities"],
+      bookNow: "Reserve Junior Ticket",
+      taxNote: JUNIOR_TAX_NOTE,
+    },
     bookNow: "Reserve Your Seat", // audit #25: one name for every booking button
     perGuest: "{price} per guest",
     securePayment: "Secure payment by our fiscal sponsor, Spring of Dignity International (SDI), on Givebutter.",
@@ -218,12 +236,12 @@ export const galaEn: GalaDict = {
     pendingLabel: "To be confirmed",
     items: [
       { q: "Dress code", a: "Black tie." },
-      { q: "Dining and dietary requirements", a: "Dinner is a plated, halal meal. Other dietary requirements: gluten-free, vegan, vegetarian, nut allergy and dairy-free." },
+      { q: "Dining and dietary requirements", a: "The Standard Ticket includes a plated halal dinner; the Junior Ticket includes a standing reception with a buffet selection. Other dietary requirements: gluten-free, vegan, vegetarian, nut allergy and dairy-free." },
       { q: "Accessibility", a: "The venue is accessible." },
       { q: "Venue", a: "583 Park Avenue, New York." },
-      { q: "Bookings", a: "Your booking is confirmed by email from SDI/Givebutter after payment." },
+      { q: "Bookings", a: "Your booking is confirmed by email from SDI/Givebutter after payment. Tickets are automatically sent to the buyer's email address through SDI and Givebutter." },
       { q: "Cancellations", a: "Tickets are not refundable. Tickets are non-transferable." },
-      { q: "Receipts", a: "SDI emails your receipt after payment." },
+      { q: "Receipts", a: "SDI emails your receipt after payment. Spring of Dignity International is a registered 501(c)(3) nonprofit organization (EIN: 42-2797838). For the Standard Ticket (USD 500), USD 250 is tax deductible to the extent permitted by law. The Junior Ticket (USD 250) is also tax deductible to the extent permitted by law." },
       // SDI-confirmed Gala wording (30 Nov 2026), verbatim. Gala only — never extended to programme or general giving. No policy URL supplied.
       { q: "Zakat", a: "Donations made to gala are Zakat-eligible, subject to the criteria and guidelines outlined in our Zakat Policy." },
     ],
@@ -235,7 +253,7 @@ export const galaEn: GalaDict = {
     title: "Book your place at the gala",
     book: {
       title: "Book your place",
-      text: "Saturday, December 12, 2026, 3:30 PM. 583 Park Avenue, New York. USD 500 per guest, black tie, with a plated halal dinner and host Raya Abirached. Reserve an individual ticket in your own name.",
+      text: "Saturday, December 12, 2026, 3:30 PM. 583 Park Avenue, New York. Standard Ticket: USD 500 per guest, black tie, with a plated halal dinner and host Raya Abirached. Reserve an individual ticket in your own name.",
       cta: "Reserve Your Seat",
       status: "Booking is open.",
     },
@@ -295,6 +313,7 @@ export const galaAr: GalaDict = {
   host: { eyebrow: "مقدّمة الأمسية", name: "رايا أبي راشد", line: "مقدّمة أمسيتكم." },
   guests: { eyebrow: "ضيوف الأمسية" },
   taxNote: TICKET_TAX_NOTE_AR,
+  taxNotes: { standardLabel: "التذكرة العادية (500 دولار أمريكي)", standard: TICKET_TAX_NOTE_AR, juniorLabel: "تذكرة جونيور (250 دولارًا أمريكيًا)", junior: JUNIOR_TAX_NOTE_AR },
   timeline: {
     eyebrow: "البرنامج",
     title: "الأمسية في لمحة",
@@ -351,7 +370,17 @@ export const galaAr: GalaDict = {
     eyebrow: "الحضور",
     title: "انضموا إلينا في الأمسية.",
     ticket: "تذكرة فردية",
+    standardName: "التذكرة العادية",
     price: "500 دولار أمريكي",
+    junior: {
+      name: "تذكرة جونيور",
+      price: "250 دولارًا أمريكيًا",
+      tagline: "حفل استقبال وقوفًا مع تشكيلة من البوفيه.",
+      standardTagline: "عشاء حلال يُقدَّم على المائدة.",
+      benefits: ["دخول إلى الأجنحة العلوية للأمسية", "حفل استقبال وقوفًا", "تشكيلة مختارة من أطعمة البوفيه", "الاستمتاع بفقرات الأمسية الترفيهية", "المشاركة في أنشطة جمع التبرعات"],
+      bookNow: "احجز تذكرة جونيور",
+      taxNote: JUNIOR_TAX_NOTE_AR,
+    },
     bookNow: "احجز مقعدك",
     perGuest: "{price} للضيف الواحد",
     securePayment: "الدفع آمن عبر الجهة الراعية مالياً Spring of Dignity International (SDI) على Givebutter.",
@@ -386,12 +415,12 @@ export const galaAr: GalaDict = {
     pendingLabel: "قيد التأكيد",
     items: [
       { q: "الزي", a: "زي رسمي (بلاك تاي)." },
-      { q: "الطعام والاحتياجات الغذائية", a: "العشاء حلال ومُقدَّم على المائدة. الاحتياجات الغذائية الأخرى: خالٍ من الغلوتين، نباتي صرف، نباتي، حساسية المكسرات، وخالٍ من الألبان." },
+      { q: "الطعام والاحتياجات الغذائية", a: "تشمل التذكرة العادية عشاءً حلالًا يُقدَّم على المائدة، بينما تشمل تذكرة جونيور استقبالًا وقوفًا مع تشكيلة من البوفيه. الاحتياجات الغذائية الأخرى: خالٍ من الغلوتين، نباتي صرف، نباتي، حساسية المكسرات، وخالٍ من الألبان." },
       { q: "إمكانية الوصول", a: "المكان مجهز بالكامل لإمكانية الوصول." },
       { q: "المكان", a: "583 بارك أفينيو، نيويورك." },
-      { q: "الحجز", a: "يتم تأكيد حجزك عبر بريد إلكتروني من SDI/Givebutter بعد الدفع." },
+      { q: "الحجز", a: "يتم تأكيد حجزك عبر بريد إلكتروني من SDI/Givebutter بعد الدفع. تُرسَل التذاكر تلقائيًا إلى البريد الإلكتروني للمشتري عبر SDI وGivebutter." },
       { q: "الإلغاء", a: "التذاكر غير قابلة للاسترداد. التذاكر غير قابلة للتحويل." },
-      { q: "الإيصالات", a: "ترسل SDI إيصالك بالبريد الإلكتروني بعد الدفع." },
+      { q: "الإيصالات", a: "ترسل SDI إيصالك بالبريد الإلكتروني بعد الدفع. منظمة Spring of Dignity International منظمة غير ربحية مسجّلة بموجب القسم 501(c)(3) (الرقم الضريبي EIN: 42-2797838). بالنسبة إلى التذكرة العادية (500 دولار أمريكي)، فإن 250 دولارًا أمريكيًا قابلة للخصم الضريبي بالقدر الذي يسمح به القانون. وتذكرة جونيور (250 دولارًا أمريكيًا) قابلة للخصم الضريبي أيضًا بالقدر الذي يسمح به القانون." },
       { q: "الزكاة", a: "التبرعات المقدَّمة للأمسية مؤهلة للزكاة، وفقاً للمعايير والإرشادات الواردة في سياسة الزكاة الخاصة بنا." },
     ],
     donationRefund: { q: "استرداد التبرعات", a: "التبرعات لحملة الأمسية غير قابلة للاسترداد، وفق ما أكدته الجهة الراعية مالياً Spring of Dignity International (SDI)." },
@@ -400,7 +429,7 @@ export const galaAr: GalaDict = {
   booking: {
     eyebrow: "الحجز والعطاء",
     title: "احجز مكانك في الأمسية",
-    book: { title: "احجز مقعدك", text: "السبت 12 ديسمبر 2026، 3:30 مساءً. 583 بارك أفينيو، نيويورك. 500 دولار أمريكي للضيف، بزيّ رسمي (بلاك تاي)، مع عشاء حلال مُقدَّم على المائدة وتقديم رايا أبي راشد. احجز تذكرة فردية باسمك.", cta: "احجز مقعدك", status: "باب الحجز مفتوح." },
+    book: { title: "احجز مقعدك", text: "السبت 12 ديسمبر 2026، 3:30 مساءً. 583 بارك أفينيو، نيويورك. التذكرة العادية: 500 دولار أمريكي للضيف، بزيّ رسمي (بلاك تاي)، مع عشاء حلال مُقدَّم على المائدة وتقديم رايا أبي راشد. احجز تذكرة فردية باسمك.", cta: "احجز مقعدك", status: "باب الحجز مفتوح." },
     give: {
       title: "تبرّع دون حضور",
       text: "ادعم حملة الأمسية حتى لو تعذّر حضورك.",
