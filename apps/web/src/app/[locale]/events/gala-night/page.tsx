@@ -103,6 +103,12 @@ export default async function GalaNightPage({ params }: { params: Promise<{ loca
   const officialTicketUrl = ticketHandoffUrl();
   const book: BookLink = !bookingOpen && officialTicketUrl ? { href: officialTicketUrl, external: true, active: true } : { href: `/${locale}/events/gala-night/book`, external: false, active: bookingOpen };
   const priceText = apiPrice ?? base.attendance.price;
+  // Compact two-tier summary for the mobile bar, built from the same ticket prices as the Attendance cards (numeric amount only).
+  const compact = (p: string) => base.attendance.sticky.priceFmt.replace("{n}", p.match(/\d[\d,.]*/)?.[0] ?? p);
+  const stickyTickets = [
+    { label: base.attendance.sticky.standard, price: compact(priceText) },
+    { label: base.attendance.sticky.junior, price: compact(base.attendance.junior.price) },
+  ];
   // MEKI decision (30 Nov 2026): Gala "Donate" goes DIRECTLY to SDI's Zeffy Gala donation form (no MEKI intermediary page).
   const galaDonationUrl = donationHandoffUrl();
   const give = { active: !!galaGiving?.available || !!galaDonationUrl, href: galaDonationUrl ?? intentHref, internal: !galaDonationUrl, status: galaGiving?.available || galaDonationUrl ? base.booking.give.openStatus : fr?.giving.campaignClosed ? base.booking.give.closedStatus : base.booking.give.status, note: projectNote };
@@ -159,7 +165,7 @@ export default async function GalaNightPage({ params }: { params: Promise<{ loca
           </p>
         </main>
         <Footer t={t} />
-        {book.active && <GalaStickyCta label={g.attendance.bookNow ?? g.booking.book.cta} priceLine={g.attendance.perGuest.replace("{price}", priceText)} href={book.href} external={book.external} newTab={g.sponsorship.newTab} />}
+        {book.active && <GalaStickyCta label={g.attendance.sticky.cta} tickets={stickyTickets} />}
         {book.active && <div aria-hidden="true" className="h-20 bg-deep-green-3 md:hidden" />}
       </MotionRoot>
     </DonateProvider>

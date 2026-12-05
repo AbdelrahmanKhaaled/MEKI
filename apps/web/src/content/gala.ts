@@ -55,7 +55,7 @@ export type GalaDict = {
   /** `contact` is shown only with a contact email published by MEKI (EVENT_CONTACT section or Site settings). */
   attendance: { eyebrow: string; title: string; ticket: string; price: string; rules: string[]; guestNote: string; note: string; contact: string; bookNow?: string; perGuest: string; securePayment: string;
     /** Tier labels + the approved $250 Junior Ticket (MEKI, Dec 2026). */
-    standardName: string; junior: { name: string; price: string; tagline: string; standardTagline: string; benefits: string[]; bookNow: string; taxNote: string } };
+    standardName: string; sticky: { standard: string; junior: string; priceFmt: string; cta: string }; junior: { name: string; price: string; tagline: string; standardTagline: string; benefits: string[]; bookNow: string; taxNote: string } };
   /** `cta` opens the sponsorship page; `packagesCta` opens the sponsorship packages PDF alongside it. */
   sponsorship: { eyebrow: string; title: string; body: string; packagesTitle: string; seats: string; pending: string; previewLabel: string; cta: string; packagesCta: string; partners: string; newTab: string; pdf: string; docNote: string; contact?: string };
   /** Alt text of the venue logo (venue area only). */
@@ -186,7 +186,7 @@ export const galaEn: GalaDict = {
     eyebrow: "Attendance",
     title: "Join us for the evening.",
     ticket: "Individual ticket",
-    standardName: "Standard Ticket",
+    standardName: "Standard Ticket", sticky: { standard: "Standard", junior: "Junior", priceFmt: "${n}", cta: "View Ticket Options" },
     price: "USD 500",
     junior: {
       name: "Junior Ticket",
@@ -253,7 +253,7 @@ export const galaEn: GalaDict = {
     title: "Book your place at the gala",
     book: {
       title: "Book your place",
-      text: "Saturday, December 12, 2026, 3:30 PM. 583 Park Avenue, New York. Standard Ticket: USD 500 per guest, black tie, with a plated halal dinner and host Raya Abirached. Reserve an individual ticket in your own name.",
+      text: "Saturday, December 12, 2026, 3:30 PM. 583 Park Avenue, New York. Standard Ticket: USD 500 per guest, black tie, with a plated halal dinner. Junior Ticket: USD 250, with a standing reception. Host: Raya Abirached. Reserve an individual ticket in your own name.",
       cta: "Reserve Your Seat",
       status: "Booking is open.",
     },
@@ -370,7 +370,7 @@ export const galaAr: GalaDict = {
     eyebrow: "الحضور",
     title: "انضموا إلينا في الأمسية.",
     ticket: "تذكرة فردية",
-    standardName: "التذكرة العادية",
+    standardName: "التذكرة العادية", sticky: { standard: "العادية", junior: "جونيور", priceFmt: "{n}$", cta: "عرض خيارات التذاكر" },
     price: "500 دولار أمريكي",
     junior: {
       name: "تذكرة جونيور",
@@ -429,7 +429,7 @@ export const galaAr: GalaDict = {
   booking: {
     eyebrow: "الحجز والعطاء",
     title: "احجز مكانك في الأمسية",
-    book: { title: "احجز مقعدك", text: "السبت 12 ديسمبر 2026، 3:30 مساءً. 583 بارك أفينيو، نيويورك. التذكرة العادية: 500 دولار أمريكي للضيف، بزيّ رسمي (بلاك تاي)، مع عشاء حلال مُقدَّم على المائدة وتقديم رايا أبي راشد. احجز تذكرة فردية باسمك.", cta: "احجز مقعدك", status: "باب الحجز مفتوح." },
+    book: { title: "احجز مقعدك", text: "السبت 12 ديسمبر 2026، 3:30 مساءً. 583 بارك أفينيو، نيويورك. التذكرة العادية: 500 دولار أمريكي للضيف، بزيّ رسمي (بلاك تاي)، مع عشاء حلال مُقدَّم على المائدة. تذكرة جونيور: 250 دولارًا أمريكيًا، مع استقبال وقوف. التقديم: رايا أبي راشد. احجز تذكرة فردية باسمك.", cta: "احجز مقعدك", status: "باب الحجز مفتوح." },
     give: {
       title: "تبرّع دون حضور",
       text: "ادعم حملة الأمسية حتى لو تعذّر حضورك.",

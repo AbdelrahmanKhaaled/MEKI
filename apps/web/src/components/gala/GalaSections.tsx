@@ -418,7 +418,7 @@ export function GalaAttendance({ g, price, book }: { g: GalaDict; price?: string
   const a = g.attendance;
   const juniorUrl = "https://givebutter.com/SDI-Misr-El-Kheir";
   return (
-    <section id="attendance" aria-labelledby="attendance-title" className="section-y overflow-hidden bg-limestone">
+    <section id="attendance" aria-labelledby="attendance-title" className="section-y scroll-mt-20 overflow-hidden bg-limestone">
       <div className="container-x">
         <div className="mb-10 max-w-2xl">
           <p data-reveal className="eyebrow mb-6">{a.eyebrow}</p>

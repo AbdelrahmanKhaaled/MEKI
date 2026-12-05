@@ -45,7 +45,7 @@ try {
     check(`${tag} sponsor packages list shows six cards`, (await page.locator("[data-testid=gala-sponsor-packages-list] li").count()) === 6);
     check(`${tag} header Reserve on a Gala page links to the ticket form`, (await page.locator("[data-testid=header-reserve], [data-testid=header-reserve-mobile]").first().getAttribute("href")) === TICKET);
     check(`${tag} header Gala Give links DIRECTLY to the Zeffy Gala form`, (await page.locator("[data-testid=header-gala-give], [data-testid=header-gala-give-mobile]").first().getAttribute("href")) === DONATION);
-    check(`${tag} Book Now / sticky / booking Reserve all use the ticket form`, (await page.locator(`a[href="${TICKET}"]`).count()) >= 3);
+    check(`${tag} Book Now / booking Reserve / Junior card use the ticket form`, (await page.locator(`a[href="${TICKET}"]`).count()) >= 3);
     check(`${tag} Gala 'Donate without attending' links DIRECTLY to Zeffy and glows`, await page.locator(`#booking a[href="${DONATION}"].btn-glow`).isVisible());
     check(`${tag} Sponsor now links to the Givebutter sponsors page and glows`, (await page.locator("[data-testid=gala-sponsor-now]").getAttribute("href")) === SPONSOR && (await page.locator("[data-testid=gala-sponsor-now]").evaluate((el) => el.classList.contains("btn-glow"))));
     check(`${tag} no Zeffy sponsorship link and no MEKI donation intermediary on the Gala page`, (await page.locator('a[href*="zeffy.com"]:not([href="' + DONATION + '"]), a[href$="/events/gala-night/donate"]').count()) === 0);
@@ -59,6 +59,14 @@ try {
     const sticky = page.locator("[data-testid=gala-sticky-cta]");
     if (width < 768) {
       check(`${tag} sticky bar visible at top`, (await sticky.getAttribute("data-hidden")) === "false" && (await sticky.isVisible()));
+      const stickyText = await sticky.innerText();
+      check(`${tag} sticky bar shows both tiers (Standard 500 / Junior 250) and the generic CTA`, /500/.test(stickyText) && /250/.test(stickyText) && (locale === "en" ? /View Ticket Options/.test(stickyText) : /عرض خيارات التذاكر/.test(stickyText)));
+      check(`${tag} sticky CTA scrolls internally to #attendance (no external link)`, (await sticky.locator("a").getAttribute("href")) === "#attendance");
+      await sticky.locator("a").evaluate((el) => el.click()); // programmatic: a real mouse press would end :focus-visible for the keyboard check below
+      await page.waitForTimeout(1500);
+      check(`${tag} sticky CTA reveals both ticket cards`, (await page.locator("[data-testid=gala-junior-ticket]").isVisible()) && (await page.locator("[data-testid=gala-book-now]").isVisible()));
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(500);
       await page.locator("#booking").scrollIntoViewIfNeeded();
       await page.waitForTimeout(500);
       check(`${tag} sticky bar hides while the booking section is visible`, (await sticky.getAttribute("data-hidden")) === "true");
