@@ -111,14 +111,14 @@ export function Header({ t, locale, current = "home" }: { t: Dict; locale: Local
               <span>{t.nav.language}</span>
             </a>
             {galaGive && (
-              <a href={galaGive} {...ext} className="btn btn-green btn-glow hidden min-h-11 sm:inline-flex" data-testid="header-gala-give">
+              <a href={galaGive} {...ext} className="btn btn-green btn-glow hidden min-h-11 sm:inline-flex" data-testid="header-gala-give" data-ga-event="gala_donation_click" data-ga-location="header">
                 <Heart className="size-4" strokeWidth={1.8} aria-hidden="true" />
                 {t.nav.donate}
                 <span className="sr-only">{` ${getGala(locale).sponsorship.newTab}`}</span>
               </a>
             )}
             {reserve ? (
-              <a href={reserve.href} {...(reserve.external ? ext : {})} className="btn btn-gold btn-glow hidden min-h-11 sm:inline-flex" data-testid="header-reserve">
+              <a href={reserve.href} {...(reserve.external ? ext : {})} className="btn btn-gold btn-glow hidden min-h-11 sm:inline-flex" data-testid="header-reserve" data-ga-event="gala_ticket_click" data-ga-ticket="unspecified" data-ga-location="header">
                 {reserve.label}
               </a>
             ) : (
@@ -164,13 +164,13 @@ export function Header({ t, locale, current = "home" }: { t: Dict; locale: Local
               </li>
             </ul>
             {galaGive && (
-              <a href={galaGive} {...ext} className="btn btn-green btn-glow mt-6 w-full" data-testid="header-gala-give-mobile">
+              <a href={galaGive} {...ext} className="btn btn-green btn-glow mt-6 w-full" data-testid="header-gala-give-mobile" data-ga-event="gala_donation_click" data-ga-location="header">
                 <Heart className="size-4" aria-hidden="true" /> {t.nav.donate}
                 <span className="sr-only">{` ${getGala(locale).sponsorship.newTab}`}</span>
               </a>
             )}
             {reserve ? (
-              <a href={reserve.href} {...(reserve.external ? ext : {})} className="btn btn-gold btn-glow mt-6 w-full" data-testid="header-reserve-mobile">
+              <a href={reserve.href} {...(reserve.external ? ext : {})} className="btn btn-gold btn-glow mt-6 w-full" data-testid="header-reserve-mobile" data-ga-event="gala_ticket_click" data-ga-ticket="unspecified" data-ga-location="header">
                 {reserve.label}
               </a>
             ) : (

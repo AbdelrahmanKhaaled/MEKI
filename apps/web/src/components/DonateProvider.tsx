@@ -157,7 +157,7 @@ export function DonateProvider({ t, locale, liveCampaigns = [], children }: { t:
               {(() => {
                 const url = (sel?.programmeSlug && programmeDonationUrl(sel.programmeSlug)) || globalDonateUrl();
                 return url ? (
-                  <a href={url} target="_blank" rel="noopener noreferrer external" referrerPolicy="no-referrer" onClick={close} className="btn btn-gold btn-glow mt-7 min-h-14 w-full text-base" data-testid="donate-dialog-donate">
+                  <a href={url} target="_blank" rel="noopener noreferrer external" referrerPolicy="no-referrer" onClick={close} className="btn btn-gold btn-glow mt-7 min-h-14 w-full text-base" data-testid="donate-dialog-donate" {...(sel?.programmeSlug && programmeDonationUrl(sel.programmeSlug) ? { "data-ga-event": "programme_donation_click", "data-ga-programme": sel.programmeSlug } : { "data-ga-event": "donate_click" })} data-ga-location="dialog">
                     <Heart className="size-4" aria-hidden="true" /> {t.dialog.donate}
                     <span className="sr-only">{` ${t.dialog.newTab}`}</span>
                   </a>

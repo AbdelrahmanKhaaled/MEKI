@@ -46,7 +46,7 @@ export function GalaStickyCta({ label, tickets, scrollTo = "attendance", targetI
             </li>
           ))}
         </ul>
-        <a href={`#${scrollTo}`} className="btn btn-gold btn-glow min-h-12 shrink-0 px-4 text-sm min-[360px]:px-5 min-[360px]:text-base" tabIndex={hidden ? -1 : undefined}>
+        <a href={`#${scrollTo}`} data-ga-event="view_ticket_options" data-ga-location="sticky" className="btn btn-gold btn-glow min-h-12 shrink-0 px-4 text-sm min-[360px]:px-5 min-[360px]:text-base" tabIndex={hidden ? -1 : undefined}>
           {label}
           <ChevronDown className="size-4" aria-hidden="true" />
         </a>

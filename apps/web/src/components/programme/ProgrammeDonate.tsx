@@ -43,6 +43,8 @@ export function ProgrammeDonate({ p, slug, name }: { p: PagesDict["programDetail
         referrerPolicy="no-referrer"
         className="btn btn-gold btn-glow min-h-14 w-full text-base"
         data-testid="programme-donate-now"
+        data-ga-event="programme_donation_click"
+        data-ga-programme={slug}
       >
         <Heart className="size-4" aria-hidden="true" />
         {p.donate.cta}

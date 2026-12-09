@@ -37,7 +37,8 @@ export type GalaCms = {
   sponsorship: { href: string; label?: string; document: boolean; sponsorHref?: string; packagesHref?: string } | null;
   /** Venue logo (EVENT_VENUE section image), shown only in the venue area. */
   venueLogo: GalaImage | null;
-  partners: { name: string; href?: string; image: GalaImage }[];
+  /** `frame`: set only for an approved repository sponsor logo on a padded canvas (content/sponsors.ts); CMS partners never set it. */
+  partners: { name: string; href?: string; image: GalaImage; frame?: number }[];
   contactEmail: string | null;
   timeline: GalaTimelineCms | null;
 };

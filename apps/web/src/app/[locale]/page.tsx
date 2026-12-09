@@ -15,6 +15,7 @@ import { Campaigns } from "@/components/sections/Campaigns";
 import { WhySupport, DonationProcess } from "@/components/sections/WhyProcess";
 import { Gallery } from "@/components/sections/Gallery";
 import { Faq } from "@/components/sections/Faq";
+import { Sponsors } from "@/components/sections/Sponsors";
 import { FinalCta, Footer } from "@/components/sections/FinalFooter";
 
 /** Published CMS content is cached and revalidated in the background (ISR); see CONTENT_REVALIDATE_SECONDS. */
@@ -56,6 +57,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           {show("PROCESS") && <DonationProcess t={t} />}
           {show("GALLERY") && <Gallery t={t} />}
           {show("FAQ") && <Faq t={t} />}
+          {/* Approved sponsors (content/sponsors.ts): Al Salem Holding, MEKI 9 Dec 2026. */}
+          <Sponsors locale={locale} />
           {show("FINAL_CTA") && <FinalCta t={t} />}
         </main>
         <Footer t={t} />

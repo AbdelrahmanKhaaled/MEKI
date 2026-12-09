@@ -215,7 +215,7 @@ export const galaEn: GalaDict = {
     previewLabel: "Development preview · proposed, not validated · not public",
     cta: "Sponsor now", // [C] item 23 — official Givebutter sponsorship page
     packagesCta: "Sponsorship packages", // opens the official Sponsorship Packages PDF alongside Sponsor now
-    partners: "Partners",
+    partners: "Sponsors", // heading of the sponsor logo list (MEKI, Dec 2026)
     newTab: "(opens in a new tab)",
     pdf: "Sponsorship packages, PDF, opens in a new tab",
     // Wording from the PDF itself (p. 10): informational only — no checkout, no acceptance implied.
@@ -399,7 +399,7 @@ export const galaAr: GalaDict = {
     previewLabel: "معاينة للتطوير · مقترح وغير معتمد · غير منشور",
     cta: "كن راعيًا الآن",
     packagesCta: "باقات الرعاية",
-    partners: "الشركاء",
+    partners: "الرعاة",
     newTab: "(يفتح في علامة تبويب جديدة)",
     pdf: "باقات الرعاية، ملف PDF، يفتح في علامة تبويب جديدة",
     docNote: "باقات الرعاية (PDF). جميع المبالغ مساهمات مقترحة، والمزايا رهن الاتفاق النهائي والتوافر.",

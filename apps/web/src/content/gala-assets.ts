@@ -1,6 +1,7 @@
 import type { GalaCms } from "@/lib/gala-cms";
 import type { Locale } from "@/lib/i18n";
 import { OFFICIAL_GALA_FORMS } from "@/lib/official-forms";
+import { withApprovedSponsors } from "@/content/sponsors";
 
 export function approvedGalaAssets(cms: GalaCms, locale: Locale): GalaCms {
   const ar = locale === "ar";
@@ -25,5 +26,7 @@ export function approvedGalaAssets(cms: GalaCms, locale: Locale): GalaCms {
       sponsorHref,
       ...(cms.sponsorship?.label ? { label: cms.sponsorship.label } : {}),
     },
+    // Approved sponsors (content/sponsors.ts, e.g. Al Salem Holding) lead the Partners list; published CMS partners follow, no duplicates.
+    partners: withApprovedSponsors(cms.partners),
   };
 }

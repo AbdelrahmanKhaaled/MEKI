@@ -171,7 +171,7 @@ test("final routing: three Gala destinations, defined once, always linkable (MEK
 test("final routing: Gala header Give goes DIRECTLY to the Zeffy Gala form (no popup), only on Gala pages; general pages keep GiveButton", () => {
   const h = web("components/Header.tsx");
   assert.match(h, /const galaGive = galaActive \? donationHandoffUrl\(\) : null;/);
-  assert.match(h, /<a href=\{galaGive\} \{\.\.\.ext\} className="btn btn-green btn-glow hidden min-h-11 sm:inline-flex" data-testid="header-gala-give">/);
+  assert.match(h, /<a href=\{galaGive\} \{\.\.\.ext\} className="btn btn-green btn-glow hidden min-h-11 sm:inline-flex" data-testid="header-gala-give"(?: data-ga-[a-z]+="[a-z_]+")*>/); // analytics attributes (lib/ga4.ts) may follow
   assert.match(h, /data-testid="header-gala-give-mobile"/);
   assert.match(h, /<GiveButton className="btn btn-gold hidden min-h-11 sm:inline-flex">/); // non-Gala pages unchanged
   assert.match(web("app/[locale]/events/gala-night/page.tsx"), /href: galaDonationUrl \?\? intentHref, internal: !galaDonationUrl/);

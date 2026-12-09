@@ -25,6 +25,8 @@ export function FloatingDonate({ locale }: { locale: Locale }) {
       className="floating-donate btn btn-gold btn-glow"
       aria-label={`${c.aria} ${newTab}`}
       data-testid="floating-donate"
+      data-ga-event="donate_click"
+      data-ga-location="floating"
     >
       {/* Decorative only: a clipped light sweep and soft white puffs that drift up from the button (CSS, transform/opacity only; static under reduced motion). */}
       <span className="fd-clip" aria-hidden="true" />
