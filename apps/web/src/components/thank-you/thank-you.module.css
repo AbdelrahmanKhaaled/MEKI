@@ -1,0 +1,343 @@
+/* Thank You page — ported 1:1 from the client's design (references/client/thank-you-page/meki-thank-you.html).
+   Values are the client's; only the font stacks use the site's self-hosted brand fonts (Lato / Source Serif 4, Arabic pairing in RTL). */
+.page {
+  --green: #0b3b30;
+  --accent: #008066;
+  --gold: #d6a146;
+  --gold2: #e2bf73;
+  --ivory: #f6f2ea;
+  --paper: #fffdf7;
+  --ink: #2e3b36;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: normal;
+}
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+.page :where(p, h1, div, ul, a, img, header, footer, main, button) {
+  margin: 0;
+  padding: 0;
+}
+.page img {
+  display: block;
+  max-width: none;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  background: #fff;
+  border-bottom: 1px solid #eee7d8;
+}
+.logo {
+  display: block;
+}
+.logo img {
+  height: 46px;
+  width: auto;
+}
+.menu {
+  width: 44px;
+  height: 40px;
+  border-radius: 8px;
+  background: #f1ece1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 12px;
+  border: 0;
+  cursor: pointer;
+}
+.menu i {
+  display: block;
+  height: 2.5px;
+  background: var(--green);
+  border-radius: 2px;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.menu[aria-expanded="true"] i:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+.menu[aria-expanded="true"] i:nth-child(2) {
+  opacity: 0;
+}
+.menu[aria-expanded="true"] i:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+.menuPanel {
+  position: absolute;
+  z-index: 20;
+  top: 100%;
+  inset-inline: 0;
+  background: #fff;
+  border-bottom: 1px solid #eee7d8;
+  box-shadow: 0 18px 30px -22px rgba(11, 59, 48, 0.45);
+  padding: 8px 24px 16px;
+}
+.menuPanel[hidden] {
+  display: none;
+}
+.menuPanel ul {
+  list-style: none;
+}
+.menuPanel a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--green);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  border-bottom: 1px solid #eee7d8;
+}
+.menuPanel li:last-child a {
+  border-bottom: 0;
+}
+
+.hero {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 56px 24px 64px;
+  text-align: center;
+}
+.icon {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 8px rgba(214, 161, 70, 0.12);
+}
+.icon img {
+  width: 40px;
+  height: auto;
+}
+.eb {
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  color: #a87a26;
+  text-transform: uppercase;
+}
+.page h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: normal;
+  color: var(--green);
+  margin: 12px 0 22px;
+}
+.page h1 em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--accent);
+}
+.hero p {
+  font-size: 17px;
+  line-height: 1.7;
+  margin: 0 0 18px;
+}
+.rule {
+  width: 60px;
+  height: 2px;
+  background: var(--gold);
+  margin: 30px auto;
+}
+.hero p.small {
+  font-size: 15px;
+  color: #5b6762;
+}
+.share {
+  margin-top: 34px;
+  padding: 26px 22px;
+  background: var(--ivory);
+  border: 1px solid #e4dccb;
+}
+.hero .share p {
+  margin-bottom: 16px;
+}
+.share strong {
+  color: var(--green);
+}
+.btns {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: 1.5px solid var(--green);
+  background: transparent;
+  color: var(--green);
+  text-decoration: none;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: normal;
+  cursor: pointer;
+}
+.btn.solid {
+  background: var(--green);
+  color: var(--gold2);
+}
+.hero .share .status {
+  width: 100%;
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #5b6762;
+}
+.status:empty {
+  display: none;
+}
+
+.footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--green);
+  color: var(--ivory);
+  padding: 48px 28px 40px;
+}
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(/thank-you/pattern.png) 0 0 / 520px 520px repeat;
+  opacity: 0.06;
+}
+.footer > * {
+  position: relative;
+}
+.footer > img {
+  display: inline;
+  height: 56px;
+  width: auto;
+}
+.tag {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 18px;
+  color: var(--gold2);
+  margin: 22px 0 10px;
+}
+.mission {
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(246, 242, 234, 0.8);
+  max-width: 560px;
+}
+.soc {
+  display: flex;
+  gap: 12px;
+  margin: 26px 0 30px;
+}
+.soc a {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.soc svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--ivory);
+}
+.links {
+  border-top: 1px solid rgba(214, 161, 70, 0.35);
+  padding-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+}
+.links a {
+  color: var(--ivory);
+  text-decoration: none;
+  font-size: 14px;
+}
+.links b {
+  width: 100%;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: var(--gold2);
+}
+.copy {
+  margin-top: 28px;
+  font-size: 12px;
+  color: rgba(246, 242, 234, 0.55);
+}
+.copy a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.btn:focus-visible,
+.menu:focus-visible,
+.menuPanel a:focus-visible,
+.links a:focus-visible,
+.soc a:focus-visible,
+.logo:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (min-width: 900px) {
+  .page h1 {
+    font-size: 56px;
+  }
+  .hero {
+    padding: 90px 24px;
+  }
+}
+
+/* Arabic (RTL): the same layout, mirrored by dir="rtl". Latin-only typographic effects are switched off, as they break Arabic joining. */
+:global(:root[lang="ar"]) .eb,
+:global(:root[lang="ar"]) .btn,
+:global(:root[lang="ar"]) .links b {
+  letter-spacing: 0;
+  text-transform: none;
+}
+:global(:root[lang="ar"]) .eb {
+  font-size: 14px;
+}
+:global(:root[lang="ar"]) .btn {
+  font-size: 15px;
+}
+:global(:root[lang="ar"]) .links b {
+  font-size: 14px;
+}
+:global(:root[lang="ar"]) .page h1 {
+  line-height: 1.35;
+}
+:global(:root[lang="ar"]) .page h1 em,
+:global(:root[lang="ar"]) .tag {
+  font-style: normal;
+}
+:global(:root[lang="ar"]) .tag {
+  font-weight: 400;
+}
+:global(:root[lang="ar"]) .hero p,
+:global(:root[lang="ar"]) .mission {
+  line-height: 1.9;
+}
