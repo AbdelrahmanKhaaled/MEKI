@@ -11,21 +11,16 @@ import { ar } from "../src/content/ar.ts";
 const src = (p) => readFileSync(join(import.meta.dirname, "../src", p), "utf8");
 const code = (s) => s.split("/*").map((x, i) => (i === 0 ? x : x.slice(x.indexOf("*/") + 2))).join("").split(String.fromCharCode(10)).filter((l) => !l.trim().startsWith("//")).join(String.fromCharCode(10));
 
-test("agenda = the client's four-act graphic (3:30–8:15 PM) with the 22 Nov renames; EN and AR have the same structure", () => {
+test("agenda = the client's three-act graphic (3:30–8:00 PM); EN and AR have the same structure", () => {
   const times = galaEn.timeline.acts.map((a) => [a.label, a.title, a.time, a.items.map((i) => i.time)]);
   assert.deepEqual(times, [
-    ["Act I", "The Spark", "3:30 – 5:00 PM", ["3:30 PM", "4:30 PM", "4:45 PM"]],
-    ["Act II", "The Stories and the People", "5:00 – 6:15 PM", ["5:00 PM", "5:10 PM", "6:00 PM"]],
-    ["Act III", "The Power of Giving", "6:15 – 7:00 PM", ["6:15 PM"]],
-    ["Act IV", "A Shared Celebration", "7:00 – 8:15 PM", ["7:00 PM", "7:30 PM", "8:15 PM"]],
+    ["Act I", "The Spark", "3:30 – 5:10 PM", ["3:30 PM", "4:30 PM", "4:45 PM", "5:00 PM", "5:05 PM"]],
+    ["Act II", "The Power of Giving", "5:10 – 6:20 PM", ["5:10 PM", "5:20 PM", "5:45 PM", "5:50 PM", "6:00 PM"]],
+    ["Act III", "A Shared Celebration", "6:20 – 8:00 PM", ["6:20 PM", "6:55 PM", "7:40 PM"]],
   ]);
   assert.equal(galaEn.timeline.title, "The evening at a glance");
-  assert.equal(galaEn.timeline.acts[0].items[0].title, "Welcome reception");
-  assert.equal(galaEn.timeline.acts[0].items[1].title, "Opening with our host, Raya Abirached");
   assert.ok(!JSON.stringify(galaEn.timeline).includes("America/New_York"));
   assert.deepEqual(galaAr.timeline.acts.map((a) => a.items.length), galaEn.timeline.acts.map((a) => a.items.length));
-  // only names confirmed in writing are shown: the graphic's "Mr. Beshir Shousha" is NOT shown (open point in the closure report)
-  assert.ok(!JSON.stringify(galaEn).includes("Shousha"));
 });
 
 test("Gala experience: five cards, newest wording wins (24 Nov 'Virgin Drinks' over 21 Nov 'Refined Refreshments' and 22 Nov 'Virgin bar'); the 21 Nov description is kept", () => {

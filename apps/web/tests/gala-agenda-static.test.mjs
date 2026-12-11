@@ -6,51 +6,53 @@ import { galaAgendaAr, galaAgendaEn } from "../src/content/gala-agenda.ts";
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 
-test("English agenda matches the approved content exactly (4 acts, 11 items, order, times, notes)", () => {
+test("English agenda matches the client's agenda graphic exactly (3 acts, 13 items, order, times, notes)", () => {
   const a = galaAgendaEn;
-  assert.equal(a.eyebrow.toUpperCase(), "THE GALA · AN EVENING IN FOUR ACTS · 12 DECEMBER");
+  assert.equal(a.eyebrow.toUpperCase(), "THE INAUGURAL GALA · AN EVENING IN THREE ACTS · 12 DECEMBER 2026");
   assert.equal(a.title, "The Evening in a Glimpse");
   assert.deepEqual(a.acts.map((x) => [x.label, x.name.toUpperCase(), x.time]), [
-    ["Act I", "THE SPARK", "3:30 – 5:00 PM"],
-    ["Act II", "THE STORIES AND THE PEOPLE", "5:00 – 5:25 PM"],
-    ["Act III", "THE POWER OF GIVING", "5:25 – 6:00 PM"],
-    ["Act IV", "A SHARED CELEBRATION", "6:00 – 8:15 PM"],
+    ["Act I", "THE SPARK", "3:30 – 5:10"],
+    ["Act II", "THE POWER OF GIVING", "5:10 – 6:20"],
+    ["Act III", "A SHARED CELEBRATION", "6:20 – 8:00"],
   ]);
   const items = a.acts.flatMap((x) => x.items.map((i) => [i.time, i.title, i.note]));
   assert.deepEqual(items, [
-    ["3:30", "Where Connections Begin", "Pre-event"],
+    ["3:30", "Where Connections Begin", "Cocktail reception"],
     ["4:30", "The First Spark", "Raya Abirached · Master of Ceremonies"],
-    ["4:45", "A Vision Beyond Borders", "Dr. Hassan el Khateeb"],
-    ["5:00", "Every Light Has a Story", "Film"],
-    ["5:10", "Voices That Illuminate", "The Great Exchange · Panel"],
-    ["5:25", "A Legacy of Giving", "Egypt's Timeless Tradition of Generosity · Mr. Beshir Shousha"],
-    ["5:35", "The Moment to Make It Count", "Paddle Raise · Every Light Counts"],
-    ["6:00", "A Table of Shared Purpose", "Dinner"],
-    ["7:00", "The Art of Giving", "Live Auction · Three Exclusive Pieces"],
-    ["7:30", "A Celebration of Shared Light", "Entertainment · Hamza Namira"],
-    ["8:15", "The Light Carries On", "Close of the evening"],
+    ["4:45", "A Vision Beyond Borders", "Misr El-Kheir Keynote Speech"],
+    ["5:00", "The Legacy Behind the Light", "Film"],
+    ["5:05", "Bridges of Goodwill", "H.E. Ambassador Tamer El Miligy\nConsul General of Egypt in New York"],
+    ["5:10", "A Legacy of Giving", "Mr. Beshir Shousha"],
+    ["5:20", "The Art of Giving", "Live Auction · 4 Exclusive Pieces + A Surprise"],
+    ["5:45", "Every Light Has a Story", "Film"],
+    ["5:50", "Voices That Illuminate", ""],
+    ["6:00", "The Moment to Make It Count", "Paddle Raise · The Great Exchange: Light Your Lamp"],
+    ["6:20", "A Table of Shared Purpose", "Dinner"],
+    ["6:55", "A Celebration of Shared Light", "Live Performance · Hamza Namira"],
+    ["7:40", "The Light Carries On", "Dessert, coffee & closing"],
   ]);
-  assert.equal(items.length, 11);
-  assert.equal(a.footnote, "All times PM, New York.");
-  assert.equal(a.brandLine.toUpperCase(), "MEKI · EVERY LIGHT COUNTS");
+  assert.equal(items.length, 13);
+  assert.equal(a.footnote, "All times PM · 583 Park Avenue, New York");
+  assert.equal(a.brandLine, "Every Light Counts");
 });
 
-test("only 'The Moment to Make It Count' is highlighted (gold), in both languages", () => {
+test("the three gold highlights are 'The Art of Giving', 'The Moment to Make It Count' and 'A Celebration of Shared Light', in both languages", () => {
   for (const a of [galaAgendaEn, galaAgendaAr]) {
     const hl = a.acts.flatMap((x, ai) => x.items.map((i, ii) => [ai, ii, i.highlight]).filter((r) => r[2]));
-    assert.deepEqual(hl, [[2, 1, true]]);
+    assert.deepEqual(hl, [[1, 1, true], [1, 4, true], [2, 1, true]]);
   }
-  assert.equal(galaAgendaEn.acts[2].items[1].title, "The Moment to Make It Count");
+  assert.deepEqual([[1, 1], [1, 4], [2, 1]].map(([x, y]) => galaAgendaEn.acts[x].items[y].title), ["The Art of Giving", "The Moment to Make It Count", "A Celebration of Shared Light"]);
 });
 
 test("Arabic has the same structure and times, Arabic copy, and keeps the proper names/brand", () => {
   const e = galaAgendaEn, a = galaAgendaAr;
   assert.deepEqual(a.acts.map((x) => x.items.map((i) => i.time)), e.acts.map((x) => x.items.map((i) => i.time)));
-  assert.equal(a.acts.length, 4);
+  assert.deepEqual(a.acts.map((x) => x.time), e.acts.map((x) => x.time));
+  assert.equal(a.acts.length, 3);
   for (const act of a.acts) { assert.match(act.label + act.name, /[؀-ۿ]/); for (const i of act.items) assert.match(i.title, /[؀-ۿ]/); }
-  assert.match(a.footnote, /بتوقيت نيويورك/);
+  assert.match(a.footnote, /مساءً/);
   assert.match(JSON.stringify(a), /رايا أبي راشد/);
-  assert.equal(a.brandLine, "MEKI · Every Light Counts");
+  assert.equal(a.brandLine, "Every Light Counts");
 });
 
 test("independence: the component reads only the static config, and the page renders it instead of the CMS timeline", () => {

@@ -7,6 +7,7 @@ import { join } from "node:path";
 import test from "node:test";
 import sharp from "sharp";
 import { SPONSORS, SPONSORS_COPY, withApprovedSponsors } from "../src/content/sponsors.ts";
+import { GALA_SPONSOR_COPY, GALA_SPONSOR_GROUPS, withoutConfirmedSponsors } from "../src/content/gala-sponsors.ts";
 import { galaAr, galaEn } from "../src/content/gala.ts";
 
 const web = join(import.meta.dirname, "..");
@@ -18,8 +19,8 @@ test("Al Salem Holding is exactly one sponsor entry, named from the logo, with t
   const [s] = SPONSORS;
   assert.equal(s.logo.src, "/images/sponsors/alsalem-holding.png");
   assert.equal(s.href, undefined); // no verified website supplied
-  // only one file in the sponsors folder: no white/black/icon variants
-  assert.deepEqual(readdirSync(join(web, "public/images/sponsors")), ["alsalem-holding.png"]);
+  // Al Salem has one file only (no white/black/icon variants); the other files in the folder belong to the Gala partner-slide sponsors
+  assert.deepEqual(readdirSync(join(web, "public/images/sponsors")).filter((f) => /salem/i.test(f)), ["alsalem-holding.png"]);
   assert.ok(SPONSORS_COPY.en.title && SPONSORS_COPY.ar.title);
 });
 
@@ -63,8 +64,9 @@ test("Gala partners: approved sponsor first, CMS partners kept, a same-name CMS 
 test("wiring: Home renders the Sponsors band once; Gala's existing Partners list receives the approved sponsors; no filters on the logo", () => {
   const home = src("app/[locale]/page.tsx");
   assert.equal(home.match(/<Sponsors locale=\{locale\} \/>/g)?.length, 1);
-  assert.match(src("content/gala-assets.ts"), /partners: withApprovedSponsors\(cms\.partners\)/);
-  assert.match(src("components/gala/GalaSections.tsx"), /<SponsorTile key=\{p\.name\}/);
+  assert.match(src("content/gala-assets.ts"), /partners: withApprovedSponsors\(withoutConfirmedSponsors\(cms\.partners\)\)/);
+  assert.match(src("components/gala/GalaSponsors.tsx"), /<SponsorTile key=\{p\.name\}/);
+  assert.deepEqual(SPONSORS.map((x) => x.name), ["Al Salem Holding"]); // Home list untouched by the Gala partner-slide change
   const tile = src("components/SponsorTile.tsx");
   assert.match(tile, /alt=\{name\}/);
   // the logo keeps its supplied colours: no CSS filter / recolouring / fading utility on any element of the tile
@@ -75,7 +77,50 @@ test("wiring: Home renders the Sponsors band once; Gala's existing Partners list
 test("headings: the logo lists read Sponsors / الرعاة on Home and Gala; other partnership wording is unchanged", () => {
   assert.deepEqual([SPONSORS_COPY.en.eyebrow, SPONSORS_COPY.ar.eyebrow], ["Sponsors", "الرعاة"]);
   assert.deepEqual([galaEn.sponsorship.partners, galaAr.sponsorship.partners], ["Sponsors", "الرعاة"]);
-  assert.match(src("components/gala/GalaSections.tsx"), /data-testid="gala-partners">\s*<h3[^>]*>\{s\.partners\}<\/h3>/);
+  assert.match(src("components/gala/GalaSections.tsx"), /<GalaSponsorLogos [^>]*title=\{<h3[^>]*>\{s\.partners\}<\/h3>\}/);
   assert.equal(galaEn.sponsorship.packagesTitle, "Six partnership levels");
   assert.equal(galaEn.sponsorship.body, "MEKI welcomes partners who share its commitment to lasting change.");
+});
+
+test("Gala partner slide: exact groups and order; Strategic first; no Spring of Dignity, no Platinum/Gold, nothing invented", () => {
+  assert.deepEqual(GALA_SPONSOR_GROUPS.map((g) => [g.id, g.sponsors.map((x) => x.id)]), [
+    ["strategic", ["khaled-abdullah-foundation", "bayt-el-khebra"]], // MEKI final order (Dec 2026): Khaled first
+    ["lead", ["bokra", "giza", "somabay"]],
+    ["community", ["waterway"]],
+    ["timekeeping", ["waqtun"]],
+    ["support", ["azza-fahmy", "mahmoud-el-sirgany"]],
+  ]);
+  assert.deepEqual(GALA_SPONSOR_COPY.en, { strategic: "Strategic Partners", lead: "Lead Partners", community: "Community Partners", timekeeping: "Official Timekeeping Partner", support: "With the Support Of", other: "Additional Sponsors" });
+  assert.equal(Object.keys(GALA_SPONSOR_COPY.ar).length, 6);
+  for (const v of Object.values(GALA_SPONSOR_COPY.ar)) assert.match(v, /[؀-ۿ]/);
+  const all = JSON.stringify([GALA_SPONSOR_GROUPS, GALA_SPONSOR_COPY]);
+  assert.doesNotMatch(all, /spring|dignity|platinum|gold|بلاتين|ذهب/i);
+  for (const x of GALA_SPONSOR_GROUPS.flatMap((g) => g.sponsors)) assert.ok(!("href" in x), `${x.id}: no website was supplied`);
+});
+
+test("Gala partner slide: every logo file exists with the declared size, transparent, and ids/files are unique", async () => {
+  const sponsors = GALA_SPONSOR_GROUPS.flatMap((g) => g.sponsors);
+  assert.equal(new Set(sponsors.map((x) => x.id)).size, sponsors.length);
+  assert.equal(new Set(sponsors.map((x) => x.src)).size, sponsors.length);
+  for (const x of sponsors) {
+    const m = await sharp(join(web, "public", x.src)).metadata();
+    assert.deepEqual([m.format, m.width, m.height, m.hasAlpha], ["png", x.width, x.height, true], x.id);
+    assert.ok(x.name.trim().length > 3);
+  }
+});
+
+test("Gala unclassified group: Al Salem exactly once, CMS Bokra/Waterway (and any confirmed sponsor, any spelling) never duplicated, other CMS partners kept", () => {
+  const img = { src: "https://api.example.org/media/x.png", alt: "" };
+  const cms = ["Bokra", " the  WATERWAY ", "Giza Systems", "Soma Bay", "Waqtun", "Khaled Bin Abdullah Foundation", "Beit El Khebra", "Al Salem Holding", "Some New Partner"].map((name) => ({ name, image: img }));
+  assert.deepEqual(withApprovedSponsors(withoutConfirmedSponsors(cms)).map((p) => p.name), ["Al Salem Holding", "Some New Partner"]);
+  assert.deepEqual(withApprovedSponsors(withoutConfirmedSponsors([])).map((p) => p.name), ["Al Salem Holding"]);
+  assert.equal(withApprovedSponsors(withoutConfirmedSponsors([]))[0].frame, 7 / 2); // original logo, same framing as before
+});
+
+test("only the Khaled Abdullah logo gets an ivory plate; the artwork file is not altered", () => {
+  const all = GALA_SPONSOR_GROUPS.flatMap((g) => g.sponsors);
+  assert.deepEqual(all.filter((x) => x.backdrop).map((x) => [x.id, x.backdrop]), [["khaled-abdullah-foundation", "ivory"]]);
+  const c = src("components/gala/GalaSponsors.tsx");
+  assert.match(c, /s\.backdrop === "ivory" \? "[^"]*bg-limestone/);
+  assert.doesNotMatch(c, /filter|invert|brightness|grayscale|mix-blend|object-cover/); // never recoloured or cropped
 });

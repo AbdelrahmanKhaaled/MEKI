@@ -7,7 +7,7 @@ import type { GalaCms, GalaImage } from "@/lib/gala-cms";
 import type { SocialLink } from "@/content/en";
 import { FEATURED_GUESTS, PROPOSED_SPONSORSHIP, SPONSOR_PACKAGES, type GalaDict, type SponsorTier } from "@/content/gala";
 import { SocialLinks } from "../SocialLinks";
-import { SponsorTile } from "../SponsorTile";
+import { GalaSponsorLogos } from "./GalaSponsors";
 import { TicketTaxNote } from "./TicketTaxNote";
 
 /** Icon per experience card (used until MEKI publishes the card's photo). */
@@ -301,7 +301,7 @@ export function GalaTimeline({ g }: { g: GalaDict }) {
           </div>
         </div>
         <div className="lg:col-span-7 lg:col-start-6">
-          {/* Nov 19 2026 agenda: four acts, times in America/New_York. Roles only — speaker names are published once confirmed. */}
+          {/* Legacy block, not rendered (the page shows GalaAgenda); times in America/New_York. Roles only — speaker names are published once confirmed. */}
           <p data-reveal className="mb-10 text-sm font-bold text-glow">{t.hours}</p>
           <div className="space-y-14">
             {t.acts.map((act, a) => (
@@ -583,17 +583,8 @@ export function SponsorshipSection({ g, tiers, sponsor, partners = [], lang = "e
             </ul>
           </div>
         )}
-        {partners.length > 0 && (
-          <div className="mt-12" data-testid="gala-partners">
-            <h3 className="mb-5 font-sans text-xs font-bold uppercase tracking-[0.22em] text-gold-text">{s.partners}</h3>
-            {/* Approved sponsors (content/sponsors.ts, e.g. Al Salem Holding) first, then published CMS partners — one card each. */}
-            <ul className="flex flex-wrap items-center gap-6">
-              {partners.map((p) => (
-                <SponsorTile key={p.name} name={p.name} href={p.href} image={p.image} frame={p.frame} newTab={s.newTab} />
-              ))}
-            </ul>
-          </div>
-        )}
+        {/* Sponsor logos: the client's partner slide (content/gala-sponsors.ts) + the unclassified sponsors (Al Salem, CMS partners). */}
+        <GalaSponsorLogos locale={lang} partners={partners} newTab={s.newTab} title={<h3 className="mb-5 font-sans text-xs font-bold uppercase tracking-[0.22em] text-gold-text">{s.partners}</h3>} />
         {tiers && tiers.length > 0 && (
           <div className="mt-12 border-t border-dashed border-gold-text pt-6">
             <p className="preview-badge mb-6 inline-block">{s.previewLabel}</p>

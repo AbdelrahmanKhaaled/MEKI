@@ -133,7 +133,7 @@ test("wiring: every tracked link carries its data-ga-* attributes; sponsor logos
   assert.match(gala, /data-testid="gala-junior-book-now" data-ga-event="gala_ticket_click" data-ga-ticket="junior"/);
   assert.match(gala, /<BookingPanel ga="gala_donation_click"/);
   assert.equal(gala.match(/data-ga-event="sponsorship_click"/g)?.length, 2);
-  assert.match(gala, /<SponsorTile key=\{p\.name\}/); // sponsor list unchanged
+  assert.match(read("src/components/gala/GalaSponsors.tsx"), /<SponsorTile key=\{p\.name\}/); // unclassified sponsor cards unchanged (the slide groups live in GalaSponsors.tsx)
   assert.match(read("src/components/gala/GalaStickyCta.tsx"), /data-ga-event="view_ticket_options"/);
   assert.match(read("src/components/programme/ProgrammeDonate.tsx"), /data-ga-event="programme_donation_click"\s+data-ga-programme=\{slug\}/);
   assert.match(read("src/components/FloatingDonate.tsx"), /data-ga-event="donate_click"/);

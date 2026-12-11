@@ -32,9 +32,9 @@ test("Partners: shown only when an item is published AND has a logo; name is the
   // nothing published → nothing rendered (the section needs partners.length > 0)
   assert.deepEqual(galaCmsFrom({ sections: [{ key: "EVENT_SPONSORSHIP", items: [{ code: "partner-bokra", title: "Bokra" }] }] }).partners, []);
   assert.deepEqual(galaCmsFrom(null).partners, []);
-  const gala = read("apps/web/src/components/gala/GalaSections.tsx");
+  const gala = read("apps/web/src/components/gala/GalaSponsors.tsx");
   assert.match(gala, /\{partners\.length > 0 && \(/);
-  assert.match(gala, /alt=\{p\.name\}/); // alt text = partner name
+  assert.match(read("apps/web/src/components/SponsorTile.tsx"), /alt=\{name\}/); // alt text = partner name
   assert.doesNotMatch(gala, /placeholder-logo|logo-placeholder/i);
 });
 

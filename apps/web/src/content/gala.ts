@@ -4,8 +4,8 @@
  * Provenance:
  *  [C] confirmed by the client (latest brief): title, date, venue, individual ticket (guest's own name),
  *      experience elements, "Program subject to change."
- *  [C] MEKI update, 19 November 2026: USD 500 per guest (supersedes USD 750), capacity 350, event hours 3:30–8:30 PM, superseded to 3:30–8:15 PM (final)
- *      America/New_York, and the agenda "The Evening in a Glimpse" (four acts, 3:30–8:15 PM). Speakers: TO BE CONFIRMED —
+ *  [C] MEKI update, 19 November 2026: USD 500 per guest (supersedes USD 750), capacity 350, event hours: 3:30–8:00 PM (final, from the client's agenda graphic, Dec 2026)
+ *      America/New_York, and the agenda "The Evening in a Glimpse" (three acts, 3:30–8:00 PM; see gala-agenda.ts). Speakers: TO BE CONFIRMED —
  *      the agenda shows roles only; no speaker name is published until MEKI confirms it. Zeffy's form price/capacity are
  *      SDI-side and still to be verified (docs/55).
  *  [C] MEKI "Website Comments.docx", 21 November 2026 (Phase 13B): "Refined Refreshments" replaces the alcohol-free card
@@ -96,7 +96,7 @@ export const galaEn: GalaDict = {
     title: "Every Light Counts",
     line: "A black-tie charity dinner in New York, hosted by Raya Abirached with Hamza Namira live.", // audit #16: MEKI confirmed the Gala has no single exclusive cause, so no "Your seat supports…" sentence
     date: "Date: Saturday, December 12, 2026",
-    time: "Time: 3:30 – 8:15 PM (New York time)",
+    time: "Time: 3:30 – 8:00 PM (New York time)",
     venue: "Venue: 583 Park Avenue, New York",
     cta: "Reserve Your Seat",
     ctaNote: "Booking details are being confirmed.",
@@ -132,42 +132,40 @@ export const galaEn: GalaDict = {
   timeline: {
     eyebrow: "The program",
     title: "The evening at a glance", // [C] item 20
-    hours: "Saturday, December 12, 2026 · 3:30 – 8:15 PM, New York time",
+    hours: "Saturday, December 12, 2026 · 3:30 – 8:00 PM, New York time",
     acts: [
       {
         label: "Act I",
         title: "The Spark",
-        time: "3:30 – 5:00 PM",
+        time: "3:30 – 5:10 PM",
         items: [
-          { time: "3:30 PM", title: "Welcome reception" }, // [C] item 20
-          { time: "4:30 PM", title: "Opening with our host, Raya Abirached" }, // [C] item 20 (name confirmed in writing)
-          { time: "4:45 PM", title: "A Vision Beyond Borders", note: "Keynote Speaker" },
+          { time: "3:30 PM", title: "Where Connections Begin", note: "Cocktail reception" },
+          { time: "4:30 PM", title: "The First Spark", note: "Raya Abirached · Master of Ceremonies" },
+          { time: "4:45 PM", title: "A Vision Beyond Borders", note: "Misr El-Kheir Keynote Speech" },
+          { time: "5:00 PM", title: "The Legacy Behind the Light", note: "Film" },
+          { time: "5:05 PM", title: "Bridges of Goodwill", note: "H.E. Ambassador Tamer El Miligy · Consul General of Egypt in New York" },
         ],
       },
       {
         label: "Act II",
-        title: "The Stories and the People",
-        time: "5:00 – 6:15 PM",
+        title: "The Power of Giving",
+        time: "5:10 – 6:20 PM",
         items: [
-          { time: "5:00 PM", title: "Every Light Has a Story", note: "Film", highlight: true },
-          { time: "5:10 PM", title: "Voices That Illuminate", note: "Guest of Honor Panel" },
-          { time: "6:00 PM", title: "A Legacy of Giving", note: "Egypt's Timeless Tradition of Generosity" },
+          { time: "5:10 PM", title: "A Legacy of Giving", note: "Mr. Beshir Shousha" },
+          { time: "5:20 PM", title: "The Art of Giving", note: "Live Auction · 4 Exclusive Pieces + A Surprise", highlight: true },
+          { time: "5:45 PM", title: "Every Light Has a Story", note: "Film" },
+          { time: "5:50 PM", title: "Voices That Illuminate" },
+          { time: "6:00 PM", title: "The Moment to Make It Count", note: "Paddle Raise · The Great Exchange: Light Your Lamp", highlight: true },
         ],
       },
       {
         label: "Act III",
-        title: "The Power of Giving",
-        time: "6:15 – 7:00 PM",
-        items: [{ time: "6:15 PM", title: "The Moment to Make It Count", note: "Auction" }],
-      },
-      {
-        label: "Act IV",
         title: "A Shared Celebration",
-        time: "7:00 – 8:15 PM",
+        time: "6:20 – 8:00 PM",
         items: [
-          { time: "7:00 PM", title: "A Celebration of Shared Light", note: "Entertainment" },
-          { time: "7:30 PM", title: "A Table of Shared Purpose", note: "Dinner" },
-          { time: "8:15 PM", title: "The Light Carries On", note: "Close of the evening" },
+          { time: "6:20 PM", title: "A Table of Shared Purpose", note: "Dinner" },
+          { time: "6:55 PM", title: "A Celebration of Shared Light", note: "Live Performance · Hamza Namira", highlight: true },
+          { time: "7:40 PM", title: "The Light Carries On", note: "Dessert, coffee & closing" },
         ],
       },
     ],
@@ -282,7 +280,7 @@ export const galaAr: GalaDict = {
     title: "لكل نور أثر",
     line: "عشاء خيري بزيّ رسمي (بلاك تاي) في نيويورك، تقدّمه رايا أبي راشد، مع حفل حيّ للفنان حمزة نمرة.",
     date: "التاريخ: السبت، 12 ديسمبر 2026",
-    time: "الوقت: 3:30 – 8:15 مساءً (بتوقيت نيويورك)",
+    time: "الوقت: 3:30 – 8:00 مساءً (بتوقيت نيويورك)",
     venue: "المكان: 583 بارك أفينيو، نيويورك ",
     cta: "احجز مقعدك",
     ctaNote: "تفاصيل الحجز قيد التأكيد.",
@@ -317,42 +315,40 @@ export const galaAr: GalaDict = {
   timeline: {
     eyebrow: "البرنامج",
     title: "الأمسية في لمحة",
-    hours: "السبت 12 ديسمبر 2026 · ‏3:30 – 8:15 مساءً بتوقيت نيويورك",
+    hours: "السبت 12 ديسمبر 2026 · ‏3:30 – 8:00 مساءً بتوقيت نيويورك",
     acts: [
       {
         label: "الفصل الأول",
         title: "الشرارة",
-        time: "3:30 – 5:00 مساءً",
+        time: "3:30 – 5:10 م",
         items: [
-          { time: "3:30 م", title: "حفل الاستقبال" },
-          { time: "4:30 م", title: "الافتتاح مع مقدّمة الأمسية رايا أبي راشد" },
-          { time: "4:45 م", title: "رؤية تتجاوز الحدود", note: "المتحدث الرئيسي" },
+          { time: "3:30 م", title: "حيث تبدأ الصلات", note: "حفل استقبال كوكتيل" },
+          { time: "4:30 م", title: "الشرارة الأولى", note: "رايا أبي راشد · مقدّمة الحفل" },
+          { time: "4:45 م", title: "رؤية تتجاوز الحدود", note: "الكلمة الرئيسية لمصر الخير" },
+          { time: "5:00 م", title: "الإرث وراء النور", note: "فيلم" },
+          { time: "5:05 م", title: "جسور النوايا الحسنة", note: "سعادة السفير تامر المليجي · القنصل العام لمصر في نيويورك" },
         ],
       },
       {
         label: "الفصل الثاني",
-        title: "الحكايات والناس",
-        time: "5:00 – 6:15 مساءً",
+        title: "قوة العطاء",
+        time: "5:10 – 6:20 م",
         items: [
-          { time: "5:00 م", title: "لكل نور حكاية", note: "فيلم", highlight: true },
-          { time: "5:10 م", title: "أصوات تُضيء", note: "جلسة ضيوف الشرف" },
-          { time: "6:00 م", title: "إرث من العطاء", note: "تقليد الكرم المصري العريق" },
+          { time: "5:10 م", title: "إرث من العطاء", note: "السيد بشير شوشة" },
+          { time: "5:20 م", title: "فن العطاء", note: "مزاد حي · 4 قطع حصرية + مفاجأة", highlight: true },
+          { time: "5:45 م", title: "لكل نور حكاية", note: "فيلم" },
+          { time: "5:50 م", title: "أصوات تُضيء" },
+          { time: "6:00 م", title: "لحظة تصنع الفرق", note: "نداء التبرع (Paddle Raise) · التبادل الكبير: أَضِئ مصباحك", highlight: true },
         ],
       },
       {
         label: "الفصل الثالث",
-        title: "قوة العطاء",
-        time: "6:15 – 7:00 مساءً",
-        items: [{ time: "6:15 م", title: "لحظة تصنع الفرق", note: "المزاد" }],
-      },
-      {
-        label: "الفصل الرابع",
         title: "احتفال مشترك",
-        time: "7:00 – 8:15 مساءً",
+        time: "6:20 – 8:00 م",
         items: [
-          { time: "7:00 م", title: "احتفال بالنور المشترك", note: "فقرة ترفيهية" },
-          { time: "7:30 م", title: "مائدة الهدف المشترك", note: "العشاء" },
-          { time: "8:15 م", title: "يستمر النور", note: "ختام الأمسية" },
+          { time: "6:20 م", title: "مائدة الهدف المشترك", note: "العشاء" },
+          { time: "6:55 م", title: "احتفال بالنور المشترك", note: "عرض حي · حمزة نمير", highlight: true },
+          { time: "7:40 م", title: "يستمر النور", note: "حلوى وقهوة وختام" },
         ],
       },
     ],

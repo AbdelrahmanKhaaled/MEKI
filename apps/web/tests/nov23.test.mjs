@@ -220,7 +220,7 @@ test("Gala page: sponsor button only with a published link; partner logos and co
   const gala = src("components/gala/GalaSections.tsx");
   assert.match(gala, /\{sponsor \? \(/);
   assert.match(gala, /\{s\.pending\}/); // the 'being finalized' note stays until MEKI supplies the packages
-  assert.match(gala, /\{partners\.length > 0 && \(/);
+  assert.match(src("components/gala/GalaSponsors.tsx"), /\{partners\.length > 0 && \(/); // the unclassified group (CMS partners) renders only when published
   assert.match(gala, /\{contactEmail && \(/);
   assert.match(gala, /\{!lead && \(/); // the drawn map stays until venue photos are published
   const page = src("app/[locale]/events/gala-night/page.tsx");

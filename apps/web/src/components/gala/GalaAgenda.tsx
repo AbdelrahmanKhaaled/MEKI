@@ -3,9 +3,9 @@ import { galaAgendaAr, galaAgendaEn, type AgendaAct } from "@/content/gala-agend
 import type { Locale } from "@/lib/i18n";
 
 /**
- * The approved Gala agenda (client delivery, 26 Nov 2026). Frontend-owned and static: it never reads the CMS / event API, so it renders
- * even while /public/events/gala-night/page answers 404. Warm ivory, deep-green type, gold eyebrow; two columns from tablet width up
- * (Acts I–II | III–IV), one chronological column on mobile. Logical properties only (start/end), so Arabic mirrors correctly.
+ * The approved Gala agenda (client agenda graphic, Dec 2026: three acts). Frontend-owned and static: it never reads the CMS / event API, so it renders
+ * even while /public/events/gala-night/page answers 404. Warm ivory, deep-green type, gold eyebrow; two columns on tablets (Acts I | II, then III), three on
+ * desktop (Acts I | II | III), one chronological column on mobile. Logical properties only (start/end), so Arabic mirrors correctly.
  */
 const ACT_ID = (i: number) => `agenda-act-${i + 1}`;
 
@@ -37,11 +37,11 @@ function Act({ act, index }: { act: AgendaAct; index: number }) {
                 </span>
               </span>
               <div className={`min-w-0 ${item.highlight ? "rounded-lg border-s-2 border-harvest-gold bg-harvest-gold/10 py-2 ps-3 pe-2 -my-1" : ""}`}>
-                <h4 className={`font-serif text-xl leading-snug sm:text-[1.55rem] ${item.highlight ? "text-gold-text" : "text-deep-green"}`}>
+                <h4 className={`font-serif text-xl leading-snug sm:text-[1.55rem] lg:text-[1.4rem] ${item.highlight ? "text-gold-text" : "text-deep-green"}`}>
                   {item.highlight && <Flame className="me-1.5 inline size-5 -translate-y-0.5 text-harvest-gold" aria-hidden="true" />}
                   {item.title}
                 </h4>
-                <p className="mt-1 text-sm leading-snug text-body-grey sm:text-base">{item.note}</p>
+                {item.note && <p className="mt-1 whitespace-pre-line text-sm leading-snug text-body-grey sm:text-base">{item.note}</p>}
               </div>
             </li>
           );
@@ -64,17 +64,14 @@ export function GalaAgenda({ locale }: { locale: Locale }) {
             {a.title}
           </h2>
         </header>
-        <div className="mx-auto grid max-w-5xl gap-x-10 gap-y-12 md:grid-cols-2 md:gap-x-12 lg:gap-x-20">
-          <div data-reveal className="space-y-12 sm:space-y-14">
-            <Act act={a.acts[0]} index={0} />
-            <Act act={a.acts[1]} index={1} />
-          </div>
-          <div data-reveal className="space-y-12 sm:space-y-14">
-            <Act act={a.acts[2]} index={2} />
-            <Act act={a.acts[3]} index={3} />
-          </div>
+        <div className="mx-auto grid max-w-6xl gap-x-10 gap-y-12 md:grid-cols-2 md:gap-x-12 lg:grid-cols-3 lg:gap-x-12">
+          {a.acts.map((act, i) => (
+            <div key={act.label} data-reveal>
+              <Act act={act} index={i} />
+            </div>
+          ))}
         </div>
-        <footer className="mx-auto mt-14 max-w-5xl border-t border-deep-green/15 pt-6 text-center sm:mt-16">
+        <footer className="mx-auto mt-14 max-w-6xl border-t border-deep-green/15 pt-6 text-center sm:mt-16">
           <p className="text-sm italic text-body-grey">{a.footnote}</p>
           <p dir="ltr" className="mt-3 text-[0.7rem] font-bold uppercase tracking-[0.28em] text-gold-text">{a.brandLine}</p>
         </footer>

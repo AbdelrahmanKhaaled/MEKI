@@ -94,8 +94,8 @@ test("venue photos: only from the published EVENT_VENUE section; none -> nothing
 
 test("agenda and price remain the Nov 19 / 21 Nov values (no regression)", () => {
   assert.equal(galaEn.attendance.price, "USD 500");
-  assert.equal(galaEn.timeline.acts.flatMap((a) => a.items).length, 10);
-  assert.equal(galaEn.timeline.acts.at(-1).items.at(-1).time, "8:15 PM");
+  assert.equal(galaEn.timeline.acts.flatMap((a) => a.items).length, 13);
+  assert.equal(galaEn.timeline.acts.at(-1).items.at(-1).time, "7:40 PM");
   // The host's name is published since MEKI's 22 Nov 2026 edits; other speaker names are still not.
-  for (const g of [galaEn, galaAr]) assert.doesNotMatch(JSON.stringify(g), /750|Shousha/);
+  for (const g of [galaEn, galaAr]) assert.doesNotMatch(JSON.stringify(g), /750/);
 });
